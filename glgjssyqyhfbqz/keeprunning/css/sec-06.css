@@ -1,0 +1,214 @@
+/* 06 · Check (s-reliable, s-lexvla).
+   s-reliable: red = a wrong label, blue = a correct label (the colours of the papers' own path figures); everything
+   else neutral ink / grey. s-lexvla: ink = vision (the image side), violet = words (the language side). */
+
+/* =========================== s-reliable =========================== */
+
+#s-reliable { --wrong: #d9282b; --right: #2448d8; }
+
+#s-reliable .rl-wrap { position: relative; flex: 1; min-height: 0; }
+
+/* Steps 0-1: the key-idea diagram alone, centred. Step 2 slides it left to make room for the three papers. */
+#s-reliable .rl-fig {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1040px;
+  transform: translateX(330px);
+  transition: transform .8s var(--ease);
+}
+#s-reliable[data-current-step="2"] .rl-fig,
+#s-reliable[data-current-step="3"] .rl-fig { transform: none; }
+#s-reliable .rl-fig svg { display: block; width: 1040px; height: 690px; overflow: visible; }
+
+#s-reliable .rl-h { font-size: 32px; font-weight: 700; fill: var(--ink); }
+#s-reliable .rl-sub { font-size: 25px; fill: var(--muted); }
+#s-reliable .rl-gs,
+#s-reliable .rl-gl,
+#s-reliable .rl-gy { font-family: "Times New Roman", Times, serif; font-style: italic; }
+#s-reliable .rl-sub .rl-gs { font-size: 30px; fill: var(--ink); }
+#s-reliable .rl-axis { fill: none; stroke: var(--ink-soft); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#s-reliable .rl-ax { font-size: 24px; fill: var(--muted); }
+#s-reliable .rl-fit { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+#s-reliable .rl-gl { font-size: 48px; fill: var(--wrong); }
+#s-reliable .rl-gy { font-size: 38px; fill: var(--ink); }
+
+#s-reliable .rl-stick { stroke-width: 3; transition: opacity .45s var(--ease); }
+#s-reliable .rl-stick.rl-w { stroke: var(--wrong); stroke-dasharray: 7 6; }
+#s-reliable .rl-stick.rl-c { stroke: var(--right); }
+#s-reliable .rl-pt { stroke: var(--bg); stroke-width: 3; transition: fill .45s var(--ease), stroke .45s var(--ease), opacity .45s var(--ease); }
+#s-reliable .rl-pt.rl-w { fill: var(--wrong); }
+#s-reliable .rl-pt.rl-c { fill: var(--right); }
+/* Dropped: a wrong label whose γ left zero becomes a hollow ring, its γ gap fades. */
+#s-reliable .rl-pt.is-out { fill: var(--bg); stroke: var(--wrong); stroke-dasharray: 5 4; opacity: .7; }
+#s-reliable .rl-stick.is-out { opacity: .18; }
+
+#s-reliable .rl-path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+#s-reliable .rl-path.rl-w { stroke: var(--wrong); stroke-width: 4.5; }
+#s-reliable .rl-path.rl-c { stroke: var(--right); stroke-width: 3; }
+#s-reliable .rl-zero { font-size: 25px; font-weight: 600; fill: var(--muted); transition: opacity .35s var(--ease); }
+#s-reliable .rl-cursor { transition: opacity .35s var(--ease); }
+#s-reliable .rl-cursor line { stroke: var(--ink); stroke-width: 3; stroke-dasharray: 8 7; }
+#s-reliable .rl-cursor circle { fill: var(--ink); stroke: var(--bg); stroke-width: 3; }
+#s-reliable .rl-lw,
+#s-reliable .rl-lc { font-size: 27px; font-weight: 700; }
+#s-reliable .rl-lw { fill: var(--wrong); }
+#s-reliable .rl-lc { fill: var(--right); }
+#s-reliable .rl-end { transition: opacity .45s var(--ease); }
+#s-reliable .rl-leg text { font-size: 25px; font-weight: 600; fill: var(--ink-soft); }
+#s-reliable .rl-leg .rl-w { fill: var(--wrong); }
+#s-reliable .rl-leg .rl-c { fill: var(--right); }
+#s-reliable .rl-leg .rl-fit { stroke-width: 5; }
+
+/* State classes set by js/sec-06.js: rl-strict = step 0 (cursor at "strict", every γ at zero); no class = after the
+   path has run. rl-instant suppresses the transitions for a jump. */
+#s-reliable.rl-strict .rl-end,
+#s-reliable.rl-running .rl-end { opacity: 0; }
+#s-reliable:not(.rl-strict) .rl-zero { opacity: 0; }
+#s-reliable .rl-cursor.is-gone { opacity: 0; }
+#s-reliable.rl-instant .rl-fig,
+#s-reliable.rl-instant .rl-fig * { transition: none !important; }
+
+/* The three papers */
+#s-reliable .rl-cards {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 596px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#s-reliable .rl-card {
+  padding: 16px 28px 18px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+#s-reliable .rl-name { display: flex; align-items: baseline; gap: 16px; line-height: 1.15; }
+#s-reliable .rl-name b { font-size: 32px; font-weight: 800; letter-spacing: -.01em; }
+#s-reliable .rl-name span { font-size: 24px; font-weight: 600; color: var(--muted); }
+#s-reliable .rl-what { margin-top: 4px; font-size: 26px; line-height: 1.25; color: var(--ink-soft); }
+#s-reliable .rl-res { margin-top: 8px; display: flex; align-items: center; gap: 18px; }
+#s-reliable .rl-res b { font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+#s-reliable .rl-res b i { font-style: normal; font-weight: 600; font-size: 30px; color: var(--muted); }
+#s-reliable .rl-res span { font-size: 22px; line-height: 1.25; color: var(--muted); }
+
+#s-reliable .rl-korow { margin-top: 2px; display: flex; align-items: center; gap: 20px; }
+#s-reliable .rl-korow .rl-what { margin-top: 0; }
+#s-reliable .rl-race { flex: none; width: 230px; height: 110px; overflow: visible; }
+#s-reliable .rl-raxis { fill: none; stroke: var(--ink-soft); stroke-width: 3; stroke-linecap: round; }
+#s-reliable .rl-rdecoy,
+#s-reliable .rl-rlabel { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+#s-reliable .rl-rdecoy { stroke: var(--sf); }
+#s-reliable .rl-rlabel { stroke: var(--right); }
+#s-reliable .rl-rt { font-size: 24px; font-weight: 700; }
+#s-reliable .rl-rtd { fill: var(--muted); }
+#s-reliable .rl-rtl { fill: var(--right); }
+
+/* ========================== s-lexvla ========================== */
+
+#s-lexvla .lx-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 500px 640px minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+
+#s-lexvla .lx-left { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+#s-lexvla .lx-img { position: relative; width: 500px; height: 508px; display: grid; }
+#s-lexvla .lx-img > * { grid-area: 1 / 1; }
+#s-lexvla .lx-img img { width: 500px; height: 508px; object-fit: cover; border-radius: 18px; }
+#s-lexvla .lx-patches { width: 500px; height: 508px; border-radius: 18px; }
+#s-lexvla .lx-patches path { fill: none; stroke: rgba(255, 255, 255, .7); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+
+#s-lexvla .lx-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+#s-lexvla .lx-tag i { font-style: normal; font-weight: 500; }
+/* a small padlock: frozen weights */
+#s-lexvla .lx-lock {
+  position: relative;
+  width: 18px;
+  height: 14px;
+  margin-top: 8px;
+  border-radius: 3px;
+  background: var(--bg);
+}
+#s-lexvla .lx-lock::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: -10px;
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--bg);
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+  box-sizing: border-box;
+}
+#s-lexvla .lx-tag-t { background: var(--lang); }
+
+#s-lexvla .lx-vocab { width: 640px; height: 640px; overflow: visible; }
+#s-lexvla .lx-vh { font-size: 32px; font-weight: 700; fill: var(--ink); }
+#s-lexvla .lx-vs { font-size: 25px; fill: var(--muted); }
+#s-lexvla .lx-colh { font-size: 24px; font-weight: 700; }
+#s-lexvla .lx-colh-i { fill: var(--ink-soft); }
+#s-lexvla .lx-colh-t { fill: var(--lang); }
+#s-lexvla .lx-row { transition: opacity .5s var(--ease); }
+#s-lexvla .lx-w { font-size: 28px; font-weight: 700; fill: var(--ink); transition: fill .4s var(--ease); }
+#s-lexvla .lx-off .lx-w { font-weight: 500; fill: #a3a8af; }
+#s-lexvla .lx-bi { fill: var(--ink-soft); transform-box: fill-box; transform-origin: 100% 50%; }
+#s-lexvla .lx-bt { fill: var(--lang); transform-box: fill-box; transform-origin: 0 50%; }
+#s-lexvla .lx-more { font-size: 24px; font-weight: 600; fill: var(--muted); }
+#s-lexvla .lx-pill { fill: var(--lang); }
+#s-lexvla .lx-back { fill: none; stroke: var(--lang); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Step 1: the word "horse" is asked for; every other read-out steps back. */
+#s-lexvla[data-current-step="1"] .lx-row:not(.lx-horse) { opacity: .22; }
+#s-lexvla[data-current-step="1"] .lx-horse .lx-w { fill: #fff; }
+#s-lexvla[data-current-step="1"] .lx-bi,
+#s-lexvla[data-current-step="1"] .lx-bt { opacity: .16; transition: opacity .5s var(--ease); }
+
+#s-lexvla .lx-right { display: grid; align-items: center; }
+#s-lexvla .lx-right > * { grid-area: 1 / 1; }
+#s-lexvla .lx-cap { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+#s-lexvla .lx-capk { font-size: 24px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+#s-lexvla .lx-capt {
+  padding: 22px 28px;
+  border-radius: var(--radius);
+  background: var(--lang-soft);
+  font-size: 34px;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+#s-lexvla .lx-capt b { color: var(--lang); }
+
+#s-lexvla .lx-query { display: flex; flex-direction: column; gap: 22px; }
+#s-lexvla .lx-qk { font-size: 26px; font-weight: 600; line-height: 1.3; color: var(--muted); }
+#s-lexvla .lx-qk b { font-weight: 800; color: var(--ink); }
+#s-lexvla .lx-bar { display: flex; flex-direction: column; gap: 8px; }
+#s-lexvla .lx-name { font-size: 26px; font-weight: 600; line-height: 1.2; color: var(--ink-soft); }
+#s-lexvla .lx-track { display: flex; align-items: center; gap: 16px; }
+#s-lexvla .lx-bar i {
+  display: block;
+  height: 38px;
+  width: calc(var(--v) / 40 * 330px);
+  border-radius: 8px;
+  background: #c3c8cf;
+  transform-origin: 0 50%;
+}
+#s-lexvla .lx-bar b { font-size: 44px; line-height: 1; font-weight: 800; color: var(--muted); }
+#s-lexvla .lx-bar.lx-ours i { background: var(--ink); }
+#s-lexvla .lx-bar.lx-ours b,
+#s-lexvla .lx-bar.lx-ours .lx-name { color: var(--ink); }

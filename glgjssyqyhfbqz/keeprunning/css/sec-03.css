@@ -1,0 +1,180 @@
+/* 03 · Store: s-nvg · s-affinetok · s-neuropictor. */
+
+/* ================================================================================================
+   s-nvg. Step 0: VAR vs NVG at the same number of distinct tokens (tiles drawn by js/sec-03.js);
+   step 1: the reference experiment (port of the worldmodel s-nvg build).
+   ================================================================================================ */
+#s-nvg .bd { justify-content: center; }
+#s-nvg .nvg-stage { display: grid; align-items: center; justify-items: center; }
+#s-nvg .nvg-stage > * { grid-area: 1 / 1; }
+
+#s-nvg .nvg-cmp {
+  display: grid; grid-template-columns: 290px repeat(5, 172px); grid-template-rows: 44px 172px 172px 172px;
+  column-gap: 64px; row-gap: 22px; align-items: center; justify-items: center;
+}
+/* A little more air between the rival's row and NVG's two rows. */
+#s-nvg .nvg-cmp > :nth-child(n+13) { transform: translateY(16px); }
+#s-nvg .nvg-hl { justify-self: end; font-size: 24px; font-weight: 600; color: var(--muted); }
+#s-nvg .nvg-n { font-size: 38px; font-weight: 800; line-height: 1; color: var(--ink); }
+#s-nvg .nvg-rl { justify-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; }
+#s-nvg .nvg-rl b { font-size: 30px; font-weight: 700; line-height: 1.15; color: var(--ink); }
+#s-nvg .nvg-rl span { font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--muted); }
+#s-nvg .nvg-rl-var b { color: var(--ink-soft); font-weight: 600; }
+#s-nvg .nvg-t { width: 172px; height: 172px; border-radius: 10px; overflow: hidden; background: var(--fill); }
+#s-nvg .nvg-t rect { shape-rendering: crispEdges; }
+#s-nvg.nvg-anim .nvg-t rect { transition: fill .16s linear; }
+#s-nvg .nvg-t .nvg-lines { fill: none; stroke: #fff; stroke-linecap: square; vector-effect: non-scaling-stroke; }
+#s-nvg .nvg-t[data-kind="nvg"] .nvg-lines { stroke-width: 1; opacity: .24; }
+#s-nvg .nvg-t[data-kind="var"] .nvg-lines { stroke-width: 2; opacity: .85; }
+#s-nvg .nvg-c { width: 172px; height: 172px; border-radius: 10px; }
+
+/* Step 1: blue means one thing here, taken from the reference (ring, arrow, fixed stages). */
+#s-nvg .nvg-b { display: flex; align-items: center; gap: 30px; }
+#s-nvg .nvg-ref { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+#s-nvg .nvg-ref img { width: 256px; height: 256px; border-radius: 12px; box-shadow: 0 0 0 4px var(--time); }
+#s-nvg .nvg-ref figcaption { font-size: 28px; font-weight: 700; color: var(--time); }
+#s-nvg .nvg-arrow { width: 72px; height: 36px; fill: none; stroke: var(--time); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+#s-nvg .nvg-rows { position: relative; display: grid; grid-template-rows: repeat(4, 160px); align-items: center; }
+#s-nvg .nvg-row { position: relative; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+#s-nvg .nvg-row > span { font-size: 26px; font-weight: 600; color: var(--ink-soft); }
+#s-nvg .seg { display: flex; gap: 4px; }
+#s-nvg .seg b { width: 24px; height: 24px; border-radius: 5px; border: 2.5px solid var(--muted); background: transparent; }
+#s-nvg .seg.f1 b:nth-child(-n+1),
+#s-nvg .seg.f3 b:nth-child(-n+3),
+#s-nvg .seg.f5 b:nth-child(-n+5),
+#s-nvg .seg.f7 b:nth-child(-n+7) { background: var(--time); border-color: var(--time); }
+/* Stage axis under the last row: one digit per box (24 px box + 4 px gap). */
+#s-nvg .nvg-row > .nvg-axis {
+  position: absolute; top: 100%; right: 0; margin-top: 8px;
+  display: flex; gap: 4px; align-items: baseline; font-size: 22px; font-weight: 600; color: var(--muted);
+}
+#s-nvg .nvg-axis span { width: 24px; text-align: center; }
+#s-nvg .nvg-axis em { font-style: normal; margin-right: 8px; }
+#s-nvg .nvg-legend {
+  position: absolute; right: 0; bottom: 100%; margin-bottom: 14px;
+  display: flex; gap: 20px; font-size: 22px; color: var(--muted); white-space: nowrap;
+}
+#s-nvg .nvg-legend span { display: inline-flex; align-items: center; gap: 8px; }
+#s-nvg .nvg-legend i { width: 20px; height: 20px; border-radius: 4px; border: 2.5px solid var(--muted); }
+#s-nvg .nvg-legend i.k-fix { background: var(--time); border-color: var(--time); }
+#s-nvg .nvg-grid { width: 640px; height: 640px; border-radius: 12px; }
+#s-nvg .nvg-var { display: flex; flex-direction: column; align-items: center; gap: 10px; height: 640px; width: 170px; font-size: 26px; font-weight: 600; color: var(--muted); text-align: center; line-height: 1.2; }
+#s-nvg .nvg-var svg { flex: 1; width: 30px; fill: none; stroke: var(--muted); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+#s-nvg .nvg-var span:last-child { color: var(--ink); font-weight: 700; }
+
+/* ================================================================================================
+   s-affinetok. Step 0: the paper's Fig. 1(a) in plain words (static SVG; js/sec-03.js plays it on a forward entry).
+   Code band over meaning band; three meanings. Grey dashed = earlier methods (projector on the noisy code); ink = the
+   generator's real path (decode its best guess); teal = the SAC gap and AffineTok; green check = trained to agree.
+   Step 1: AffineTok closes the gap (the dot moves; PMSA / GSCT chips). Step 2: the tokenizer-only probe (left) and
+   Fig. 1(b) re-plotted in one neutral colour (right).
+   ================================================================================================ */
+#s-affinetok .bd { justify-content: center; }
+#s-affinetok .at-stage { display: grid; align-items: center; justify-items: center; }
+#s-affinetok .at-stage > * { grid-area: 1 / 1; }
+#s-affinetok .at-k { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+#s-affinetok .at-svg { width: 1640px; height: 620px; overflow: visible; }
+#s-affinetok .at-band { fill: var(--surface); }
+#s-affinetok .at-space { font-size: 24px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; fill: var(--muted); }
+#s-affinetok .at-sq { fill: var(--ink-soft); }
+#s-affinetok .at-sq-n { fill: var(--muted); }
+#s-affinetok .at-clab { font-size: 24px; font-weight: 600; fill: var(--ink-soft); text-anchor: middle; }
+#s-affinetok .at-clab-g { font-weight: 700; fill: var(--ink); }
+#s-affinetok .at-flow { fill: none; stroke: var(--muted); stroke-width: 3; }
+#s-affinetok .at-proc { fill: var(--bg); stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 7 6; }
+#s-affinetok .at-proc-g { stroke: var(--ink); stroke-dasharray: none; }
+#s-affinetok .at-ptxt { font-size: 26px; font-weight: 700; fill: var(--ink-soft); text-anchor: middle; }
+#s-affinetok .at-ptxt-g { fill: var(--ink); }
+#s-affinetok .at-gen { font-size: 22px; font-weight: 600; fill: var(--muted); text-anchor: middle; }
+#s-affinetok .at-down-m { fill: none; stroke: var(--muted); stroke-width: 3; }
+#s-affinetok .at-down-old { fill: none; stroke: var(--muted); stroke-width: 3; stroke-dasharray: 9 7; }
+#s-affinetok .at-down-gen, #s-affinetok .at-down-new { fill: none; stroke: var(--ink); stroke-width: 4.5; }
+#s-affinetok .at-dlab { font-size: 24px; font-weight: 600; fill: var(--muted); }
+#s-affinetok .at-dlab-g { fill: var(--ink-soft); text-anchor: end; }
+#s-affinetok .at-projbox { fill: var(--bg); stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 7 6; }
+#s-affinetok .at-projt { font-size: 26px; font-weight: 700; fill: var(--ink-soft); text-anchor: middle; }
+#s-affinetok .at-projs { font-size: 22px; font-weight: 600; fill: var(--muted); text-anchor: middle; }
+#s-affinetok .at-true { fill: var(--bg); stroke: var(--ink); stroke-width: 4; }
+#s-affinetok .at-true-c { fill: var(--ink); }
+#s-affinetok .at-avgm { fill: var(--bg); stroke: var(--muted); stroke-width: 4; }
+#s-affinetok .at-out { fill: var(--ink); }
+#s-affinetok .at-ghost { fill: none; stroke: var(--muted); stroke-width: 3; stroke-dasharray: 5 4; }
+#s-affinetok .at-mlab { font-size: 26px; font-weight: 700; fill: var(--ink-soft); text-anchor: middle; }
+#s-affinetok .at-mlab-g { fill: var(--ink); }
+#s-affinetok .at-msub { font-size: 22px; font-weight: 600; fill: var(--muted); text-anchor: middle; }
+#s-affinetok .at-seg-old { fill: none; stroke: var(--muted); stroke-width: 3; }
+#s-affinetok .at-slab-old { font-size: 24px; font-weight: 600; fill: var(--muted); text-anchor: middle; }
+#s-affinetok .at-seg-sac { fill: none; stroke: var(--accent); stroke-width: 4; }
+#s-affinetok .at-slab-sac { font-size: 24px; font-weight: 800; fill: var(--accent); text-anchor: middle; }
+#s-affinetok .at-ok { fill: var(--done); }
+#s-affinetok .at-okm { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+#s-affinetok .at-wlab { font-size: 26px; font-weight: 800; fill: var(--accent); }
+#s-affinetok .at-ah-ink { fill: var(--ink); }
+#s-affinetok .at-ah-mut { fill: var(--muted); }
+#s-affinetok .at-ah-acc { fill: var(--accent); }
+/* The footer line under the diagram: the exact split (step 0), then AffineTok's two training-only parts (step 1). */
+#s-affinetok .at-foot { display: grid; justify-items: center; align-items: center; min-height: 56px; }
+#s-affinetok .at-foot > * { grid-area: 1 / 1; margin: 0; }
+#s-affinetok .at-eq { font-size: 28px; font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
+#s-affinetok .at-eq b { color: var(--ink); font-weight: 800; }
+#s-affinetok .at-eq-old { color: var(--muted); }
+#s-affinetok .at-eq-sac { color: var(--accent); font-weight: 800; }
+#s-affinetok .at-how { display: flex; align-items: center; gap: 18px; white-space: nowrap; }
+#s-affinetok .at-chip { padding: 9px 20px; border: 2px solid var(--accent); border-radius: 999px; font-size: 26px; font-weight: 600; color: var(--ink-soft); }
+#s-affinetok .at-chip b { margin-right: 8px; color: var(--accent); font-weight: 800; }
+#s-affinetok .at-tag { font-size: 24px; font-weight: 600; color: var(--muted); }
+/* Pops scale around each mark's own centre (js/sec-03.js). */
+#s-affinetok .at-out, #s-affinetok .at-won, #s-affinetok .ac-dot { transform-box: fill-box; transform-origin: center; }
+
+#s-affinetok .at-res { display: flex; align-items: center; gap: 70px; }
+#s-affinetok .at-probe { width: 420px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+#s-affinetok .at-ptitle { margin: 0 0 6px; font-size: 30px; font-weight: 700; color: var(--ink); }
+#s-affinetok .at-pair { display: flex; align-items: center; gap: 14px; }
+#s-affinetok .at-pair img { width: 168px; height: 168px; border-radius: 12px; }
+#s-affinetok .at-plus { font-size: 44px; font-weight: 300; color: var(--muted); }
+#s-affinetok .at-pstep { margin: 0; font-size: 24px; font-weight: 600; color: var(--muted); text-align: center; }
+#s-affinetok .at-pmid { width: 168px; height: 168px; border-radius: 12px; box-shadow: 0 0 0 4px var(--ink); }
+#s-affinetok .ac { width: 1100px; height: 650px; overflow: visible; }
+#s-affinetok .ac-axes line { stroke: var(--ink-soft); stroke-width: 2.5; }
+#s-affinetok .ac-grid line { stroke: var(--line-soft); stroke-width: 2; }
+#s-affinetok .ac-tx text { font-size: 26px; fill: var(--muted); text-anchor: middle; }
+#s-affinetok .ac-ty text { font-size: 26px; fill: var(--muted); text-anchor: end; }
+#s-affinetok .ac-xt, #s-affinetok .ac-yt { font-size: 26px; font-weight: 700; fill: var(--ink-soft); text-anchor: middle; }
+#s-affinetok .ac-better { font-size: 24px; font-weight: 600; fill: var(--muted); text-anchor: end; }
+#s-affinetok .ac-fit { stroke: var(--muted); stroke-width: 3; stroke-dasharray: 10 8; }
+#s-affinetok .ac-dot { fill: var(--ink-soft); stroke: var(--bg); stroke-width: 3; }
+#s-affinetok .ac-names text { font-size: 22px; font-weight: 600; fill: var(--muted); }
+#s-affinetok .ac-r { font-size: 64px; font-weight: 800; letter-spacing: -.02em; fill: var(--ink); }
+#s-affinetok .ac-rsub { font-size: 24px; font-weight: 600; fill: var(--muted); }
+
+/* ================================================================================================
+   s-neuropictor: one page. What they saw / decoded, with the key idea as four chips in the middle row.
+   ================================================================================================ */
+#s-neuropictor .bd { justify-content: center; }
+#s-neuropictor .np-a { width: 1640px; align-self: flex-start; display: flex; flex-direction: column; }
+#s-neuropictor .np-a img { width: 1640px; height: 264px; }
+#s-neuropictor .np-lab { margin: 0 0 12px; font-size: 30px; font-weight: 700; line-height: 1.2; color: var(--ink-soft); }
+#s-neuropictor .np-mid { display: flex; align-items: center; justify-content: space-between; margin: 22px 0 14px; }
+#s-neuropictor .np-mid .np-lab { margin: 0; }
+#s-neuropictor .np-flow { display: flex; align-items: center; gap: 12px; }
+#s-neuropictor .np-k {
+  display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px;
+  border-radius: 999px; border: 2px solid var(--line); background: var(--bg);
+  font-size: 26px; font-weight: 600; color: var(--ink-soft); white-space: nowrap;
+}
+#s-neuropictor .np-k2 { border-color: var(--ink); color: var(--ink); font-weight: 700; }
+#s-neuropictor .np-k small { font-size: 22px; font-weight: 600; color: var(--muted); }
+#s-neuropictor .np-plus { font-size: 30px; font-weight: 600; color: var(--muted); }
+#s-neuropictor .np-ar { width: 48px; height: 22px; fill: none; stroke: var(--muted); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+/* Forward entry only (js/sec-03.js sets .np-play): the chips light up left to right. */
+#s-neuropictor.np-play .np-flow > * { animation: np-in .35s var(--ease) both; }
+#s-neuropictor.np-play .np-flow > :nth-child(2) { animation-delay: .15s; }
+#s-neuropictor.np-play .np-flow > :nth-child(3) { animation-delay: .3s; }
+#s-neuropictor.np-play .np-flow > :nth-child(4) { animation-delay: .38s; }
+#s-neuropictor.np-play .np-flow > :nth-child(5) { animation-delay: .46s; }
+#s-neuropictor.np-play .np-flow > :nth-child(6) { animation-delay: .62s; }
+#s-neuropictor.np-play .np-flow > :nth-child(7) { animation-delay: .78s; }
+@keyframes np-in {
+from { opacity: 0; transform: translateX(-12px); }
+to { opacity: 1; transform: none; }
+}

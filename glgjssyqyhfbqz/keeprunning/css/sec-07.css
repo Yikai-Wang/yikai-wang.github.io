@@ -1,0 +1,178 @@
+/* 07 · Act: s-act. Step 0: ProWAM + NAVA-WAM as two full-width rows (name left, media right). Step 1: DP4 +
+   ActiveVLA cross-fade into the same rows. Step 2: all four tiles glide into a one-row strip (geometry transitions,
+   no JS) and the labelled off-screen task cards + the frozen-memory control come in below.
+   Tile media are SVGs whose viewBox is the native pixel size (max-width/max-height = viewBox), so they only ever
+   scale down. Blue = imagined (the paper's cyan) and keeps time; orange = the borrowed motion (the paper's arrows);
+   dashed cards = proposed (labelled); camera view cones are neutral ink, as the viewfinder in Part 1. */
+
+#s-act { --ac-imag: #1a8ad8; --ac-dash: #c3c8cf; }
+#s-act .bd { justify-content: flex-start; }
+#s-act .ac-stage { position: relative; flex: 1; min-height: 0; }
+
+/* ---------- tiles ---------- */
+#s-act .ac-tile {
+  position: absolute; display: flex; flex-direction: row; align-items: stretch; gap: 36px;
+  padding: 16px 26px; border-radius: 24px; background: var(--surface);
+  left: 0; width: 1700px; height: 349px;
+  transition: opacity .55s var(--ease), transform .65s var(--ease),
+    left .75s var(--ease), top .75s var(--ease), width .75s var(--ease), height .75s var(--ease), padding .75s var(--ease);
+}
+#s-act .ac-t1, #s-act .ac-t3 { top: 0; }
+#s-act .ac-t2, #s-act .ac-t4 { top: 369px; }
+
+#s-act .ac-th {
+  flex: none; align-self: center; display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+  width: 450px; margin: 0;
+  font-size: 40px; font-weight: 700; line-height: 1.15; color: var(--ink);
+}
+#s-act .ac-cap {
+  display: inline-block; max-width: 640px; overflow: hidden;
+  font-size: 30px; font-weight: 500; line-height: 1.25; color: var(--muted);
+  transition: opacity .3s ease, max-width .75s var(--ease);
+}
+#s-act .ac-nw { white-space: nowrap; }
+#s-act .ac-m { flex: 1; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; }
+#s-act .ac-svg { flex: 1 1 auto; min-width: 0; width: 100%; height: 100%; overflow: visible; }
+
+/* DP4 headline number (HTML, so it collapses in the strip and the cubes re-centre) */
+#s-act .ac-stat {
+  flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  max-width: 230px; margin-left: 28px; overflow: hidden;
+  transition: opacity .3s ease, max-width .75s var(--ease), margin .75s var(--ease);
+}
+#s-act .ac-stat b { font-size: 68px; font-weight: 800; line-height: 1.05; letter-spacing: -.03em; color: var(--ink); }
+#s-act .ac-stat span { font-size: 26px; font-weight: 600; line-height: 1.3; color: var(--ink-soft); white-space: nowrap; }
+#s-act .ac-stat span.mut { font-weight: 500; color: var(--muted); }
+
+/* step 2: one-row strip, names only. ProWAM and NAVA-WAM (hidden at step 1) jump to their strip slots while
+   invisible and fade in there; DP4 and ActiveVLA glide up from their rows. */
+#s-act[data-current-step="2"] .ac-tile {
+  width: 404px; height: 210px; top: 0; padding: 14px 20px 16px; flex-direction: column; gap: 12px;
+}
+#s-act[data-current-step="2"] .ac-t1 { left: 0; }
+#s-act[data-current-step="2"] .ac-t2 { left: 432px; }
+#s-act[data-current-step="2"] .ac-t3 { left: 864px; }
+#s-act[data-current-step="2"] .ac-t4 { left: 1296px; }
+#s-act[data-current-step="2"] .ac-t1,
+#s-act[data-current-step="2"] .ac-t2 { transition: opacity .55s var(--ease) .35s, transform .65s var(--ease) .35s; }
+#s-act[data-current-step="2"] .ac-th {
+  align-self: stretch; flex-direction: row; align-items: baseline; width: auto; font-size: 32px; white-space: nowrap;
+}
+#s-act[data-current-step="2"] .ac-cap { opacity: 0; max-width: 0; }
+#s-act[data-current-step="2"] .ac-lbl { opacity: 0; }
+#s-act[data-current-step="2"] .ac-stat { opacity: 0; max-width: 0; margin-left: 0; }
+
+/* labels inside the tile SVGs (viewBox units; rendered >= 24 px at step 0) */
+#s-act .ac-lbl { transition: opacity .3s ease; }
+#s-act .ac-lbl text { text-anchor: middle; font-weight: 700; }
+#s-act .ac-l-now { font-size: 30px; fill: var(--ink); }
+#s-act .ac-l-imag { font-size: 30px; fill: var(--ac-imag); }
+#s-act .ac-l-mut { font-size: 34px; font-weight: 600; fill: var(--muted); }
+#s-act .ac-l-act { font-size: 34px; fill: var(--act); }
+#s-act .ac-l-ink { font-size: 32px; fill: var(--ink); }
+#s-act .ac-l-big { font-size: 60px; font-weight: 600; fill: var(--muted); }
+#s-act .ac-lbl text.end { text-anchor: end; }
+#s-act .ac-lbl text.start { text-anchor: start; }
+#s-act .ac-l-big.ink { font-weight: 700; fill: var(--ink); }
+
+/* ProWAM progress axis and frames */
+#s-act .ac-axis { stroke: var(--ac-imag); stroke-width: 4; }
+#s-act .ac-axhead { fill: var(--ac-imag); }
+#s-act .ac-dot { fill: var(--ac-imag); }
+#s-act .ac-dot.now { fill: var(--ink); }
+#s-act .ac-fr { fill: none; stroke-width: 4; }
+#s-act .ac-fr.now { stroke: var(--ink); }
+#s-act .ac-fr.imag { stroke: var(--ac-imag); }
+#s-act .ac-fr.act { stroke: var(--act); stroke-width: 5; }
+/* the imagined sub-goals appear one after another when the slide comes up */
+#s-act.is-current .ac-sg { animation: s07-sg .45s var(--ease) both; animation-delay: calc(.3s + var(--i) * .3s); }
+@keyframes s07-sg { from { opacity: 0; } to { opacity: 1; } }
+
+/* NAVA-WAM transfer arrow, DP4 step arrow */
+#s-act .ac-xfer { stroke: var(--act); stroke-width: 6; stroke-linecap: round; }
+#s-act .ac-xferh { fill: var(--act); }
+#s-act .ac-step { stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+#s-act .ac-steph { fill: var(--ink); }
+
+/* ---------- build 2: off-screen task cards (port of OS s-act), labelled as proposed ---------- */
+#s-act .ac-tasks-h {
+  position: absolute; left: 0; top: 232px; margin: 0;
+  font-size: 24px; font-weight: 700; line-height: 1; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+}
+#s-act .ac-tasks-h.is-shown { transition-delay: .3s; }
+#s-act .ac-tasks {
+  position: absolute; left: 0; right: 0; top: 272px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px;
+}
+#s-act .ac-tasks.is-shown { transition-delay: .3s; }
+#s-act .ac-card {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  padding: 22px 28px 26px; border-radius: 24px; border: 3px dashed var(--ac-dash); background: var(--bg);
+}
+#s-act .ac-fig { width: 420px; height: 220px; overflow: visible; }
+#s-act .ac-card h4 { margin: 0; font-size: 34px; font-weight: 700; line-height: 1.2; color: var(--ink); text-align: center; }
+
+#s-act .ac-tap { fill: none; stroke: var(--slate); stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }
+#s-act .ac-stream { stroke: #60a5fa; stroke-width: 8; stroke-dasharray: 10 10; stroke-linecap: round; }
+#s-act .ac-water { fill: #93c5fd; transform-box: fill-box; transform-origin: 50% 100%; }
+#s-act .ac-cup { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; }
+#s-act .ac-fov { fill: rgba(20, 22, 26, .05); stroke: var(--ink-soft); stroke-width: 4; stroke-dasharray: 12 9; }
+#s-act .ac-cam { fill: var(--ink-soft); }
+#s-act .ac-trail { fill: none; stroke: var(--act); stroke-width: 5; stroke-dasharray: 4 12; stroke-linecap: round; }
+#s-act .ac-ball { fill: var(--act); }
+#s-act .ac-box { fill: #d6b98c; stroke: #a8865a; stroke-width: 5; }
+#s-act .ac-tape { stroke: #a8865a; stroke-width: 7; }
+#s-act .ac-q { font-size: 56px; font-weight: 800; fill: var(--act); }
+#s-act .ac-belt { fill: #cbd5e1; stroke: var(--slate); stroke-width: 5; }
+#s-act .ac-roll { fill: var(--slate); }
+#s-act .ac-item { fill: var(--act); }
+#s-act .ac-mv { stroke: var(--ink); stroke-width: 6; }
+#s-act .ac-mvh { fill: var(--ink); }
+
+/* the off-screen processes keep running while the camera looks elsewhere (ambient, step 2 only) */
+#s-act.is-current[data-current-step="2"] .ac-stream { animation: s07-flow .5s linear infinite; }
+#s-act.is-current[data-current-step="2"] .ac-water { animation: s07-fill 6s ease-in-out infinite; }
+#s-act.is-current[data-current-step="2"] .ac-ballg { animation: s07-roll 4.5s ease-in-out infinite; }
+#s-act.is-current[data-current-step="2"] .ac-itemg { animation: s07-belt 5s linear infinite; }
+@keyframes s07-flow { to { stroke-dashoffset: -20; } }
+@keyframes s07-fill { 0% { transform: scaleY(.2); } 85%, 100% { transform: scaleY(.95); } }
+@keyframes s07-roll {
+  0% { transform: translate(-228px, 82px); }
+  35% { transform: translate(-115px, 54px); }
+  70%, 100% { transform: translate(0, 0); }
+}
+@keyframes s07-belt {
+  0% { transform: translateX(0); opacity: 0; }
+  8% { opacity: 1; }
+  80% { transform: translateX(180px); opacity: 1; }
+  100% { transform: translateX(180px); opacity: 0; }
+}
+html.is-static #s-act .ac-stream, html.is-static #s-act .ac-water,
+html.is-static #s-act .ac-ballg, html.is-static #s-act .ac-itemg, html.is-static #s-act .ac-sg { animation: none; }
+
+/* the control: same model, keeps time vs frozen memory */
+#s-act .ac-foot {
+  position: absolute; left: 0; right: 0; top: 646px;
+  display: flex; justify-content: center; align-items: center; gap: 16px;
+  font-size: 36px; line-height: 1.2; color: var(--ink);
+}
+#s-act .ac-foot.is-shown { transition-delay: .55s; }
+#s-act .ac-clk { width: 54px; height: 54px; flex: none; overflow: visible; }
+#s-act .ac-vs { margin: 0 18px; font-size: 32px; color: var(--muted); }
+#s-act .ac-frzt { font-weight: 600; color: var(--sf-text); }
+#s-act .oc-clock.ac-frz .oc-face { stroke: var(--sf); }
+#s-act .oc-clock.ac-frz .oc-tick,
+#s-act .oc-clock.ac-frz .oc-hand { stroke: var(--sf); }
+#s-act .oc-clock.ac-frz .oc-cap { fill: var(--sf); }
+
+/* entering the slide snaps to the entered step */
+#s-act.no-trans .ac-tile, #s-act.no-trans .ac-cap, #s-act.no-trans .ac-lbl, #s-act.no-trans .ac-stat { transition: none !important; }
+/* Outside recognition (verified, src/RECOGNITION.md): a ★ line under the caption; hidden in the step-2 strip. */
+#s-act .ac-rec {
+  display: inline-block; max-width: 450px; overflow: hidden; margin-top: 4px; white-space: nowrap;
+  font-size: 22px; font-weight: 600; line-height: 1.3; color: var(--ink-soft);
+  transition: opacity .3s ease, max-width .75s var(--ease);
+}
+#s-act .ac-rec::before { content: "★ "; color: #b45309; }
+#s-act[data-current-step="2"] .ac-rec { opacity: 0; max-width: 0; }
+#s-act.no-trans .ac-rec { transition: none !important; }

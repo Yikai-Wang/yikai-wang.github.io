@@ -1,0 +1,30 @@
+/* 09 · Backup: s-bk-ledger, ported proposal backups (offscreen css/sec-02..05.css, same ids).
+   Every selector is scoped by a slide id. */
+
+/* ===================== ported: s-world (offscreen css/sec-02.css) ===================== */
+/* state / render / dynamics around a world with no words in it */
+
+/* the actor, outside the world */
+
+/* ===================== ported: s-why (offscreen css/sec-02.css) ===================== */
+
+/* ===================== ported: s-field (offscreen css/sec-03.css) ===================== */
+
+/* ===================== ported: s-insight, s-triggers, s-learn (offscreen css/sec-04.css) ===================== */
+
+/* ===================== ported: s-exp, s-risks, s-outcomes, s-plan (offscreen css/sec-05.css) ===================== */
+
+/* ===================== new: s-bk-ledger (every paper, grouped by stage) ===================== */
+#s-bk-ledger .hd { margin-bottom: 24px; }
+#s-bk-ledger .lg { display: flex; flex-direction: column; border-top: 3px solid var(--ink); }
+#s-bk-ledger .lg-band { display: grid; grid-template-columns: 170px 1fr; column-gap: 30px; padding: 6px 0; border-bottom: 2px solid var(--line-soft); }
+#s-bk-ledger .lg-band:last-child { border-bottom: none; }
+#s-bk-ledger .lg-stage { margin: 0; font-size: 26px; line-height: 41px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+#s-bk-ledger .lg-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 50px; grid-auto-flow: column; grid-template-rows: repeat(var(--r, 3), 41px); }
+#s-bk-ledger .lg-list li { display: flex; align-items: center; gap: 12px; height: 41px; margin: 0; white-space: nowrap; }
+#s-bk-ledger .lg-list li + li { margin-top: 0; }
+#s-bk-ledger .lg-list b { font-size: 26px; font-weight: 500; color: var(--ink-soft); }
+#s-bk-ledger .lg-list li.led b { font-weight: 700; color: var(--ink); }
+#s-bk-ledger .lg-list .v { font-size: 24px; color: var(--muted); }
+#s-bk-ledger .lg-list .v::before { content: "·"; margin-right: 12px; }
+#s-bk-ledger .lg-list .role { margin-left: 4px; }

@@ -1,0 +1,79 @@
+/* 08 · Close (s-summary). The roadmap completed: the four stage columns again, now with 84 px thumbnails and role
+   chips. Columns are sized so the widest chip ("co-corresponding author", in Store, Evolve and Render) fits beside its
+   thumbnail; s-map (css/sec-02.css) uses text tiles and its own widths. */
+
+#s-summary .hd { margin-bottom: 28px; }
+
+#s-summary .mp-grid {
+  display: grid;
+  grid-template-columns: 416px 416px 430px 378px;
+  gap: 20px;
+}
+
+#s-summary .mp-col {
+  border-radius: 22px;
+  padding: 14px 18px 18px;
+  background: var(--surface);
+}
+
+/* Stage head: the stage's clock (now 10:15, checked), its name, its answer. */
+#s-summary .mp-head { padding-bottom: 14px; border-bottom: 2px solid var(--line); margin-bottom: 20px; }
+#s-summary .mp-name { display: flex; align-items: center; gap: 18px; }
+#s-summary .mp-ico { flex: none; height: 60px; overflow: visible; }
+#s-summary .mp-name h3 { font-size: 40px; font-weight: 750; letter-spacing: -.015em; line-height: 1; color: var(--ink); }
+#s-summary .mp-a {
+  margin-top: 8px; min-height: 2.4em;
+  font-size: 30px; font-weight: 600; line-height: 1.2; letter-spacing: -.005em; color: var(--ink);
+  text-wrap: balance;
+}
+/* Each answer breaks between its two phrases, never inside one ("add nothing" stays together). */
+#s-summary .mp-a span { display: inline-block; }
+
+#s-summary .mp-card { fill: none; stroke: var(--ink); stroke-width: 3; }
+#s-summary .mp-arrow,
+#s-summary .mp-vf { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+#s-summary .mp-check circle { fill: var(--ink); stroke: var(--surface); stroke-width: 2.5; }
+#s-summary .mp-check path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Paper tiles: 96 px thumbnail, name, role chip (venues were on the map). */
+#s-summary .mp-tiles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+#s-summary .mp-tiles li + li { margin-top: 0; }
+#s-summary .mp-tile { display: flex; align-items: center; gap: 14px; min-height: 84px; }
+#s-summary .mp-tile img {
+  flex: none; width: 84px; height: 84px;
+  border-radius: 14px; object-fit: cover; box-shadow: 0 1px 3px rgba(20, 22, 26, .2);
+}
+#s-summary .mp-tile div { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+#s-summary .mp-tile b { font-size: 28px; font-weight: 700; line-height: 1.1; letter-spacing: -.01em; white-space: nowrap; }
+#s-summary .mp-tile b small { font-size: 22px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+/* the shared NeuroPictor + LEA tile: the companion paper on its own line (the Store column is the narrowest) */
+#s-summary .mp-tile .sm-plus { margin-top: -4px; font-size: 22px; line-height: 1.1; color: var(--muted); }
+
+/* The next step, in one line. Filled ink, as the tracker's current stage. */
+#s-summary .sm-band {
+  margin-top: 32px; padding: 28px 44px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 22px; background: var(--ink); color: var(--bg);
+}
+#s-summary .sm-idea { font-size: 44px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+
+/* Build 1: the clock and the closing line over a faint ghost of the map (the record stays visible in Q&A). */
+#s-summary .sm-close {
+  position: absolute; inset: 0; z-index: 3;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px;
+  padding-bottom: 130px; text-align: center;
+}
+/* The running clock, now at 10:15 in "ours" blue: the talk's last image. */
+#s-summary .sm-clock { flex: none; overflow: visible; }
+#s-summary .sm-clock .oc-face { stroke-width: 4; }
+#s-summary .sm-say { display: flex; flex-direction: column; gap: 8px; font-size: 104px; font-weight: 800; line-height: 1.1; letter-spacing: -.035em; }
+#s-summary .sm-say-1 { color: var(--muted); }
+#s-summary .sm-say-2 { color: var(--ink); }
+#s-summary .sm-thanks { font-size: 42px; font-weight: 500; color: var(--muted); }
+
+#s-summary .sm-stage { transition: opacity .7s var(--ease), filter .7s var(--ease); }
+#s-summary .sm-stage.is-dimmed { opacity: .1; filter: blur(5px); }
+
+/* Print / PDF handout (?print shows each slide's last build): keep the completed map, drop the overlay. */
+html.mode-print #s-summary .sm-stage.is-dimmed { opacity: 1; filter: none; }
+html.mode-print #s-summary .sm-close { display: none; }

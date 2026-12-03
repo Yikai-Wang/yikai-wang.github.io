@@ -1,0 +1,2310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Toward World Models That Keep Running · Yikai Wang</title>
+  <link rel="icon" href="../../apple-touch-icon.png">
+  <link rel="stylesheet" href="css/deck.css?v=63c79bea">
+  <link rel="stylesheet" href="css/sec-01.css?v=c03d0947">
+  <link rel="stylesheet" href="css/sec-02.css?v=255510e8">
+  <link rel="stylesheet" href="css/sec-03.css?v=2abe26f8">
+  <link rel="stylesheet" href="css/sec-04.css?v=c4d74d4d">
+  <link rel="stylesheet" href="css/sec-05.css?v=7115d59a">
+  <link rel="stylesheet" href="css/sec-06.css?v=4287c698">
+  <link rel="stylesheet" href="css/sec-07.css?v=4b42d14f">
+  <link rel="stylesheet" href="css/sec-08.css?v=24c41f59">
+  <link rel="stylesheet" href="css/sec-09.css?v=8a596bc3">
+  <link rel="stylesheet" href="css/sec-10.css?v=31e2415d">
+</head>
+<body>
+  <!-- Present from Google Chrome (some FlashForward clips are AV1). Press H for keyboard shortcuts, S for the presenter view. -->
+  <div class="deck-viewport">
+    <div class="deck-stage" id="deck">
+<!-- ===== 01-intro.html ===== -->
+<!-- 01 · Intro (110 s): s-title, s-clock. The talk is a research summary; the clock test is only the thread that
+     ties the work together (the user's framing, 2026-12-03). Ported from the proposal deck (offscreen 01-title,
+     02-problem) and the career timeline of the world-model deck (worldmodel 01-intro, .in-tl only).
+     s-clock is scripted in js/sec-01.js. -->
+
+<section class="slide title-slide" id="s-title" data-title="Toward World Models That Keep Running" data-section="Intro" data-time="35" data-chrome="none">
+  <!-- a wall clock that keeps ticking (SVG animateTransform on the second hand) -->
+  <svg class="tt-clock" viewBox="-200 -200 400 400" width="340" height="340" aria-hidden="true">
+    <g class="oc-clock" data-clock="10:10" data-r="170"></g>
+    <g class="tt-sec">
+      <line x1="0" y1="34" x2="0" y2="-142"></line>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="60s" repeatCount="indefinite"></animateTransform>
+    </g>
+    <circle class="tt-pin" r="7"></circle>
+  </svg>
+
+  <div class="tt-head">
+    <h1 class="talk-title">Toward World Models That Keep Running</h1>
+    <p class="talk-sub">The world doesn’t pause when you look away</p>
+    <p class="tt-who"><b>Yikai Wang</b> · Postdoctoral Researcher, Meta London</p>
+  </div>
+
+  <ol class="in-tl">
+    <li class="in-node n-math">
+      <span class="in-arc">Mathematics</span>
+      <i class="in-dot"></i>
+      <b class="in-place">Fudan University</b>
+      <span class="in-what">B.Sc. Mathematics</span>
+      <span class="in-yr num">2015–2019</span>
+    </li>
+    <li class="in-node n-stat">
+      <span class="in-arc">Statistics</span>
+      <i class="in-dot"></i>
+      <b class="in-place">Fudan University</b>
+      <span class="in-what">Ph.D. Statistics</span>
+      <span class="in-yr num">2019–2024 · Prof. Yanwei Fu</span>
+      <!-- the turn to generative vision late in the Ph.D.: a tick on the rail, labelled in the arc row -->
+      <span class="in-turn"><span class="in-arc">Generative vision</span><i class="in-tick"></i></span>
+    </li>
+    <li class="in-node n-gen">
+      <span class="in-arc"></span>
+      <i class="in-dot"></i>
+      <b class="in-place">MMLab@NTU</b>
+      <span class="in-what">Research Fellow</span>
+      <span class="in-yr num">2024–2025 · Prof. Chen Change Loy</span>
+    </li>
+    <li class="in-node n-wm">
+      <span class="in-arc">World models</span>
+      <i class="in-dot"></i>
+      <b class="in-place">Meta London</b>
+      <span class="in-what">Postdoctoral Researcher</span>
+      <span class="in-yr num">2025–now · Prof. Tao Xiang</span>
+    </li>
+  </ol>
+
+  <aside class="notes">
+    <p>Hi, I'm <b>Yikai Wang</b>, a postdoc at Meta London, working with Tao Xiang. My path runs along the bottom. I studied math at Fudan. I stayed there for my Ph.D. in statistics, with Yanwei Fu. I began in visual learning, then moved into generative vision. Next, I joined MMLab at NTU, with Chen Change Loy. Now I build world models at Meta. Today I'll walk you through my research. One simple question about world models ties it all together.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s-clock" data-title="The clock test" data-section="Intro" data-time="70" data-steps="2">
+  <header class="hd">
+    <p class="kicker">The clock test · a thought experiment</p>
+    <h2 class="title">Look away for five minutes. Look back.</h2>
+  </header>
+  <div class="bd">
+    <div class="cstage">
+      <!-- Steps 0-1: the room, the clock, the viewfinder -->
+      <div class="scene" data-step-hide="2">
+        <svg class="room" viewBox="0 -40 1700 700" width="1700" height="700" aria-hidden="true">
+          <defs>
+            <linearGradient id="clk-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#bcd7f2"></stop>
+              <stop offset="1" stop-color="#eaf3fb"></stop>
+            </linearGradient>
+            <clipPath id="clk-glass"><rect x="1024" y="94" width="372" height="332"></rect></clipPath>
+            <mask id="clk-mask" maskUnits="userSpaceOnUse" x="0" y="-40" width="1700" height="700">
+              <rect y="-40" width="1700" height="700" fill="#fff"></rect>
+              <rect class="hole" x="110" y="70" width="440" height="400" rx="26" fill="#000"></rect>
+            </mask>
+          </defs>
+          <!-- wall and floor -->
+          <rect class="wall" y="-40" width="1700" height="700" rx="28"></rect>
+          <path class="floor" d="M0 580 H1700 V632 Q1700 660 1672 660 H28 Q0 660 0 632 Z"></path>
+          <line class="skirt" x1="0" y1="580" x2="1700" y2="580"></line>
+          <!-- clock face (hands are drawn above the veil by js/sec-01.js) -->
+          <g class="face-layer"></g>
+          <!-- window -->
+          <rect class="frame" x="1010" y="80" width="400" height="360" rx="6"></rect>
+          <g clip-path="url(#clk-glass)">
+            <rect x="1024" y="94" width="372" height="332" fill="url(#clk-sky)"></rect>
+            <circle cx="1320" cy="160" r="30" fill="#fde68a"></circle>
+            <ellipse cx="1110" cy="170" rx="56" ry="16" fill="#fff" opacity=".9"></ellipse>
+            <ellipse cx="1150" cy="158" rx="34" ry="14" fill="#fff" opacity=".9"></ellipse>
+            <path d="M1024 372 Q1110 320 1200 352 T1396 336 V426 H1024 Z" fill="#86b98f"></path>
+            <path d="M1024 398 Q1150 360 1260 392 T1396 386 V426 H1024 Z" fill="#5f9e6e"></path>
+          </g>
+          <line class="mullion" x1="1210" y1="94" x2="1210" y2="426"></line>
+          <line class="mullion" x1="1024" y1="260" x2="1396" y2="260"></line>
+          <rect class="sill" x="990" y="440" width="440" height="18" rx="4"></rect>
+          <!-- plant -->
+          <g class="plant" transform="translate(0 40)">
+            <path d="M1548 470 Q1520 400 1486 352" class="stem"></path>
+            <path d="M1552 470 Q1556 380 1572 318" class="stem"></path>
+            <path d="M1556 470 Q1590 410 1626 372" class="stem"></path>
+            <ellipse cx="1486" cy="352" rx="40" ry="17" transform="rotate(-35 1486 352)" class="leaf"></ellipse>
+            <ellipse cx="1572" cy="314" rx="40" ry="17" transform="rotate(-78 1572 314)" class="leaf l2"></ellipse>
+            <ellipse cx="1626" cy="370" rx="40" ry="17" transform="rotate(28 1626 370)" class="leaf"></ellipse>
+            <ellipse cx="1516" cy="414" rx="32" ry="14" transform="rotate(-20 1516 414)" class="leaf l2"></ellipse>
+            <ellipse cx="1598" cy="420" rx="32" ry="14" transform="rotate(24 1598 420)" class="leaf l2"></ellipse>
+            <path d="M1500 466 H1604 L1592 540 H1512 Z" class="pot"></path>
+            <rect x="1494" y="458" width="116" height="18" rx="5" class="pot-rim"></rect>
+          </g>
+          <!-- everything outside the view is dimmed -->
+          <rect class="veil" y="-40" width="1700" height="700" rx="28" mask="url(#clk-mask)"></rect>
+          <g class="ghost-ring-layer"><circle class="ghost-ring" cx="330" cy="270" r="166"></circle></g>
+          <g class="hand-layer"></g>
+          <text class="unseen" x="330" y="484">unseen</text>
+          <text class="counter num" x="780" y="300">+5 min</text>
+          <!-- the viewfinder (moved by js) -->
+          <g class="vf" transform="translate(110 70)">
+            <rect class="vf-box" width="440" height="400" rx="26"></rect>
+            <path class="vf-corner" d="M0 70 V26 Q0 0 26 0 H70 M370 0 H414 Q440 0 440 26 V70 M440 330 V374 Q440 400 414 400 H370 M70 400 H26 Q0 400 0 374 V330"></path>
+            <circle class="vf-rec" cx="32" cy="32" r="9"></circle>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Step 2: three possible answers, and the name of the right one -->
+      <div class="cards">
+        <figure class="card c-van" data-step="2">
+          <svg class="mini" viewBox="0 0 456 280" width="456" height="280" aria-hidden="true">
+            <rect class="m-wall" width="456" height="280" rx="16"></rect>
+            <circle class="m-gone" cx="228" cy="140" r="102"></circle>
+            <circle class="m-nail" cx="228" cy="62" r="7"></circle>
+            <path class="m-vf" d="M18 58 V30 Q18 18 30 18 H58 M398 18 H426 Q438 18 438 30 V58 M438 222 V250 Q438 262 426 262 H398 M58 262 H30 Q18 262 18 250 V222"></path>
+          </svg>
+          <figcaption><span class="mk no" aria-hidden="true">✗</span><b>Vanished</b><span class="gl">no permanence</span></figcaption>
+        </figure>
+        <figure class="card c-frz" data-step="2">
+          <svg class="mini" viewBox="0 0 456 280" width="456" height="280" aria-hidden="true">
+            <rect class="m-wall" width="456" height="280" rx="16"></rect>
+            <g class="m-clock" data-h="10" data-m="10"></g>
+            <path class="m-vf" d="M18 58 V30 Q18 18 30 18 H58 M398 18 H426 Q438 18 438 30 V58 M438 222 V250 Q438 262 426 262 H398 M58 262 H30 Q18 262 18 250 V222"></path>
+          </svg>
+          <figcaption><span class="mk no" aria-hidden="true">✗</span><b>Frozen at 10:10</b><span class="gl">static memory</span></figcaption>
+        </figure>
+        <figure class="card c-ok" data-step="2">
+          <svg class="mini" viewBox="0 0 456 280" width="456" height="280" aria-hidden="true">
+            <rect class="m-wall" width="456" height="280" rx="16"></rect>
+            <g class="m-clock" data-h="10" data-m="15"></g>
+            <path class="m-vf" d="M18 58 V30 Q18 18 30 18 H58 M398 18 H426 Q438 18 438 30 V58 M438 222 V250 Q438 262 426 262 H398 M58 262 H30 Q18 262 18 250 V222"></path>
+          </svg>
+          <figcaption><span class="mk yes" aria-hidden="true">✓</span><b>10:15</b><span class="gl">a world model</span></figcaption>
+        </figure>
+      </div>
+      <p class="focus" data-step="2" data-anim="fade">It persists and keeps evolving while unseen: <b>off-screen evolution</b></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>So, what is a world model? It holds a hidden state of the world. It renders that state into the frames you see. And it carries the state forward in time, even when you look away. Here's a test I keep in mind. You look at a clock on the wall. It says ten past ten.</p>
+    <p><em>[click]</em> Now you turn to the window for five minutes. The clock is out of view. But it doesn't wait for you. It keeps running. Nobody sees those five minutes, but they still happen.</p>
+    <p><em>[click]</em> Then you look back. What should the model show you? On the left, the clock is gone. The model forgot it was there. In the middle, the clock is frozen at ten past ten. The model remembers it, but nothing has moved. On the right, it shows <b>ten fifteen</b>. That's a world model. I call this <b>off-screen evolution</b>. Each piece of my work answers one part of what it takes to show ten fifteen.</p>
+  </aside>
+</section>
+
+<!-- ===== 02-map.html ===== -->
+<!-- 02 · Map: the roadmap of Part 2 (ported from the world-model deck's s-map grid, re-built for the four stages).
+     Four stage columns Store · Evolve · Render · Check (text tiles: name + venue, a few words, role; published
+     venues bold, preprints plain, "Highlight" red; no thumbnails, they return on s-summary). Each head carries the stage's little clock (the same clock the
+     tracker carries: 10:10 stored in a card; ghost 10:10 jumping to 10:15; 10:15 in a viewfinder; 10:15 checked)
+     and the stage's question. Build 1 drops in the 13 tiles of the 16 first / co-first / corresponding-author papers
+     (ASUKA + extension, NeuroPictor + LEA and ICI CVPR + TPAMI share a tile and show both venues), the grey co-author line at the bottom of the
+     Render and Check cards (each co-authored paper under the stage it serves, as in the ledger) and the grey Act band. Role chips: filled = first or co-first author, outlined = (co-)corresponding author; the co-author
+     lines are labelled "Co-author", and all four Act papers (NAVA-WAM, ProWAM, DP4, ActiveVLA) are marked co-author (the user, 2026-12-03).
+     s-summary (08-close.html) repeats this grid with one answer per stage. -->
+<section class="slide" id="s-map" data-title="Four questions, and the work behind each" data-section="Roadmap" data-time="65">
+  <header class="hd">
+    <h2 class="title">Four questions, and the work behind each</h2>
+  </header>
+  <div class="bd">
+    <div class="mp-grid">
+      <div class="mp-col">
+        <div class="mp-head">
+          <div class="mp-name">
+            <svg class="mp-ico" viewBox="0 0 56 60" width="56" height="60" aria-hidden="true">
+              <rect class="mp-card" x="2" y="3" width="52" height="54" rx="10"></rect>
+              <g class="oc-clock" data-clock="10:10" data-r="19" transform="translate(28 30)"></g>
+            </svg>
+            <h3>Store</h3>
+          </div>
+          <p class="mp-q">What must the hidden state keep?</p>
+        </div>
+        <ul class="mp-tiles">
+          <li class="mp-tile" data-step="1" data-anim="fade"><p class="mp-t1"><b>NVG</b> <span class="mp-v pub">ICLR 2026</span></p><p class="mp-d">coarse-to-fine generation</p><span class="role first">first author</span></li>
+          <li class="mp-tile" data-step="1" data-anim="fade"><p class="mp-t1"><b>AffineTok</b> <span class="mp-v">Preprint 2026</span></p><p class="mp-d">diffusion-friendly tokenizer</p><span class="role corr">co-corresponding author</span></li>
+          <li class="mp-tile" data-step="1" data-anim="fade"><p class="mp-t1"><b>NeuroPictor</b> <span class="mp-v pub">ECCV 2024</span></p><p class="mp-t2">+ LEA, <span class="mp-v pub">TMLR 2024</span></p><p class="mp-d">images decoded from fMRI</p><span class="role first">co-first author</span></li>
+        </ul>
+      </div>
+      <div class="mp-col">
+        <div class="mp-head">
+          <div class="mp-name">
+            <svg class="mp-ico" viewBox="0 0 100 60" width="100" height="60" aria-hidden="true">
+              <g class="oc-clock ghost" data-clock="10:10" data-r="15" transform="translate(17 30)"></g>
+              <path class="mp-arrow" d="M38 30 H50 M45 24.5 L51 30 L45 35.5"></path>
+              <g class="oc-clock" data-clock="10:15" data-r="21" transform="translate(76 30)"></g>
+            </svg>
+            <h3>Evolve</h3>
+          </div>
+          <p class="mp-q">Can it move forward cheaply, without drift?</p>
+        </div>
+        <ul class="mp-tiles">
+          <li class="mp-tile" data-step="1" data-anim="fade"><p class="mp-t1"><b>FlashForward</b> <span class="mp-v">Preprint 2026</span></p><p class="mp-d">fast, stable long-video generation</p><span class="role first">first author</span></li>
+          <li class="mp-tile" data-step="1" data-anim="fade"><p class="mp-t1"><b>Adaptive Pruning</b> <span class="mp-v pub">ICLR 2025</span></p><p class="mp-d">one pruning run, every model size</p><span class="role corr">co-corresponding author</span></li>
+        </ul>
+      </div>
+      <div class="mp-col">
+        <div class="mp-head">
+          <div class="mp-name">
+            <svg class="mp-ico" viewBox="0 0 60 60" width="60" height="60" aria-hidden="true">
+              <path class="mp-vf" d="M2 14 V4 H14 M46 4 H58 V14 M58 46 V56 H46 M14 56 H2 V46"></path>
+              <g class="oc-clock" data-clock="10:15" data-r="19" transform="translate(30 30)"></g>
+            </svg>
+            <h3>Render</h3>
+          </div>
+          <p class="mp-q">Can it come back without invention, and stay changed?</p>
+        </div>
+        <ul class="mp-tiles">
+          <li class="mp-tile" data-step="1" data-anim="fade"><p class="mp-t1"><b>ASUKA</b> <span class="mp-v pub">CVPR 2025 <em class="mp-hl">Highlight</em></span></p><p class="mp-t2">+ extension, <span class="mp-v">Preprint 2026</span></p><p class="mp-d">inpainting without invented objects</p><span class="role first">first author</span></li>
+          <li class="mp-tile" data-step="1" data-anim="fade"><p class="mp-t1"><b>Partial2Global</b> <span class="mp-v pub">NeurIPS 2024</span></p><p class="mp-d">picking visual in-context examples</p><span class="role corr">corresponding author</span></li>
+          <li class="mp-tile" data-step="1" data-anim="fade"><p class="mp-t1"><b>SEELE</b> <span class="mp-v pub">TMLR 2024 · J2C</span></p><p class="mp-d">moving a subject within an image</p><span class="role first">first author</span></li>
+          <li class="mp-tile" data-step="1" data-anim="fade"><p class="mp-t1"><b>DIRECT</b> <span class="mp-v pub">ICML 2026</span></p><p class="mp-d">object insertion with 3D pose control</p><span class="role corr">co-corresponding author</span></li>
+        </ul>
+        <div class="mp-co" data-step="1" data-anim="fade"><p class="mp-co-l">Co-author</p><ul><li><b>C2F-Seg</b> occluded object shapes</li><li><b>StreetUnveiler</b> empty streets in 3D</li><li><b>ReasonGrounder</b> finds hidden objects</li><li><b>LeftRefill</b> reference-guided filling</li><li><b>Puffin</b> reads and sets the camera</li></ul></div>
+      </div>
+      <div class="mp-col">
+        <div class="mp-head">
+          <div class="mp-name">
+            <svg class="mp-ico" viewBox="0 0 66 60" width="66" height="60" aria-hidden="true">
+              <g class="oc-clock" data-clock="10:15" data-r="21" transform="translate(23 31)"></g>
+              <g class="mp-check" transform="translate(51 14)"><circle r="12"></circle><path d="M-6 0.5 L-1.8 4.6 L6 -4.2"></path></g>
+            </svg>
+            <h3>Check</h3>
+          </div>
+          <p class="mp-q">Can we check its data, and read its state?</p>
+        </div>
+        <ul class="mp-tiles">
+          <li class="mp-tile" data-step="1" data-anim="fade"><p class="mp-t1"><b>ICI</b> <span class="mp-v pub">CVPR 2020</span> + <span class="mp-v pub">TPAMI 2021</span></p><p class="mp-d">trusted pseudo-labels for few-shot</p><span class="role first">first author</span></li>
+          <li class="mp-tile" data-step="1" data-anim="fade"><p class="mp-t1"><b>SPR</b> <span class="mp-v pub">CVPR 2022</span></p><p class="mp-d">detecting wrong labels at scale</p><span class="role first">first author</span></li>
+          <li class="mp-tile" data-step="1" data-anim="fade"><p class="mp-t1"><b>Knockoffs-SPR</b> <span class="mp-v pub">TPAMI 2023</span></p><p class="mp-d">clean data, wrong-label rate bounded</p><span class="role first">first author</span></li>
+          <li class="mp-tile" data-step="1" data-anim="fade"><p class="mp-t1"><b>LexVLA</b> <span class="mp-v pub">NeurIPS 2024</span></p><p class="mp-d">image-text alignment in word space</p><span class="role corr">corresponding author</span></li>
+        </ul>
+        <div class="mp-co" data-step="1" data-anim="fade"><p class="mp-co-l">Co-author</p><ul><li><b>CReL</b> scores generator reliability</li><li><b>Test-time OOD</b> flags novel inputs</li></ul></div>
+      </div>
+      <div class="mp-actbox">
+        <p class="mp-lbl"><span class="mp-tail">→</span><span class="mp-actchip">Act</span><span class="mp-actq">where world models get used</span></p>
+        <div class="mp-acts">
+          <div class="mp-act" data-step="1" data-anim="fade"><p class="mp-t1"><b>ProWAM</b> <span class="mp-v">Preprint 2026</span></p><p class="mp-d">plans with imagined sub-goals</p><span class="role">co-author</span></div>
+          <div class="mp-act" data-step="1" data-anim="fade"><p class="mp-t1"><b>NAVA-WAM</b> <span class="mp-v">Preprint 2026</span></p><p class="mp-d">learns to act by watching video</p><span class="role">co-author</span></div>
+          <div class="mp-act" data-step="1" data-anim="fade"><p class="mp-t1"><b>DP4</b> <span class="mp-v pub">ICCV 2025</span></p><p class="mp-d">a 3D world model teaches the policy</p><span class="role">co-author</span></div>
+          <div class="mp-act" data-step="1" data-anim="fade"><p class="mp-t1"><b>ActiveVLA</b> <span class="mp-v pub">CVPR 2026</span></p><p class="mp-d">chooses where to look</p><span class="role">co-author</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>To show ten fifteen, a model has to do four things. First, <b>store</b>. While the clock is out of view, what must the hidden state keep? Second, <b>evolve</b>. When you look back, can the model move that state forward cheaply, without drift? Drift means small errors that pile up. Third, <b>render</b>. Can it draw the result without inventing anything, and keep a change once it's made? Fourth, <b>check</b>. Can we trust the data it learns from, and read out what its state holds?</p>
+    <p><em>[click]</em> Here's my work, sorted by the question it answers. It follows the order a model needs, not the order I did it. That's <b>sixteen papers</b> where I'm first, co-first or corresponding author. Thirteen are published, at CVPR, ECCV, NeurIPS, ICLR, ICML, TPAMI and TMLR. Three are 2026 preprints. And acting, where world models get used, is in the box at the bottom.</p>
+  </aside>
+</section>
+
+<!-- ===== 03-store.html ===== -->
+<!-- 03 · Store: what must a hidden visual state keep? s-nvg opens the chapter, then s-affinetok (an uncertain state is
+     an average; the average must still decode to the right meaning), then s-neuropictor (NeuroPictor + LEA, images
+     decoded from brain activity, one page). The full LEA slide (s-lea) is a backup in 09-backup.html.
+     Facts: /tmp/offjob/facts/affinetok.md, neuropictor.md, lea.md; NVG arXiv 2508.12811 Sec. 2.1-2.2. -->
+
+<!-- s-nvg · 70 s · 1 build. Step 0 = the key idea, NVG (Sec. 2.1, Figs. 1a-2) against VAR at the same number of
+     distinct tokens (1, 4, 16, 64, 256). Every tile is the same 16x16 latent grid of the paper's Fig. 1(a) dog.
+     Top row: VAR-style square blocks (1x1 ... 16x16). Middle row: NVG's real structure maps at stages 0, 2, 4, 6, 8,
+     read from the paper's figure (stages 1-6 recovered exactly: nested, equal-sized halves). Both rows paint each
+     region with its average colour in the final image, computed the same way. Bottom row: NVG's own canvases at those
+     stages (crops of the paper's figure). js/sec-03.js builds the tiles and, on a forward entry, splits the regions
+     column by column (each NVG region splits in two at every stage). Step 1 = the reference experiment (Fig. 1c). -->
+<section class="slide" id="s-nvg" data-title="A few coarse tokens fix the structure" data-section="Store" data-time="95">
+  <div class="track" data-at="store"></div>
+  <p class="recog">Geiger &amp; Schölkopf’s group follows our work</p>
+  <header class="hd">
+    <p class="kicker link">Store · how small can the state be?</p>
+    <h2 class="title">A few coarse tokens fix the structure</h2>
+  </header>
+  <div class="bd">
+    <div class="nvg-stage">
+      <div class="nvg-a" data-step-hide="1">
+        <div class="nvg-cmp">
+          <div class="nvg-hl">distinct tokens</div>
+          <div class="nvg-n num" data-col="0">1</div>
+          <div class="nvg-n num" data-col="1">4</div>
+          <div class="nvg-n num" data-col="2">16</div>
+          <div class="nvg-n num" data-col="3">64</div>
+          <div class="nvg-n num" data-col="4">256</div>
+
+          <div class="nvg-rl nvg-rl-var"><b>by resolution</b><span>VAR: bigger grid</span></div>
+          <svg class="nvg-t" data-kind="var" data-col="0" viewBox="0 0 16 16" aria-hidden="true"></svg>
+          <svg class="nvg-t" data-kind="var" data-col="1" viewBox="0 0 16 16" aria-hidden="true"></svg>
+          <svg class="nvg-t" data-kind="var" data-col="2" viewBox="0 0 16 16" aria-hidden="true"></svg>
+          <svg class="nvg-t" data-kind="var" data-col="3" viewBox="0 0 16 16" aria-hidden="true"></svg>
+          <svg class="nvg-t" data-kind="var" data-col="4" viewBox="0 0 16 16" aria-hidden="true"></svg>
+
+          <div class="nvg-rl"><b>by granularity</b><span>NVG: same grid</span></div>
+          <svg class="nvg-t" data-kind="nvg" data-col="0" viewBox="0 0 16 16" aria-hidden="true"></svg>
+          <svg class="nvg-t" data-kind="nvg" data-col="1" viewBox="0 0 16 16" aria-hidden="true"></svg>
+          <svg class="nvg-t" data-kind="nvg" data-col="2" viewBox="0 0 16 16" aria-hidden="true"></svg>
+          <svg class="nvg-t" data-kind="nvg" data-col="3" viewBox="0 0 16 16" aria-hidden="true"></svg>
+          <svg class="nvg-t" data-kind="nvg" data-col="4" viewBox="0 0 16 16" aria-hidden="true"></svg>
+
+          <div class="nvg-rl"><b>generated image</b><span>NVG</span></div>
+          <img class="nvg-c" data-col="0" src="media/nvg/dog-canvas-0.jpg" width="200" height="200" alt="NVG canvas with 1 token: one flat colour">
+          <img class="nvg-c" data-col="1" src="media/nvg/dog-canvas-2.jpg" width="200" height="200" alt="NVG canvas with 4 tokens: light below, dark above">
+          <img class="nvg-c" data-col="2" src="media/nvg/dog-canvas-4.jpg" width="200" height="200" alt="NVG canvas with 16 tokens: a blurry dog on a cushion">
+          <img class="nvg-c" data-col="3" src="media/nvg/dog-canvas-6.jpg" width="200" height="200" alt="NVG canvas with 64 tokens: the dog's pose is set">
+          <img class="nvg-c" data-col="4" src="media/nvg/dog-canvas-8.jpg" width="200" height="200" alt="NVG final image: a grey puppy on a cream and red cushion">
+        </div>
+      </div>
+      <div class="nvg-b" data-step="1" data-anim="fade">
+        <figure class="nvg-ref">
+          <img src="media/nvg/stage-variation-reference.jpg" alt="Reference: an apricot poodle on grass" width="256" height="256">
+          <figcaption>reference</figcaption>
+        </figure>
+        <svg class="nvg-arrow" viewBox="0 0 80 40" aria-hidden="true"><path d="M4 20h62M54 8l13 12-13 12"/></svg>
+        <div class="nvg-rows">
+          <div class="nvg-row"><span>generate 1–8</span><i class="seg f1"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i></div>
+          <div class="nvg-row"><span>generate 3–8</span><i class="seg f3"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i></div>
+          <div class="nvg-row"><span>generate 5–8</span><i class="seg f5"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i></div>
+          <div class="nvg-row"><span>generate 7–8</span><i class="seg f7"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>
+            <span class="nvg-axis num" aria-hidden="true"><em>stage</em><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></span></div>
+          <div class="nvg-legend"><span><i class="k-fix"></i>from reference</span><span><i class="k-gen"></i>generated</span></div>
+        </div>
+        <img class="nvg-grid" src="media/nvg/stage-variation-poodle.jpg" alt="Four rows of four poodle samples; the more early stages are fixed, the less the samples vary" width="1024" height="1024">
+        <div class="nvg-var">
+          <span>pose, colour vary</span>
+          <svg viewBox="0 0 40 400" preserveAspectRatio="none" aria-hidden="true"><path d="M20 6v376M8 366l12 18 12-18"/></svg>
+          <span>only details vary</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="src">NVG · ICLR 2026 · <span class="role first">first author</span></p>
+  <p class="concl" data-step="1" data-anim="fade"><b>Store</b> · the stored state can be tiny</p>
+  <aside class="notes">
+    <p>First stage: <b>store</b>. While the clock is out of view, how small can the state be? This is <b>NVG</b>, next visual granularity, my ICLR 2026 paper as first author. Image generators build pictures from tokens, small codes for image patches. The earlier approach, VAR, in the top row, grows an image by resolution. Here's the problem. Its early stages are just blocks, with no structure. NVG keeps the <b>same grid</b>, and grows the number of distinct tokens. Each stage splits every region in two, up to 256 tokens. The model first decides which positions share a token. That's the structure, in the middle row. Then it picks each region's token. At sixteen tokens, NVG already traces the edge of the cushion. And NVG beats VAR on image quality at every model size. Andreas Geiger and Bernhard Schölkopf's group already follows our work.</p>
+    <p><em>[click]</em> How much do those first tokens decide? We copy the early stages from this reference and generate the rest. Copy the first token alone, in the top row, and pose and colour vary. Copy up to stage six, in the bottom row, and they stay put. The details are what change. So a few coarse tokens anchor the image. The stored state can be <b>tiny</b>. Next, how should those tokens carry semantics?</p>
+  </aside>
+</section>
+
+<!-- s-affinetok · 60 s · 1 build. Step 0 = the key idea (arXiv 2608.23864, Fig. 1a, Eq. 8, Sec. 2.3.2 / Fig. 4 PMSA):
+     a noisy code could be a husky or a labrador, so the best guess is the average code (the posterior mean; in training a
+     small helper, G_post, predicts it); decoded and read in meaning space, it should land halfway between the two
+     meanings (Semantic Affine Consistency). Earlier tokenizers leave that path out of training (grey, "unchecked");
+     AffineTok's loss supervises the meaning of the predicted average code and trains the encoder (ink arrow).
+     js/sec-03.js plays the story on a forward entry. Photos: the paper's Fig. 3 husky / nearest-neighbour labrador
+     (256 px, shown at 210). Step 1 = the same check as a tokenizer-only test (Fig. 3 probe, decoded midpoint) and Fig. 1(b)
+     re-plotted from the PDF's vector data (14 tokenizers; Pearson of the extracted points = 0.960), one neutral colour. -->
+<section class="slide" id="s-affinetok" data-title="Align the semantics the generator actually decodes" data-section="Store" data-time="110">
+  <div class="track" data-at="store"></div>
+  <header class="hd">
+    <p class="kicker link">Store · how should the state carry semantics?</p>
+    <h2 class="title">Align the semantics the generator actually decodes</h2>
+  </header>
+  <div class="bd">
+    <div class="at-stage">
+      <!-- Key idea, after the paper's Fig. 1(a) and Sec. 2.1 (Eq. 2-8), in plain words. Top band = latent ("code"),
+           bottom band = semantic space (DINO features, "semantics"). Three semantics: the clean image's (the target); the one
+           a projector reads straight from the noisy code (earlier methods; its optimum is the average of semantics,
+           E[phi(D(z0)) | zt]); and the one the generator really produces (decode its posterior-mean prediction,
+           phi(D(E[z0 | zt]))). Eq. 6: the output's semantic error = (target vs average of semantics: what earlier methods
+           shrink) + (average of semantics vs semantics of the average code: the SAC gap), an exact orthogonal split.
+           Step 1: AffineTok trains the SAC gap (PMSA + GSCT, Sec. 2.3); the generator's semantics move next to the average
+           of semantics ("trained to agree", not a measured exact match).
+           Grey dashed = earlier methods; ink = the generator's real path; teal = SAC / AffineTok. -->
+      <div class="at-k" data-step-hide="2">
+        <svg class="at-svg" viewBox="0 0 1640 620" width="1640" height="620" aria-hidden="true">
+          <defs>
+            <marker id="at-ah-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" class="at-ah-ink"/></marker>
+            <marker id="at-ah-mut" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" class="at-ah-mut"/></marker>
+            <marker id="at-ah-acc" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" class="at-ah-acc"/></marker>
+          </defs>
+          <rect class="at-band" x="0" y="0" width="1640" height="176" rx="34"></rect>
+          <rect class="at-band" x="0" y="404" width="1640" height="216" rx="34"></rect>
+          <text class="at-space" x="34" y="40">code</text>
+          <text class="at-space" x="34" y="444">semantics</text>
+
+          <!-- code band: clean code -> add noise -> noisy code -> the generator denoises -> its best guess -->
+          <g class="at-g1"><rect class="at-sq" x="209" y="47" width="24" height="24" rx="4" opacity="1"></rect><rect class="at-sq" x="238" y="47" width="24" height="24" rx="4" opacity="0.5"></rect><rect class="at-sq" x="267" y="47" width="24" height="24" rx="4" opacity="0.8"></rect><rect class="at-sq" x="209" y="76" width="24" height="24" rx="4" opacity="0.35"></rect><rect class="at-sq" x="238" y="76" width="24" height="24" rx="4" opacity="0.9"></rect><rect class="at-sq" x="267" y="76" width="24" height="24" rx="4" opacity="0.6"></rect><rect class="at-sq" x="209" y="105" width="24" height="24" rx="4" opacity="0.7"></rect><rect class="at-sq" x="238" y="105" width="24" height="24" rx="4" opacity="0.3"></rect><rect class="at-sq" x="267" y="105" width="24" height="24" rx="4" opacity="0.85"></rect><text class="at-clab" x="250" y="162">clean code</text></g>
+          <g class="at-g2">
+            <path class="at-flow" d="M305 88 H437" marker-end="url(#at-ah-mut)"></path>
+            <rect class="at-proc" x="445" y="58" width="180" height="60" rx="14"></rect>
+            <text class="at-ptxt" x="535" y="97">add noise</text>
+            <path class="at-flow" d="M633 88 H765" marker-end="url(#at-ah-mut)"></path>
+          </g>
+          <g class="at-g3"><rect class="at-sq-n" x="779" y="47" width="24" height="24" rx="4" opacity="0.35"></rect><rect class="at-sq-n" x="808" y="47" width="24" height="24" rx="4" opacity="0.8"></rect><rect class="at-sq-n" x="837" y="47" width="24" height="24" rx="4" opacity="0.2"></rect><rect class="at-sq-n" x="779" y="76" width="24" height="24" rx="4" opacity="0.6"></rect><rect class="at-sq-n" x="808" y="76" width="24" height="24" rx="4" opacity="0.3"></rect><rect class="at-sq-n" x="837" y="76" width="24" height="24" rx="4" opacity="0.9"></rect><rect class="at-sq-n" x="779" y="105" width="24" height="24" rx="4" opacity="0.5"></rect><rect class="at-sq-n" x="808" y="105" width="24" height="24" rx="4" opacity="0.25"></rect><rect class="at-sq-n" x="837" y="105" width="24" height="24" rx="4" opacity="0.7"></rect><text class="at-clab" x="820" y="162">noisy code</text></g>
+          <g class="at-g4">
+            <path class="at-flow" d="M875 88 H1007" marker-end="url(#at-ah-mut)"></path>
+            <rect class="at-proc at-proc-g" x="1015" y="58" width="180" height="60" rx="14"></rect>
+            <text class="at-ptxt at-ptxt-g" x="1105" y="97">denoise</text>
+            <text class="at-gen" x="1105" y="44">the generator</text>
+            <path class="at-flow" d="M1203 88 H1335" marker-end="url(#at-ah-mut)"></path>
+          </g>
+          <g class="at-g5"><rect class="at-sq" x="1349" y="47" width="24" height="24" rx="4" opacity="0.75"></rect><rect class="at-sq" x="1378" y="47" width="24" height="24" rx="4" opacity="0.55"></rect><rect class="at-sq" x="1407" y="47" width="24" height="24" rx="4" opacity="0.7"></rect><rect class="at-sq" x="1349" y="76" width="24" height="24" rx="4" opacity="0.5"></rect><rect class="at-sq" x="1378" y="76" width="24" height="24" rx="4" opacity="0.75"></rect><rect class="at-sq" x="1407" y="76" width="24" height="24" rx="4" opacity="0.6"></rect><rect class="at-sq" x="1349" y="105" width="24" height="24" rx="4" opacity="0.65"></rect><rect class="at-sq" x="1378" y="105" width="24" height="24" rx="4" opacity="0.5"></rect><rect class="at-sq" x="1407" y="105" width="24" height="24" rx="4" opacity="0.7"></rect><text class="at-clab at-clab-g" x="1390" y="162">best guess: the average clean code</text></g>
+
+          <!-- left: the clean image's semantics (the target) -->
+          <g class="at-g6">
+            <path class="at-down-m" d="M250 176 V452" marker-end="url(#at-ah-mut)"></path>
+            <text class="at-dlab" x="272" y="300">decode, read semantics</text>
+            <circle class="at-true" cx="250" cy="478" r="16"></circle>
+            <circle class="at-true-c" cx="250" cy="478" r="6"></circle>
+            <text class="at-mlab" x="250" y="538">true semantics</text>
+            <text class="at-msub" x="250" y="570">of the clean image</text>
+          </g>
+          <!-- middle: earlier methods read semantics straight from the noisy code -->
+          <g class="at-g7">
+            <path class="at-down-old" d="M820 176 V246 M820 326 V452" marker-end="url(#at-ah-mut)"></path>
+            <rect class="at-projbox" x="655" y="246" width="330" height="80" rx="16"></rect>
+            <text class="at-projt" x="820" y="280">projector</text>
+            <text class="at-projs" x="820" y="312">earlier methods</text>
+            <circle class="at-avgm" cx="820" cy="478" r="16"></circle>
+            <text class="at-mlab" x="820" y="538">average of semantics</text>
+            <text class="at-msub" x="820" y="570">read from the noisy code</text>
+          </g>
+          <g class="at-g8">
+            <path class="at-seg-old" d="M280 478 H790" marker-start="url(#at-ah-mut)" marker-end="url(#at-ah-mut)"></path>
+            <text class="at-slab-old" x="535" y="456">earlier methods shrink this</text>
+          </g>
+          <!-- right: what the generator really produces: decode its best guess -->
+          <g class="at-g9">
+            <path class="at-down-gen" d="M1390 176 V452" marker-end="url(#at-ah-ink)" data-step-hide="1" data-anim="fade"></path>
+            <text class="at-dlab at-dlab-g" x="1368" y="300" data-step-hide="1" data-anim="fade">decode, read semantics</text>
+            <circle class="at-out" cx="1390" cy="478" r="15" data-step-hide="1" data-anim="fade"></circle>
+            <circle class="at-ghost" cx="1390" cy="478" r="15" data-step="1" data-anim="fade"></circle>
+            <text class="at-mlab at-mlab-g" x="1390" y="538" data-step-dim="1">semantics of the average code</text>
+            <text class="at-msub" x="1390" y="570" data-step-dim="1">what the generator outputs</text>
+          </g>
+          <g class="at-g10">
+            <path class="at-seg-sac" d="M850 478 H1360" marker-start="url(#at-ah-acc)" marker-end="url(#at-ah-acc)" data-step-hide="1" data-anim="fade"></path>
+            <text class="at-slab-sac" x="1105" y="456" data-step-hide="1" data-anim="fade">SAC gap · never trained before</text>
+          </g>
+          <!-- step 1: AffineTok trains the gap: the generator's semantics move next to the average of semantics -->
+          <path class="at-down-new" d="M1390 176 C1390 330, 860 300, 840 460" marker-end="url(#at-ah-ink)" data-step="1" data-anim="fade"></path>
+          <circle class="at-out at-out-new" cx="838" cy="478" r="15" data-step="1" data-anim="fade"></circle>
+          <g class="at-won" data-step="1" data-anim="fade">
+            <circle class="at-ok" cx="884" cy="447" r="15"></circle>
+            <path class="at-okm" d="M876 447 l6 6 l10 -11"></path>
+            <text class="at-wlab" x="910" y="456">AffineTok: trained to agree</text>
+          </g>
+        </svg>
+        <div class="at-foot">
+          <p class="at-eq" data-step-only="0" data-anim="fade">Proved, exactly: <b>semantic error of the output</b> = <span class="at-eq-old">what earlier methods shrink</span> + <span class="at-eq-sac">SAC gap</span></p>
+          <div class="at-how" data-step-only="1" data-anim="fade">
+            <span class="at-chip"><b>PMSA</b> supervise the semantics of the best guess</span>
+            <span class="at-chip"><b>GSCT</b> organise semantics alike across images</span>
+            <span class="at-tag">training only · generator unchanged</span>
+          </div>
+        </div>
+      </div>
+      <div class="at-res" data-step="2" data-anim="fade">
+        <div class="at-probe">
+          <p class="at-ptitle">A cheap probe of the gap</p>
+          <div class="at-pair">
+            <img src="media/affinetok/interp-query-husky.jpg" width="256" height="256" alt="Query: a husky">
+            <span class="at-plus">+</span>
+            <img src="media/affinetok/interp-neighbor-labrador.jpg" width="256" height="256" alt="Its nearest neighbour: a labrador">
+          </div>
+          <p class="at-pstep">↓ average the codes, decode</p>
+          <img class="at-pmid" src="media/affinetok/interp-decoded-blend.jpg" width="256" height="256" alt="The decoded midpoint from the paper's figure">
+          <p class="at-pstep">how far from halfway in semantics?</p>
+        </div>
+        <svg class="ac" viewBox="0 0 1100 650" width="1100" height="650" aria-label="Fourteen tokenizers: the test score against generation FID, Pearson r = 0.96">
+          <g class="ac-axes">
+            <line x1="130" y1="540" x2="1060" y2="540"></line>
+            <line x1="130" y1="40" x2="130" y2="540"></line>
+          </g>
+          <g class="ac-grid">
+            <line x1="130" y1="401.1" x2="1060" y2="401.1"></line>
+            <line x1="130" y1="262.2" x2="1060" y2="262.2"></line>
+            <line x1="130" y1="123.3" x2="1060" y2="123.3"></line>
+          </g>
+          <g class="ac-tx num">
+            <text x="223" y="576">55</text><text x="378" y="576">60</text><text x="533" y="576">65</text>
+            <text x="688" y="576">70</text><text x="843" y="576">75</text><text x="998" y="576">80</text>
+          </g>
+          <g class="ac-ty num">
+            <text x="112" y="548">0</text><text x="112" y="409">10</text><text x="112" y="270">20</text><text x="112" y="131">30</text>
+          </g>
+          <text class="ac-xt" x="595" y="630">test score on the tokenizer alone</text>
+          <text class="ac-yt" transform="translate(40 290) rotate(-90)">generation FID</text>
+          <text class="ac-better" x="1050" y="516">↙ lower is better on both axes</text>
+          <line class="ac-fit" x1="150.5" y1="503.5" x2="1020.6" y2="112.9"></line>
+          <g class="ac-dots">
+            <circle class="ac-dot" cx="196.6" cy="481.1" r="12"><title>RAE</title></circle>
+            <circle class="ac-dot" cx="214.6" cy="475.7" r="12"><title>DM-VAE</title></circle>
+            <circle class="ac-dot" cx="289.6" cy="453.2" r="12"><title>MAE-TOK</title></circle>
+            <circle class="ac-dot" cx="401.2" cy="421.0" r="12"><title>VA-VAE</title></circle>
+            <circle class="ac-dot" cx="403.4" cy="326.7" r="12"><title>VA-VAE(c64)</title></circle>
+            <circle class="ac-dot" cx="438.1" cy="373.9" r="12"><title>DE-TOK</title></circle>
+            <circle class="ac-dot" cx="545.1" cy="360.6" r="12"><title>REPAE-VAE</title></circle>
+            <circle class="ac-dot" cx="552.5" cy="319.7" r="12"><title>SOFT-VQ</title></circle>
+            <circle class="ac-dot" cx="736.0" cy="184.4" r="12"><title>IN-VAE</title></circle>
+            <circle class="ac-dot" cx="772.6" cy="251.4" r="12"><title>EQ-VAE</title></circle>
+            <circle class="ac-dot" cx="872.8" cy="212.6" r="12"><title>QW-VAE</title></circle>
+            <circle class="ac-dot" cx="896.6" cy="180.8" r="12"><title>SD-VAE</title></circle>
+            <circle class="ac-dot" cx="966.7" cy="174.3" r="12"><title>SD3-VAE</title></circle>
+            <circle class="ac-dot" cx="973.5" cy="67.6" r="12"><title>FLUX-VAE</title></circle>
+          </g>
+          <g class="ac-names">
+            <text x="178" y="456" text-anchor="end">RAE</text>
+            <text x="424" y="447">VA-VAE</text>
+            <text x="952" y="74" text-anchor="end">FLUX-VAE</text>
+          </g>
+          <text class="ac-r num" x="168" y="112">r = 0.96</text>
+          <text class="ac-rsub" x="170" y="154">14 tokenizers · best previous test: r = 0.89</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <p class="src">AffineTok · Preprint 2026 · <span class="role corr">co-corresponding author</span> · ImageNet 256²</p>
+  <p class="concl" data-step="2" data-anim="fade"><b>Store</b> · the state can be shaped so a generator recovers its semantics</p>
+  <aside class="notes">
+    <p>This is <b>AffineTok</b>, a 2026 preprint where I'm co-corresponding author. A tokenizer turns an image into a code. A diffusion generator learns to clean up a noisy code. Recent tokenizers add semantics with a projector, the dashed box. It reads semantics straight from the noisy code. At best, that gives the <b>average of semantics</b>. Here's the problem. The generator takes the solid path on the right. It predicts the <b>average clean code</b>, and then decodes it. Decoding isn't linear, so the two can differ. We prove the output's semantic error splits exactly into two parts. One is what earlier methods shrink. The other is this green gap, which nobody had trained. Closing it is called semantic affine consistency, or SAC.</p>
+    <p><em>[click]</em> AffineTok closes this gap in training, with the two add-ons at the bottom. A small helper predicts the best guess, and we supervise its semantics. One global token keeps semantics organised the same way across images. Both add-ons are dropped after training, so the generator is unchanged.</p>
+    <p><em>[click]</em> The gap also gives a cheap probe, on the tokenizer alone. Average the codes of a husky and a labrador, and decode. How far do the semantics land from halfway? Across fourteen tokenizers, this probe predicts generation FID, an image-quality score where lower is better. The correlation is <b>0.96</b>, above the best earlier test. And AffineTok itself sets a state-of-the-art FID on ImageNet, even without guidance. So the state can be shaped so a generator recovers its semantics.</p>
+  </aside>
+</section>
+
+
+<!-- s-neuropictor · 40 s · one page (no builds). What one person saw vs NeuroPictor's reconstruction from the scan
+     (arXiv 2403.18211, Fig. 10 pairs, Subject 1). The middle row names the key idea in four chips (Sec. 3.3, Fig. 3:
+     high-level semantic and low-level structure features from the scan both modulate Stable Diffusion); js/sec-03.js
+     lights them in order on a forward entry. LEA (TMLR 2024) is one clause in the notes and on the .src line. -->
+<section class="slide" id="s-neuropictor" data-title="Images decoded from the brain: layout, not just semantics" data-section="Store" data-time="50">
+  <div class="track" data-at="store"></div>
+  <p class="recog">Ranked #1 overall in an independent benchmark (AAAI’26 oral)</p>
+  <header class="hd">
+    <p class="kicker link">Store · what must the state keep?</p>
+    <h2 class="title">Images decoded from the brain: layout, not just semantics</h2>
+  </header>
+  <div class="bd">
+    <div class="np-a">
+      <p class="np-lab">what they saw</p>
+      <img src="media/neuropictor/np-seen.jpg" alt="Six photos a person saw in the scanner: a stop sign, a zebra, a train, a motorcycle, a clock tower, a surfer" width="1800" height="290">
+      <div class="np-mid">
+        <p class="np-lab">decoded from brain activity</p>
+        <div class="np-flow" aria-label="The brain scan gives semantics and layout, which both steer an image generator">
+          <span class="np-k">brain scan</span>
+          <svg class="np-ar" viewBox="0 0 56 24" aria-hidden="true"><path d="M2 12h44M38 4l9 8-9 8"/></svg>
+          <span class="np-k np-k2">semantics<small>what</small></span>
+          <span class="np-plus">+</span>
+          <span class="np-k np-k2">layout<small>where</small></span>
+          <svg class="np-ar" viewBox="0 0 56 24" aria-hidden="true"><path d="M2 12h44M38 4l9 8-9 8"/></svg>
+          <span class="np-k">image generator</span>
+        </div>
+      </div>
+      <img src="media/neuropictor/np-decoded.jpg" alt="The six images decoded from that person's brain activity: the same objects, layouts and poses" width="1800" height="290">
+    </div>
+  </div>
+  <p class="src">NeuroPictor · ECCV 2024 · <span class="role first">co-first author</span><span class="sep">|</span>LEA · TMLR 2024 · <span class="role first">co-first author</span></p>
+  <p class="concl"><b>Store</b> · a compact state can keep layout, not just semantics</p>
+  <aside class="notes">
+    <p>Beyond semantics, what must the state keep? Take the faintest signal there is. Someone looks at a photo while a scanner records their brain. On top is what they saw. Below is what we decode from the scan alone. This is <b>NeuroPictor</b>, my ECCV 2024 paper, as co-first author. Even the surfer's pose comes back. An independent benchmark, an oral at AAAI 2026, ranks it first overall. The scan steers an image generator at two levels. Semantics say what is there, and layout says where. Its companion, <b>LEA</b>, maps scans to pictures and back. That's TMLR 2024, again as co-first author. So a compact state can keep <b>layout</b>, not just semantics.</p>
+  </aside>
+</section>
+
+<!-- ===== 04-jump.html ===== -->
+<!-- 04 · Evolve (the "jump" stage, renamed by the user): s-anchors (FlashForward's key idea + the offscreen s-anchors
+     timeline) · s-ff-race (port of worldmodel s-ff-race step 0 + the s-ff-long end stills). FlashForward vocabulary:
+     renderer frames = --ours, clean anchors = --anchor, in-flight KV = --kv, finished chunks = --done,
+     baselines = --sf / --hiar. -->
+
+<!-- s-anchors · 85 s · 2 builds. Key idea of FlashForward (arXiv 2609.32540, Fig. 1b / Fig. 2 and Sec. 3; tiles are the
+     paper's own rover frames from the project page's mechanism panel, 180 x 96, shown at 168 x 90).
+     Step 0 = the renderer wavefront: rows = the 4 denoising steps, one GPU each; columns = chunks along video time; red
+     arrows = in-flight (stage-matched) KV read by the next chunk at the same step; the blue ribbon = one pipeline round.
+     The markup is the snapshot at round 5; js/sec-04.js sweeps rounds 1-5 on a forward entry.
+     Step 1 = clean anchors at latents 0, 10, 20 (every 2.5 s), planned ahead, guiding every chunk from both sides.
+     Step 2 = the scene swaps to the clock-test analogy (timeline + off-screen row: one jump over the 5-minute gap). -->
+<section class="slide" id="s-anchors" data-title="FlashForward: jump ahead, fill in without waiting" data-section="Evolve" data-time="95">
+  <div class="track" data-at="jump"></div>
+  <header class="hd">
+    <p class="kicker link">Evolve · how to move forward over a gap?</p>
+    <h2 class="title">FlashForward: jump ahead, fill in without waiting</h2>
+  </header>
+  <div class="bd">
+    <div class="an-stage">
+      <svg class="wf" viewBox="0 0 1700 680" width="1700" height="680" data-step-hide="2" aria-hidden="true">
+        <defs>
+          <clipPath id="an-wf-tile" clipPathUnits="objectBoundingBox"><rect width="1" height="1" rx="0.04" ry="0.075"/></clipPath>
+          <clipPath id="an-wf-grid"><rect x="250" y="146" width="1452" height="528"/></clipPath>
+        </defs>
+        <g class="wf-rib-clip" clip-path="url(#an-wf-grid)"><line class="wf-rib" x1="511.3" y1="606.8" x2="1222.7" y2="201.2"></line></g>
+        <g class="wf-labels">
+          <text class="wf-gpu" x="214" y="217">GPU 1</text>
+          <text class="wf-stp" x="214" y="249">step 1</text>
+          <text class="wf-gpu" x="214" y="339">GPU 2</text>
+          <text class="wf-stp" x="214" y="371">step 2</text>
+          <text class="wf-gpu" x="214" y="461">GPU 3</text>
+          <text class="wf-stp" x="214" y="493">step 3</text>
+          <text class="wf-gpu" x="214" y="583">GPU 4</text>
+          <text class="wf-stp" x="214" y="615">step 4</text>
+        </g>
+        <g class="wf-ghosts">
+          <rect class="wf-ghost" data-d="0" x="251" y="179" width="162" height="84" rx="6"></rect>
+          <rect class="wf-ghost" data-d="1" x="465" y="179" width="162" height="84" rx="6"></rect>
+          <rect class="wf-ghost" data-d="2" x="679" y="179" width="162" height="84" rx="6"></rect>
+          <rect class="wf-ghost" data-d="3" x="893" y="179" width="162" height="84" rx="6"></rect>
+          <rect class="wf-ghost" data-d="4" x="1107" y="179" width="162" height="84" rx="6"></rect>
+          <rect class="wf-ghost on" data-d="5" x="1321" y="179" width="162" height="84" rx="6"></rect>
+          <rect class="wf-ghost" data-d="1" x="251" y="301" width="162" height="84" rx="6"></rect>
+          <rect class="wf-ghost" data-d="2" x="465" y="301" width="162" height="84" rx="6"></rect>
+          <rect class="wf-ghost" data-d="3" x="679" y="301" width="162" height="84" rx="6"></rect>
+          <rect class="wf-ghost" data-d="4" x="893" y="301" width="162" height="84" rx="6"></rect>
+          <rect class="wf-ghost on" data-d="5" x="1107" y="301" width="162" height="84" rx="6"></rect>
+          <rect class="wf-ghost" data-d="2" x="251" y="423" width="162" height="84" rx="6"></rect>
+          <rect class="wf-ghost" data-d="3" x="465" y="423" width="162" height="84" rx="6"></rect>
+          <rect class="wf-ghost" data-d="4" x="679" y="423" width="162" height="84" rx="6"></rect>
+          <rect class="wf-ghost on" data-d="5" x="893" y="423" width="162" height="84" rx="6"></rect>
+          <rect class="wf-ghost" data-d="3" x="251" y="545" width="162" height="84" rx="6"></rect>
+          <rect class="wf-ghost" data-d="4" x="465" y="545" width="162" height="84" rx="6"></rect>
+          <rect class="wf-ghost on" data-d="5" x="679" y="545" width="162" height="84" rx="6"></rect>
+        </g>
+        <g class="wf-cells">
+          <g class="wf-cell" data-c="0" data-r="0" data-d="0">
+            <image href="media/flashforward/mech/c0-s92.jpg" x="248" y="176" width="168" height="90" preserveAspectRatio="none" clip-path="url(#an-wf-tile)"></image>
+            <rect class="wf-edge" x="248" y="176" width="168" height="90" rx="7"></rect>
+          </g>
+          <g class="wf-cell" data-c="1" data-r="0" data-d="1">
+            <image href="media/flashforward/mech/c1-s92.jpg" x="462" y="176" width="168" height="90" preserveAspectRatio="none" clip-path="url(#an-wf-tile)"></image>
+            <rect class="wf-edge" x="462" y="176" width="168" height="90" rx="7"></rect>
+          </g>
+          <g class="wf-cell" data-c="2" data-r="0" data-d="2">
+            <image href="media/flashforward/mech/c2-s92.jpg" x="676" y="176" width="168" height="90" preserveAspectRatio="none" clip-path="url(#an-wf-tile)"></image>
+            <rect class="wf-edge" x="676" y="176" width="168" height="90" rx="7"></rect>
+          </g>
+          <g class="wf-cell" data-c="3" data-r="0" data-d="3">
+            <image href="media/flashforward/mech/c3-s92.jpg" x="890" y="176" width="168" height="90" preserveAspectRatio="none" clip-path="url(#an-wf-tile)"></image>
+            <rect class="wf-edge" x="890" y="176" width="168" height="90" rx="7"></rect>
+          </g>
+          <g class="wf-cell live" data-c="4" data-r="0" data-d="4">
+            <image href="media/flashforward/mech/c4-s92.jpg" x="1104" y="176" width="168" height="90" preserveAspectRatio="none" clip-path="url(#an-wf-tile)"></image>
+            <rect class="wf-edge" x="1104" y="176" width="168" height="90" rx="7"></rect>
+          </g>
+          <g class="wf-cell" data-c="0" data-r="1" data-d="1">
+            <image href="media/flashforward/mech/c0-s65.jpg" x="248" y="298" width="168" height="90" preserveAspectRatio="none" clip-path="url(#an-wf-tile)"></image>
+            <rect class="wf-edge" x="248" y="298" width="168" height="90" rx="7"></rect>
+          </g>
+          <g class="wf-cell" data-c="1" data-r="1" data-d="2">
+            <image href="media/flashforward/mech/c1-s65.jpg" x="462" y="298" width="168" height="90" preserveAspectRatio="none" clip-path="url(#an-wf-tile)"></image>
+            <rect class="wf-edge" x="462" y="298" width="168" height="90" rx="7"></rect>
+          </g>
+          <g class="wf-cell" data-c="2" data-r="1" data-d="3">
+            <image href="media/flashforward/mech/c2-s65.jpg" x="676" y="298" width="168" height="90" preserveAspectRatio="none" clip-path="url(#an-wf-tile)"></image>
+            <rect class="wf-edge" x="676" y="298" width="168" height="90" rx="7"></rect>
+          </g>
+          <g class="wf-cell live" data-c="3" data-r="1" data-d="4">
+            <image href="media/flashforward/mech/c3-s65.jpg" x="890" y="298" width="168" height="90" preserveAspectRatio="none" clip-path="url(#an-wf-tile)"></image>
+            <rect class="wf-edge" x="890" y="298" width="168" height="90" rx="7"></rect>
+          </g>
+          <g class="wf-cell" data-c="0" data-r="2" data-d="2">
+            <image href="media/flashforward/mech/c0-s38.jpg" x="248" y="420" width="168" height="90" preserveAspectRatio="none" clip-path="url(#an-wf-tile)"></image>
+            <rect class="wf-edge" x="248" y="420" width="168" height="90" rx="7"></rect>
+          </g>
+          <g class="wf-cell" data-c="1" data-r="2" data-d="3">
+            <image href="media/flashforward/mech/c1-s38.jpg" x="462" y="420" width="168" height="90" preserveAspectRatio="none" clip-path="url(#an-wf-tile)"></image>
+            <rect class="wf-edge" x="462" y="420" width="168" height="90" rx="7"></rect>
+          </g>
+          <g class="wf-cell live" data-c="2" data-r="2" data-d="4">
+            <image href="media/flashforward/mech/c2-s38.jpg" x="676" y="420" width="168" height="90" preserveAspectRatio="none" clip-path="url(#an-wf-tile)"></image>
+            <rect class="wf-edge" x="676" y="420" width="168" height="90" rx="7"></rect>
+          </g>
+          <g class="wf-cell fin" data-c="0" data-r="3" data-d="3">
+            <image href="media/flashforward/mech/c0-s18.jpg" x="248" y="542" width="168" height="90" preserveAspectRatio="none" clip-path="url(#an-wf-tile)"></image>
+            <image class="wf-clean" href="media/flashforward/mech/c0-s00.jpg" x="248" y="542" width="168" height="90" preserveAspectRatio="none" clip-path="url(#an-wf-tile)"></image>
+            <rect class="wf-edge" x="248" y="542" width="168" height="90" rx="7"></rect>
+            <g class="wf-ok"><circle cx="412" cy="546" r="17"></circle><path d="M404 546 l5.5 5.5 l10 -11"></path></g>
+          </g>
+          <g class="wf-cell live" data-c="1" data-r="3" data-d="4">
+            <image href="media/flashforward/mech/c1-s18.jpg" x="462" y="542" width="168" height="90" preserveAspectRatio="none" clip-path="url(#an-wf-tile)"></image>
+            <rect class="wf-edge" x="462" y="542" width="168" height="90" rx="7"></rect>
+          </g>
+        </g>
+        <g class="wf-arrows">
+          <g class="wf-kv" data-d="0"><line x1="421" y1="221" x2="443" y2="221"></line><path d="M457 221 L443 228.5 L443 213.5 Z"></path></g>
+          <g class="wf-stepa" data-d="0"><line x1="332" y1="271" x2="332" y2="281"></line><path d="M332 293 L325.5 281 L338.5 281 Z"></path></g>
+          <g class="wf-kv" data-d="1"><line x1="635" y1="221" x2="657" y2="221"></line><path d="M671 221 L657 228.5 L657 213.5 Z"></path></g>
+          <g class="wf-stepa" data-d="1"><line x1="546" y1="271" x2="546" y2="281"></line><path d="M546 293 L539.5 281 L552.5 281 Z"></path></g>
+          <g class="wf-kv" data-d="2"><line x1="849" y1="221" x2="871" y2="221"></line><path d="M885 221 L871 228.5 L871 213.5 Z"></path></g>
+          <g class="wf-stepa" data-d="2"><line x1="760" y1="271" x2="760" y2="281"></line><path d="M760 293 L753.5 281 L766.5 281 Z"></path></g>
+          <g class="wf-kv" data-d="3"><line x1="1063" y1="221" x2="1085" y2="221"></line><path d="M1099 221 L1085 228.5 L1085 213.5 Z"></path></g>
+          <g class="wf-stepa" data-d="3"><line x1="974" y1="271" x2="974" y2="281"></line><path d="M974 293 L967.5 281 L980.5 281 Z"></path></g>
+          <g class="wf-kv on" data-d="4"><line x1="1277" y1="221" x2="1299" y2="221"></line><path d="M1313 221 L1299 228.5 L1299 213.5 Z"></path></g>
+          <g class="wf-stepa on" data-d="4"><line x1="1188" y1="271" x2="1188" y2="281"></line><path d="M1188 293 L1181.5 281 L1194.5 281 Z"></path></g>
+          <g class="wf-kv" data-d="1"><line x1="421" y1="343" x2="443" y2="343"></line><path d="M457 343 L443 350.5 L443 335.5 Z"></path></g>
+          <g class="wf-stepa" data-d="1"><line x1="332" y1="393" x2="332" y2="403"></line><path d="M332 415 L325.5 403 L338.5 403 Z"></path></g>
+          <g class="wf-kv" data-d="2"><line x1="635" y1="343" x2="657" y2="343"></line><path d="M671 343 L657 350.5 L657 335.5 Z"></path></g>
+          <g class="wf-stepa" data-d="2"><line x1="546" y1="393" x2="546" y2="403"></line><path d="M546 415 L539.5 403 L552.5 403 Z"></path></g>
+          <g class="wf-kv" data-d="3"><line x1="849" y1="343" x2="871" y2="343"></line><path d="M885 343 L871 350.5 L871 335.5 Z"></path></g>
+          <g class="wf-stepa" data-d="3"><line x1="760" y1="393" x2="760" y2="403"></line><path d="M760 415 L753.5 403 L766.5 403 Z"></path></g>
+          <g class="wf-kv on" data-d="4"><line x1="1063" y1="343" x2="1085" y2="343"></line><path d="M1099 343 L1085 350.5 L1085 335.5 Z"></path></g>
+          <g class="wf-stepa on" data-d="4"><line x1="974" y1="393" x2="974" y2="403"></line><path d="M974 415 L967.5 403 L980.5 403 Z"></path></g>
+          <g class="wf-kv" data-d="2"><line x1="421" y1="465" x2="443" y2="465"></line><path d="M457 465 L443 472.5 L443 457.5 Z"></path></g>
+          <g class="wf-stepa" data-d="2"><line x1="332" y1="515" x2="332" y2="525"></line><path d="M332 537 L325.5 525 L338.5 525 Z"></path></g>
+          <g class="wf-kv" data-d="3"><line x1="635" y1="465" x2="657" y2="465"></line><path d="M671 465 L657 472.5 L657 457.5 Z"></path></g>
+          <g class="wf-stepa" data-d="3"><line x1="546" y1="515" x2="546" y2="525"></line><path d="M546 537 L539.5 525 L552.5 525 Z"></path></g>
+          <g class="wf-kv on" data-d="4"><line x1="849" y1="465" x2="871" y2="465"></line><path d="M885 465 L871 472.5 L871 457.5 Z"></path></g>
+          <g class="wf-stepa on" data-d="4"><line x1="760" y1="515" x2="760" y2="525"></line><path d="M760 537 L753.5 525 L766.5 525 Z"></path></g>
+          <g class="wf-kv" data-d="3"><line x1="421" y1="587" x2="443" y2="587"></line><path d="M457 587 L443 594.5 L443 579.5 Z"></path></g>
+          <g class="wf-kv on" data-d="4"><line x1="635" y1="587" x2="657" y2="587"></line><path d="M671 587 L657 594.5 L657 579.5 Z"></path></g>
+        </g>
+        <g class="wf-key">
+          <g class="wf-kv on"><line x1="1236" y1="465" x2="1276" y2="465"></line><path d="M1290 465 L1276 472.5 L1276 457.5 Z"></path></g>
+          <text class="wf-kt kv" x="1308" y="474">in-flight memory</text>
+          <text class="wf-ks" x="1308" y="510">read before the chunk is done</text>
+          <line class="wf-rib wf-rib-key" x1="1242" y1="602" x2="1284" y2="560"></line>
+          <text class="wf-kt ours" x="1308" y="580">one round</text>
+          <text class="wf-ks" x="1308" y="616">all 4 GPUs busy at once</text>
+        </g>
+        <g class="wf-axis"><text class="wf-stp" x="214" y="677">video time</text><line x1="248" y1="668" x2="1682" y2="668"></line><path d="M1696 668 L1682 675 L1682 661 Z"></path></g>
+        <g class="wf-anchors" data-step="1" data-anim="none">
+          <text class="wf-at" x="214" y="40">clean anchors</text>
+          <text class="wf-stp" x="214" y="74">planned ahead</text>
+          <line class="wf-pl" x1="426" y1="45" x2="880" y2="45"></line>
+          <text class="wf-gap" x="653" y="31">2.5 s</text>
+          <line class="wf-pl" x1="1068" y1="45" x2="1522" y2="45"></line>
+          <text class="wf-gap" x="1295" y="31">2.5 s</text>
+          <g class="wf-guide">
+            <line class="wf-gl" x1="332" y1="96" x2="332" y2="142"></line>
+            <line class="wf-gl" x1="974" y1="96" x2="974" y2="142"></line>
+            <line class="wf-gl" x1="1616" y1="96" x2="1616" y2="142"></line>
+            <line class="wf-gl" x1="332" y1="142" x2="1616" y2="142"></line>
+            <g class="wf-ga"><line x1="332" y1="142" x2="332" y2="157"></line><path d="M332 169 L325.5 157 L338.5 157 Z"></path></g>
+            <g class="wf-ga"><line x1="546" y1="142" x2="546" y2="157"></line><path d="M546 169 L539.5 157 L552.5 157 Z"></path></g>
+            <g class="wf-ga"><line x1="760" y1="142" x2="760" y2="157"></line><path d="M760 169 L753.5 157 L766.5 157 Z"></path></g>
+            <g class="wf-ga"><line x1="974" y1="142" x2="974" y2="157"></line><path d="M974 169 L967.5 157 L980.5 157 Z"></path></g>
+            <g class="wf-ga"><line x1="1188" y1="142" x2="1188" y2="157"></line><path d="M1188 169 L1181.5 157 L1194.5 157 Z"></path></g>
+            <g class="wf-ga"><line x1="1402" y1="142" x2="1402" y2="157"></line><path d="M1402 169 L1395.5 157 L1408.5 157 Z"></path></g>
+            <g class="wf-ga"><line x1="1616" y1="142" x2="1616" y2="157"></line><path d="M1616 169 L1609.5 157 L1622.5 157 Z"></path></g>
+            <text class="wf-gt" x="653" y="126">guide every chunk in between</text>
+            <text class="wf-gt" x="1295" y="126">from both sides</text>
+          </g>
+          <g class="wf-anc" data-c="0">
+            <image href="media/flashforward/mech/c0-s00.jpg" x="248" y="0" width="168" height="90" preserveAspectRatio="none" clip-path="url(#an-wf-tile)"></image>
+            <rect class="wf-aedge" x="248" y="0" width="168" height="90" rx="7"></rect>
+          </g>
+          <g class="wf-anc" data-c="3">
+            <image href="media/flashforward/mech/c3-s00.jpg" x="890" y="0" width="168" height="90" preserveAspectRatio="none" clip-path="url(#an-wf-tile)"></image>
+            <rect class="wf-aedge" x="890" y="0" width="168" height="90" rx="7"></rect>
+          </g>
+          <g class="wf-anc" data-c="6">
+            <image href="media/flashforward/mech/c6-s00.jpg" x="1532" y="0" width="168" height="90" preserveAspectRatio="none" clip-path="url(#an-wf-tile)"></image>
+            <rect class="wf-aedge" x="1532" y="0" width="168" height="90" rx="7"></rect>
+          </g>
+        </g>
+      </svg>
+      <div class="an-scene" data-step="2" data-anim="fade">
+        <svg class="an" viewBox="0 70 1700 480" width="1700" height="480" aria-hidden="true">
+          <text class="an-name ff" x="0" y="128">FlashForward</text>
+          <text class="oc-xs" x="0" y="164">video, chunk by chunk</text>
+          <g class="an-row1">
+            <rect class="an-anc" data-k="0" x="290" y="92" width="16" height="80" rx="3"></rect>
+            <rect class="an-cell" data-k="0" data-j="1" x="312" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="0" data-j="2" x="334" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="0" data-j="3" x="356" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="0" data-j="4" x="378" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="0" data-j="5" x="400" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="0" data-j="6" x="422" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="0" data-j="7" x="444" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="0" data-j="8" x="466" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="0" data-j="9" x="488" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-anc" data-k="1" x="510" y="92" width="16" height="80" rx="3"></rect>
+            <rect class="an-cell" data-k="1" data-j="1" x="532" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="1" data-j="2" x="554" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="1" data-j="3" x="576" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="1" data-j="4" x="598" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="1" data-j="5" x="620" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="1" data-j="6" x="642" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="1" data-j="7" x="664" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="1" data-j="8" x="686" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="1" data-j="9" x="708" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-anc" data-k="2" x="730" y="92" width="16" height="80" rx="3"></rect>
+            <rect class="an-cell" data-k="2" data-j="1" x="752" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="2" data-j="2" x="774" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="2" data-j="3" x="796" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="2" data-j="4" x="818" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="2" data-j="5" x="840" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="2" data-j="6" x="862" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="2" data-j="7" x="884" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="2" data-j="8" x="906" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="2" data-j="9" x="928" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-anc" data-k="3" x="950" y="92" width="16" height="80" rx="3"></rect>
+            <rect class="an-cell" data-k="3" data-j="1" x="972" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="3" data-j="2" x="994" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="3" data-j="3" x="1016" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="3" data-j="4" x="1038" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="3" data-j="5" x="1060" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="3" data-j="6" x="1082" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="3" data-j="7" x="1104" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="3" data-j="8" x="1126" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="3" data-j="9" x="1148" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-anc" data-k="4" x="1170" y="92" width="16" height="80" rx="3"></rect>
+            <rect class="an-cell" data-k="4" data-j="1" x="1192" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="4" data-j="2" x="1214" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="4" data-j="3" x="1236" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="4" data-j="4" x="1258" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="4" data-j="5" x="1280" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="4" data-j="6" x="1302" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="4" data-j="7" x="1324" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="4" data-j="8" x="1346" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="4" data-j="9" x="1368" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-anc" data-k="5" x="1390" y="92" width="16" height="80" rx="3"></rect>
+            <rect class="an-cell" data-k="5" data-j="1" x="1412" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="5" data-j="2" x="1434" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="5" data-j="3" x="1456" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="5" data-j="4" x="1478" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="5" data-j="5" x="1500" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="5" data-j="6" x="1522" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="5" data-j="7" x="1544" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="5" data-j="8" x="1566" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell" data-k="5" data-j="9" x="1588" y="104" width="16" height="56" rx="3"></rect>
+            <rect class="an-anc" data-k="6" x="1610" y="92" width="16" height="80" rx="3"></rect>
+            <rect class="an-cell" data-k="6" data-j="1" x="1632" y="104" width="16" height="56" rx="3"></rect>
+          </g>
+          <text class="oc-sm an-mid an-key" x="969" y="222"><tspan class="an-ka">clean anchors</tspan> placed ahead, every 2.5 s · <tspan class="an-kf">frames</tspan> filled in between</text>
+
+          <g class="an-row2"><g transform="translate(0 40)">
+            <text class="an-name" x="0" y="388">Off-screen</text>
+            <text class="oc-xs" x="0" y="424">one region over time</text>
+            <rect class="an-cell an-pre" data-n="0" x="290" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-pre" data-n="1" x="312" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-pre" data-n="2" x="334" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-pre" data-n="3" x="356" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-pre" data-n="4" x="378" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-pre" data-n="5" x="400" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-pre" data-n="6" x="422" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-pre" data-n="7" x="444" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-pre" data-n="8" x="466" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-pre" data-n="9" x="488" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-pre" data-n="10" x="510" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-pre" data-n="11" x="532" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-pre" data-n="12" x="554" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-pre" data-n="13" x="576" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-pre" data-n="14" x="598" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-pre" data-n="15" x="620" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-pre" data-n="16" x="642" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-pre" data-n="17" x="664" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-gap" x="682" y="364" width="658" height="56" rx="10"></rect>
+            <text class="oc-sm an-mid an-gapt" x="1011" y="401">looked away · nothing rendered</text>
+            <path class="an-arc" d="M672 356 C672 262 1354 262 1354 344"></path>
+            <text class="an-jt an-mid" x="1011" y="270">one jump</text>
+            <rect class="an-anc an-land" x="1346" y="352" width="16" height="80" rx="3"></rect>
+            <rect class="an-cell an-post" data-n="0" x="1368" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-post" data-n="1" x="1390" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-post" data-n="2" x="1412" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-post" data-n="3" x="1434" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-post" data-n="4" x="1456" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-post" data-n="5" x="1478" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-post" data-n="6" x="1500" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-post" data-n="7" x="1522" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-post" data-n="8" x="1544" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-post" data-n="9" x="1566" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-post" data-n="10" x="1588" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-post" data-n="11" x="1610" y="364" width="16" height="56" rx="3"></rect>
+            <rect class="an-cell an-post" data-n="12" x="1632" y="364" width="16" height="56" rx="3"></rect>
+            <path class="an-brace" d="M682 440 V452 H1340 V440"></path>
+            <text class="an-d an-mid" x="1011" y="494">5 min</text>
+          </g></g>
+        </svg>
+        <p class="an-say">Same move: the gap is how long you looked away.</p>
+      </div>
+    </div>
+  </div>
+  <p class="src">FlashForward · Preprint 2026 · <span class="role first">first author</span></p>
+  <aside class="notes">
+    <p>Second stage: <b>evolve</b>, from ten past ten to ten fifteen. This is <b>FlashForward</b>, a 2026 preprint where I'm first author. It makes long videos chunk by chunk. Each chunk starts as pure noise. It's cleaned in four steps, top to bottom. Here's the problem. Each chunk needs a memory of the chunks before it, called the KV cache. Usually, it's rebuilt with extra passes that don't move the video forward. And the next chunk waits for them. Our idea is to <b>read the memory in flight</b>. The next chunk reads the earlier chunks at the same step, while they're still noisy. Those are the red arrows. So all four steps run at once, one GPU each, like an assembly line. Every pass now moves the video forward.</p>
+    <p><em>[click]</em> Noisy memory on its own drifts. So a planner first places <b>clean anchors</b> ahead, along the top, every two and a half seconds. Anchors on both sides guide every chunk in between. They hold the coarse structure, like NVG's coarse tokens, but in time. The in-flight memory carries the fine motion.</p>
+    <p><em>[click]</em> Now the clock test, in the bottom row. Looking away is one longer gap. Nothing is rendered while you're away. One clean anchor lands at the moment you look back. Rendering picks up from there. <b>Jump coarse, render fine.</b></p>
+  </aside>
+</section>
+
+<!-- s-ff-race (dark) · 60 s · 1 build. Step 0 = the race, played at 5× (denoising time for a 65 s video, mean of 20
+     videos, 1.3B · 480p, 4 GPUs; js/sec-04.js; all bars on one time axis, so each stops at its own time). Step 1 = each tile cross-fades to its t = 62 s still (second prompt,
+     from worldmodel s-ff-long) and the VBench-Long totals appear under the bars. -->
+<section class="slide dark" id="s-ff-race" data-title="Rolling forward, 3.06× faster than Self-Forcing" data-section="Evolve" data-time="65" data-steps="1">
+  <div class="track" data-at="jump"></div>
+  <header class="hd">
+    <p class="kicker link">Evolve · is it fast and stable?</p>
+    <h2 class="title">Rolling forward, <span class="t-ours">3.06×</span> faster than Self-Forcing</h2>
+  </header>
+  <div class="bd">
+    <div class="rc-main">
+      <div class="rc-top">
+        <span class="chip rc-chip">65 s videos · same prompt · 1.3B · 480p · 4 GPUs</span>
+        <span class="rc-key caption"><i></i>bar = mean denoising time · played at 5×</span>
+      </div>
+      <div class="rc-grid" data-sync>
+        <div class="rc-col" data-m="sf">
+          <figure class="vid sf">
+            <video data-rate="5" data-autoplay muted playsinline preload="none"
+                   poster="media/flashforward/sketch65-self-forcing-poster.jpg" src="media/flashforward/sketch65-self-forcing.mp4"></video>
+            <img class="rc-end" data-step="1" data-anim="fade" src="media/flashforward/knit65-self-forcing-end.jpg" alt="Self-Forcing at t = 62 s: collapsed into banded noise">
+            <figcaption class="vid-label">Self-Forcing</figcaption>
+            <span class="rc-t num" data-step="1" data-anim="fade">t = 62 s</span>
+          </figure>
+          <div class="rc-race"><div class="rc-track"><i></i></div><span class="rc-time num">0.0 s</span></div>
+          <p class="rc-score num" data-step="1" data-anim="up"><span class="a">0.8258</span><i>→</i><span class="b">0.7806</span></p>
+        </div>
+        <div class="rc-col" data-m="hiar">
+          <figure class="vid hiar">
+            <video data-rate="5" data-autoplay muted playsinline preload="none"
+                   poster="media/flashforward/sketch65-hiar-poster.jpg" src="media/flashforward/sketch65-hiar.mp4"></video>
+            <img class="rc-end" data-step="1" data-anim="fade" src="media/flashforward/knit65-hiar-end.jpg" alt="HiAR at t = 62 s: the face has turned doll-like">
+            <figcaption class="vid-label">HiAR</figcaption>
+            <span class="rc-t num" data-step="1" data-anim="fade">t = 62 s</span>
+          </figure>
+          <div class="rc-race"><div class="rc-track"><i></i></div><span class="rc-time num">0.0 s</span></div>
+          <p class="rc-score num" data-step="1" data-anim="up"><span class="a">0.8265</span><i>→</i><span class="b">0.8219</span></p>
+        </div>
+        <div class="rc-col" data-m="ours">
+          <figure class="vid ours">
+            <video data-rate="5" data-autoplay muted playsinline preload="none"
+                   poster="media/flashforward/sketch65-ours-poster.jpg" src="media/flashforward/sketch65-ours.mp4"></video>
+            <img class="rc-end" data-step="1" data-anim="fade" src="media/flashforward/knit65-ours-end.jpg" alt="FlashForward at t = 62 s: same person, same scene">
+            <figcaption class="vid-label">FlashForward</figcaption>
+            <span class="rc-t num" data-step="1" data-anim="fade">t = 62 s</span>
+          </figure>
+          <div class="rc-race"><div class="rc-track"><i></i></div><span class="rc-time num">0.0 s</span></div>
+          <p class="rc-score num" data-step="1" data-anim="up"><span class="a">0.8404</span><i>→</i><span class="b">0.8395</span></p>
+        </div>
+      </div>
+      <p class="rc-cap caption" data-step="1" data-anim="fade">Last frames of a second prompt · VBench-Long total, 20 s → 65 s</p>
+    </div>
+  </div>
+  <p class="src">FlashForward · Preprint 2026 · <span class="role first">first author</span><span class="sep">|</span>Self-Forcing at its fastest (1 GPU): 57.89 s</p>
+  <p class="concl" data-step="1" data-anim="fade"><b>Evolve</b> · long roll-outs can be fast and stable</p>
+  <aside class="notes">
+    <p>After the jump, rendering has to be fast. Here's a race, at five times speed. Each model makes a sixty-five-second video on the same four GPUs. The bar under each video shows its average denoising time. On the left, Self-Forcing, the standard baseline, needs sixty-five seconds. On the right, FlashForward, in blue, needs twenty-one. That's <b>3.06 times faster</b>, at 1.3 billion parameters and 480p. HiAR, in the middle, is the newest baseline. Our lead over it grows with scale. At 720p and 14 billion parameters, we're <b>1.68 times faster</b>.</p>
+    <p><em>[click]</em> And it stays stable. Here's a second video, sixty-two seconds in. Self-Forcing has collapsed into noise. In HiAR, the face has turned doll-like. Ours is still the <b>same person</b> in the same scene. Below are VBench-Long scores, a standard long-video quality measure. Ours holds at 0.84 from twenty seconds to sixty-five. So long roll-outs can be fast and stable. That's exactly what a jump needs.</p>
+  </aside>
+</section>
+
+<!-- ===== 05-render.html ===== -->
+<!-- 05 · Render: can it come back without invention, and stay changed? Slides: s-asuka, s-p2g, s-seele, s-direct.
+     Each work shows its key idea as a native diagram, animated on the forward step (js/sec-05.js); any other entry
+     (back, jump, overview, print, ?static) shows the final state at once. Colours on these slides: red (--kv) = an
+     invented fill / a failed pick; blue (--ours) = what our method adds, and our result; grey = unchanged parts. -->
+
+<section class="slide" id="s-asuka" data-title="ASUKA: fill from context" data-section="Render" data-time="95">
+  <div class="track" data-at="render"></div>
+  <header class="hd">
+    <p class="kicker link">Render · can it fill in without inventing?</p>
+    <h2 class="title">Fill from context, add nothing</h2>
+  </header>
+  <div class="bd">
+    <div class="ak-cell">
+      <!-- Steps 0-2: the key idea (CVPR 2025, Fig. 2a): a frozen latent generator, steered at step 1 by a text prompt
+           (Stable Diffusion: invents), at step 2 by the MAE's blurry guess from the visible pixels (Sec. 3.1), and a
+           decoder retrained to see the real visible pixels (Sec. 3.2). Same frozen generator in both. -->
+      <div class="ak" data-step-hide="3" data-anim="fade">
+        <svg class="ak-wires" viewBox="0 0 1700 560" aria-hidden="true">
+          <!-- always: input -> generator -> decoder -> output, condition slot -> generator -->
+          <path class="w" d="M420 365H676"/><path class="hd" d="M674 356L686 365L674 374Z"/>
+          <path class="w" d="M800 256V276"/><path class="hd" d="M791 274L800 286L809 274Z"/>
+          <path class="w" d="M910 365H976"/><path class="hd" d="M974 356L986 365L974 374Z"/>
+          <path class="w" d="M1130 365H1264"/><path class="hd" d="M1262 356L1274 365L1262 374Z"/>
+          <rect class="ak-box" x="690" y="290" width="220" height="150" rx="20"/>
+          <rect class="ak-flash" x="690" y="290" width="220" height="150" rx="20"/>
+          <g class="ak-snow" transform="translate(734 365)">
+            <path d="M0 -19V19M-16.5 -9.5L16.5 9.5M-16.5 9.5L16.5 -9.5"/>
+            <path d="M-5 -15L0 -10L5 -15M-5 15L0 10L5 15M-15.5 -3L-9 -5L-11 -11.5M15.5 3L9 5L11 11.5M-15.5 3L-9 5L-11 11.5M15.5 -3L9 -5L11 -11.5"/>
+          </g>
+          <text class="ak-t1" x="762" y="355">frozen</text>
+          <text class="ak-t2" x="762" y="388">generator</text>
+          <polygon class="ak-dec" points="990,300 1130,280 1130,450 990,430"/>
+          <polygon class="ak-dec-on" data-step="2" data-anim="fade" points="990,300 1130,280 1130,450 990,430"/>
+          <text class="ak-t2 mid" x="1060" y="374">decoder</text>
+          <!-- step 2, blue: what ASUKA adds -->
+          <g class="ak-new" data-step="2" data-anim="fade">
+            <g class="wire k1"><path class="w ours" d="M420 148H478"/><path class="hd ours" d="M476 139L488 148L476 157Z"/></g>
+            <g class="wire k2"><path class="w ours" d="M620 148H676"/><path class="hd ours" d="M674 139L686 148L674 157Z"/></g>
+            <g class="wire k3"><path class="w ours" d="M330 450V530H1060V454"/><path class="hd ours" d="M1051 456L1060 444L1069 456Z"/></g>
+            <text class="ak-lbl k3t" x="700" y="516">visible pixels</text>
+          </g>
+        </svg>
+        <figure class="ak-tile ak-in">
+          <div class="pic"><img src="media/asuka/car-input.jpg" alt="Person in front of a red car, masked"></div>
+          <figcaption>Masked input</figcaption>
+        </figure>
+        <div class="ak-mae" data-step="2" data-anim="fade">MAE</div>
+        <p class="ak-slot-lbl">steered by</p>
+        <div class="ak-slot">
+          <span class="ak-text" data-step-only="1" data-anim="fade">text prompt</span>
+        </div>
+        <img class="ak-guess" data-step="2" data-anim="fade" src="media/asuka/car-mae.jpg" alt="The masked autoencoder's blurry guess of the car">
+        <p class="ak-guess-lbl" data-step="2" data-anim="fade">blurry guess</p>
+        <figure class="ak-tile ak-out">
+          <div class="slot">
+            <div class="ph" aria-hidden="true">?</div>
+            <div class="pic bad" data-step="1" data-anim="fade">
+              <img src="media/asuka/car-sd.jpg" alt="Stable Diffusion fill invents a bracket on the bumper">
+              <svg class="ring" viewBox="0 0 1024 1024" aria-hidden="true"><ellipse cx="520" cy="740" rx="140" ry="84"></ellipse></svg>
+              <span class="flag">invented</span>
+            </div>
+            <div class="pic good" data-step="2" data-anim="fade"><img src="media/asuka/car-asuka.jpg" alt="ASUKA fill: clean car front"></div>
+          </div>
+          <figcaption class="caps">
+            <span class="c0" data-step-hide="1">Output</span>
+            <span class="c1" data-step-only="1" data-anim="fade">Stable Diffusion</span>
+            <span class="c2" data-step="2" data-anim="fade">ASUKA</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Step 3: the same idea on a much stronger generator (2026 extension, Fig. 1), and the co-author line of work -->
+      <div class="ak3" data-step="3" data-anim="fade">
+        <figure class="grid">
+          <div class="cols"><span>Masked</span><span class="t-bad">FLUX-Fill</span><span class="t-good">ASUKA-II-FLUX</span></div>
+          <div class="pic">
+            <img src="media/asuka/flux-hallucination-grid.jpg" alt="Masked inputs; FLUX-Fill fills with a flag, a flower and an animal; ASUKA-II-FLUX fills with background">
+            <svg class="ring" viewBox="0 0 1234 1234" aria-hidden="true">
+              <ellipse cx="578" cy="196" rx="132" ry="104"></ellipse>
+              <ellipse cx="602" cy="625" rx="104" ry="168"></ellipse>
+              <ellipse cx="460" cy="1078" rx="72" ry="78"></ellipse>
+            </svg>
+          </div>
+        </figure>
+        <div class="co">
+          <p class="co-hd">Hidden is not gone · with collaborators</p>
+          <figure class="co-tile">
+            <img src="media/asuka/coauthor-c2fseg.jpg" alt="C2F-Seg: hidden object shapes completed in a street scene">
+            <figcaption><b>C2F-Seg</b><span>hidden shapes · ICCV 2023</span><span class="role">co-author</span><span class="co-rec">SOTA baseline for Oxford VGG and CMU</span></figcaption>
+          </figure>
+          <figure class="co-tile">
+            <img src="media/asuka/coauthor-streetunveiler.jpg" alt="StreetUnveiler: empty street reconstructed">
+            <figcaption><b>StreetUnveiler</b><span>empty streets · ICLR 2025</span><span class="role">co-author</span><span class="co-rec">127 GitHub stars · in an IEEE T-ITS survey</span></figcaption>
+          </figure>
+          <figure class="co-tile">
+            <img src="media/asuka/coauthor-reasongrounder.jpg" alt="ReasonGrounder: objects on a cafe table">
+            <figcaption><b>ReasonGrounder</b><span>objects behind others · CVPR 2025</span><span class="role">co-author</span><span class="co-rec">featured in a TPAMI survey · 35 citations</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="src">ASUKA · CVPR 2025 Highlight + extension · Preprint 2026 · <span class="role first">first author</span></p>
+  <p class="concl" data-step="3" data-anim="fade"><b>Render</b> · the frame can come from context, not invention</p>
+  <aside class="notes">
+    <p>Third stage: <b>render</b>. When the clock comes back into view, the model must draw it and make nothing up. Inpainting tests exactly this: fill a hole from what's around it. We mask out this man. What's behind him?</p>
+    <p><em>[click]</em> Usually, a text prompt steers a frozen generator, one we don't retrain. Here's the problem. These generators learn by refilling holes that hid whole objects. So they put objects back. Stable Diffusion <b>invents</b> a bracket on the bumper.</p>
+    <p><em>[click]</em> ASUKA's key idea is to steer with a picture, not a prompt. A masked autoencoder guesses the hole from the visible pixels alone. Its guess is blurry, but it adds nothing. The same frozen generator then paints the detail on top. A retrained decoder also sees the real pixels, along the bottom, so the colours match. This is my CVPR 2025 Highlight, as first author.</p>
+    <p><em>[click]</em> Our 2026 extension is a preprint where I'm again first author. It feeds that guess into every layer of FLUX, a much stronger generator. In the middle column, FLUX's own fill model adds a flag, a flower and an animal. Ours fills in sky, plants and bedding. On the right is my co-authored work on hidden objects. Oxford's VGG group compares against C2F-Seg as the state of the art. The frame can come from context, not invention.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s-p2g" data-title="Partial2Global: pick the example" data-section="Render" data-time="65">
+  <div class="track" data-at="render"></div>
+  <p class="recog">State-of-the-art baseline in CVPR’25, ICLR’26, CVPR’26 papers</p>
+  <header class="hd">
+    <p class="kicker link">Render · which memory should the renderer use?</p>
+    <h2 class="title">Pick what the generator gets to see</h2>
+  </header>
+  <div class="bd">
+    <!-- Step 0: same frozen model, same query, two in-context examples from the same shelf (Fig. 1, column 3:
+         VPR/SupPR's pick vs ours). Cells are shown at their native 111 px (the model sees a 224 px canvas). -->
+    <div class="pg-top">
+      <div class="pg-shelf">
+        <p class="pg-lbl">50 most similar images</p>
+        <div class="pg-stack">
+          <img class="pg-thumb" src="media/partial2global/cand-c.jpg" alt="">
+          <img class="pg-thumb" src="media/partial2global/cand-d.jpg" alt="">
+          <img class="pg-thumb" src="media/partial2global/cand-e.jpg" alt="">
+          <img class="pg-thumb is-a" src="media/partial2global/a-ex.jpg" alt="">
+          <img class="pg-thumb is-b" src="media/partial2global/b-ex.jpg" alt="">
+          <i class="pg-card pg-more" aria-hidden="true">…</i>
+        </div>
+      </div>
+      <svg class="pg-links" viewBox="0 0 120 300" aria-hidden="true">
+        <defs>
+          <marker id="pg-ha" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z"/></marker>
+          <marker id="pg-hb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z"/></marker>
+        </defs>
+        <path class="pg-link a" d="M10 102C60 102 58 101 104 101" marker-end="url(#pg-ha)"/>
+        <path class="pg-link b" d="M10 250C60 250 58 245 104 245" marker-end="url(#pg-hb)"/>
+      </svg>
+      <div class="pg-rows">
+        <div class="pg-head"><span>example</span><span>its answer</span><span>query</span><span class="pg-out-h">model fills in</span></div>
+        <div class="pg-row a">
+          <img src="media/partial2global/a-ex.jpg" alt="Example: a city with a train on an elevated track">
+          <img src="media/partial2global/a-ans.jpg" alt="Its answer: a thin mask on the train">
+          <img src="media/partial2global/query.jpg" alt="Query: a train at a platform">
+          <svg class="pg-arr" viewBox="0 0 44 24" aria-hidden="true"><path d="M3 12h32M27 5l8 7-8 7"/></svg>
+          <img class="pg-out" src="media/partial2global/a-out.jpg" alt="Output: an empty mask">
+          <p class="pg-verdict"><b>finds nothing</b><span>best previous selector</span></p>
+        </div>
+        <div class="pg-row b">
+          <img src="media/partial2global/b-ex.jpg" alt="Example: a train at a platform">
+          <img src="media/partial2global/b-ans.jpg" alt="Its answer: a mask covering the train">
+          <img src="media/partial2global/query.jpg" alt="Query: a train at a platform">
+          <svg class="pg-arr" viewBox="0 0 44 24" aria-hidden="true"><path d="M3 12h32M27 5l8 7-8 7"/></svg>
+          <img class="pg-out" src="media/partial2global/b-out.jpg" alt="Output: a mask covering the train">
+          <p class="pg-verdict"><b>finds the train</b><span>Partial2Global</span></p>
+        </div>
+      </div>
+    </div>
+    <p class="pg-msg" data-step-only="0" data-anim="fade">most similar ≠ most useful</p>
+
+    <!-- Step 1: the key idea (Fig. 2(c) and Sec. 3.2, redrawn natively with the same five candidates): copies of the
+         candidates are shuffled into small groups, a list-wise ranker orders each group with the query in view, and an
+         aggregator merges the partial orders into one global ranking. Played forward, the copies fly from stage to
+         stage and the duplicates merge into one ranking (js/sec-05.js). The order is illustrative; B on top is the
+         pick of Fig. 1. -->
+    <div class="pg-how" data-step="1" data-anim="fade">
+      <svg class="pg-flow" viewBox="0 0 1334 270" aria-label="Rank candidates in small groups, then merge into one global ranking">
+        <g class="fl fl-1">
+          <text class="fl-t" x="61" y="24">candidates</text>
+          <g class="th cand" data-c="a" data-x="0" data-y="59"><image href="media/partial2global/a-ex.jpg" x="0" y="59" width="56" height="56"/></g>
+          <g class="th cand" data-c="c" data-x="66" data-y="59"><image href="media/partial2global/cand-c.jpg" x="66" y="59" width="56" height="56"/></g>
+          <g class="th cand" data-c="d" data-x="0" data-y="125"><image href="media/partial2global/cand-d.jpg" x="0" y="125" width="56" height="56"/></g>
+          <g class="th cand" data-c="b" data-x="66" data-y="125"><image href="media/partial2global/b-ex.jpg" x="66" y="125" width="56" height="56"/><rect class="fl-b" x="66" y="125" width="56" height="56" rx="8"/></g>
+          <g class="th cand" data-c="e" data-x="33" data-y="191"><image href="media/partial2global/cand-e.jpg" x="33" y="191" width="56" height="56"/></g>
+          </g>
+          <g class="fl fl-2">
+          <path class="fl-arrow" d="M132 153H158"/><path class="fl-head" d="M156 145L166 153L156 161Z"/>
+          <text class="fl-t" x="276" y="24">small groups</text>
+          <rect class="fl-grp" x="178" y="40" width="196" height="70" rx="14"/>
+          <rect class="fl-grp" x="178" y="118" width="196" height="70" rx="14"/>
+          <rect class="fl-grp" x="178" y="196" width="196" height="70" rx="14"/>
+          <g class="th grp" data-r="0" data-c="d" data-x="186" data-y="47"><image href="media/partial2global/cand-d.jpg" x="186" y="47" width="56" height="56"/></g>
+          <g class="th grp" data-r="0" data-c="a" data-x="248" data-y="47"><image href="media/partial2global/a-ex.jpg" x="248" y="47" width="56" height="56"/></g>
+          <g class="th grp" data-r="0" data-c="b" data-x="310" data-y="47"><image href="media/partial2global/b-ex.jpg" x="310" y="47" width="56" height="56"/><rect class="fl-b" x="310" y="47" width="56" height="56" rx="8"/></g>
+          <g class="th grp" data-r="1" data-c="e" data-x="186" data-y="125"><image href="media/partial2global/cand-e.jpg" x="186" y="125" width="56" height="56"/></g>
+          <g class="th grp" data-r="1" data-c="a" data-x="248" data-y="125"><image href="media/partial2global/a-ex.jpg" x="248" y="125" width="56" height="56"/></g>
+          <g class="th grp" data-r="1" data-c="c" data-x="310" data-y="125"><image href="media/partial2global/cand-c.jpg" x="310" y="125" width="56" height="56"/></g>
+          <g class="th grp" data-r="2" data-c="d" data-x="186" data-y="203"><image href="media/partial2global/cand-d.jpg" x="186" y="203" width="56" height="56"/></g>
+          <g class="th grp" data-r="2" data-c="b" data-x="248" data-y="203"><image href="media/partial2global/b-ex.jpg" x="248" y="203" width="56" height="56"/><rect class="fl-b" x="248" y="203" width="56" height="56" rx="8"/></g>
+          <g class="th grp" data-r="2" data-c="e" data-x="310" data-y="203"><image href="media/partial2global/cand-e.jpg" x="310" y="203" width="56" height="56"/></g>
+          </g>
+          <g class="fl fl-3">
+          <path class="fl-arrow" d="M384 153H410"/><path class="fl-head" d="M408 145L418 153L408 161Z"/>
+          <text class="fl-t sm end" x="448" y="52">query</text>
+          <image href="media/partial2global/query.jpg" x="458" y="16" width="56" height="56"/>
+          <rect class="fl-q" x="458" y="16" width="56" height="56" rx="8"/>
+          <path class="fl-arrow thin" d="M486 80V96"/><path class="fl-head" d="M478 94L486 104L494 94Z"/>
+          <rect class="fl-box" x="430" y="111" width="112" height="84" rx="16"/>
+          <rect class="fl-flash rk" x="430" y="111" width="112" height="84" rx="16"/>
+          <text class="fl-bt" x="486" y="163">ranker</text>
+          <text class="fl-t sm" x="486" y="234">ranks each group</text>
+          <path class="fl-arrow" d="M552 153H578"/><path class="fl-head" d="M576 145L586 153L576 161Z"/>
+          </g>
+          <g class="fl fl-4">
+          <text class="fl-t" x="696" y="24">partial orders</text>
+          <rect class="fl-grp" x="598" y="40" width="196" height="70" rx="14"/>
+          <rect class="fl-grp" x="598" y="118" width="196" height="70" rx="14"/>
+          <rect class="fl-grp" x="598" y="196" width="196" height="70" rx="14"/>
+          <g class="th po" data-r="0" data-c="b" data-x="606" data-y="47"><image href="media/partial2global/b-ex.jpg" x="606" y="47" width="56" height="56"/><rect class="fl-b" x="606" y="47" width="56" height="56" rx="8"/></g>
+          <g class="th po" data-r="0" data-c="d" data-x="668" data-y="47"><image href="media/partial2global/cand-d.jpg" x="668" y="47" width="56" height="56"/></g>
+          <g class="th po" data-r="0" data-c="a" data-x="730" data-y="47"><image href="media/partial2global/a-ex.jpg" x="730" y="47" width="56" height="56"/></g>
+          <g class="th po" data-r="1" data-c="c" data-x="606" data-y="125"><image href="media/partial2global/cand-c.jpg" x="606" y="125" width="56" height="56"/></g>
+          <g class="th po" data-r="1" data-c="e" data-x="668" data-y="125"><image href="media/partial2global/cand-e.jpg" x="668" y="125" width="56" height="56"/></g>
+          <g class="th po" data-r="1" data-c="a" data-x="730" data-y="125"><image href="media/partial2global/a-ex.jpg" x="730" y="125" width="56" height="56"/></g>
+          <g class="th po" data-r="2" data-c="b" data-x="606" data-y="203"><image href="media/partial2global/b-ex.jpg" x="606" y="203" width="56" height="56"/><rect class="fl-b" x="606" y="203" width="56" height="56" rx="8"/></g>
+          <g class="th po" data-r="2" data-c="e" data-x="668" data-y="203"><image href="media/partial2global/cand-e.jpg" x="668" y="203" width="56" height="56"/></g>
+          <g class="th po" data-r="2" data-c="d" data-x="730" data-y="203"><image href="media/partial2global/cand-d.jpg" x="730" y="203" width="56" height="56"/></g>
+          </g>
+          <g class="fl fl-5">
+          <path class="fl-arrow" d="M804 153H830"/><path class="fl-head" d="M828 145L838 153L828 161Z"/>
+          <rect class="fl-box" x="850" y="111" width="124" height="84" rx="16"/>
+          <rect class="fl-flash mg" x="850" y="111" width="124" height="84" rx="16"/>
+          <text class="fl-bt" x="912" y="163">merge</text>
+          <text class="fl-t sm" x="912" y="234">into one order</text>
+          <path class="fl-arrow" d="M984 153H1010"/><path class="fl-head" d="M1008 145L1018 153L1008 161Z"/>
+          </g>
+          <g class="fl fl-6">
+          <text class="fl-t" x="1182" y="104">one global ranking</text>
+          <g class="th gl" data-c="b" data-x="1030" data-y="125"><image href="media/partial2global/b-ex.jpg" x="1030" y="125" width="56" height="56"/><rect class="fl-b" x="1030" y="125" width="56" height="56" rx="8"/></g>
+          <g class="th gl" data-c="c" data-x="1092" data-y="125"><image href="media/partial2global/cand-c.jpg" x="1092" y="125" width="56" height="56"/></g>
+          <g class="th gl" data-c="e" data-x="1154" data-y="125"><image href="media/partial2global/cand-e.jpg" x="1154" y="125" width="56" height="56"/></g>
+          <g class="th gl" data-c="d" data-x="1216" data-y="125"><image href="media/partial2global/cand-d.jpg" x="1216" y="125" width="56" height="56"/></g>
+          <g class="th gl" data-c="a" data-x="1278" data-y="125"><image href="media/partial2global/a-ex.jpg" x="1278" y="125" width="56" height="56"/></g>
+          <rect class="fl-top" x="1030" y="125" width="56" height="56" rx="8"/>
+          <path class="fl-axis" d="M1034 205H1318"/><path class="fl-head" d="M1316 198L1326 205L1316 212Z"/>
+          <text class="fl-t sm start" x="1030" y="238">best</text>
+          <text class="fl-t sm end" x="1334" y="238">worst</text>
+          </g>
+      </svg>
+      <p class="pg-stat fl fl-7"><b class="pg-big num">38.40</b><span class="pg-vs">vs <span class="num">35.56</span> mIoU</span><span class="pg-s">segmentation on Pascal-5i, mean of 4 folds, against VPR, the best previous selector without test-time voting</span></p>
+    </div>
+  </div>
+  <p class="src">Partial2Global · NeurIPS 2024 · <span class="role corr">corresponding author</span> · examples: paper’s Fig. 1</p>
+  <p class="concl" data-step="1" data-anim="fade"><b>Render</b> · the right reference can be picked automatically</p>
+  <aside class="notes">
+    <p>To redraw the clock, the renderer uses an example from memory. But which example? <b>Partial2Global</b>, my NeurIPS 2024 paper as corresponding author, answers that. A frozen vision model sees an example photo and its answer, a mask of the object. Then it fills in the mask for your query photo. Here's the problem. The best previous selector picks this example, in red, and the model finds nothing. We pick this one, in blue, and it finds the train. All fifty candidates look alike. Similarity alone can't decide.</p>
+    <p><em>[click]</em> Our key idea is to judge candidates side by side, not one at a time. We shuffle them into small groups. A ranker orders each group, with the query in view. Then we merge these partial orders into <b>one global ranking</b> that agrees best with all of them. On segmentation, we score <b>38.40</b>, against 35.56 for the best previous selector. So the right reference can be picked automatically.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s-seele" data-title="SEELE: one model, every repair" data-section="Render" data-time="50">
+  <div class="track" data-at="render"></div>
+  <header class="hd">
+    <p class="kicker link">Render · does the scene answer a change?</p>
+    <h2 class="title">One frozen model repairs the whole scene</h2>
+  </header>
+  <div class="bd">
+    <div class="se-row">
+      <!-- Step 0: SEELE alone, centred; it slides left as the key idea fades in -->
+      <figure class="ctl se-vid">
+        <figcaption class="ctl-sig">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path class="ico-fill" d="M24 3l7 8h-5v11h11v-5l8 7-8 7v-5H26v11h5l-7 8-7-8h5V26H11v5l-8-7 8-7v5h11V11h-5z"/></svg>
+          <span>a drag</span>
+        </figcaption>
+        <div class="ctl-media">
+          <video data-autoplay loop muted playsinline preload="none"
+                 poster="media/seele/repositioning-loop-poster.jpg" src="media/seele/repositioning-loop.mp4"></video>
+          <span class="ctl-chip ctl-ba"><b class="ba-before">before</b><b class="ba-after">after</b></span>
+        </div>
+      </figure>
+      <!-- Step 1: the key idea (Fig. 2 and Sec. 3.1, task inversion): the sub-tasks of a move (1 subject removal = fill the
+           background, 2 subject completion, 3 harmonization incl. shadow) all run on ONE frozen diffusion model; each is
+           steered by its own learned task prompt, a learned embedding that replaces the text condition (harmonization also
+           adds a LoRA adapter, Fig. 2). Played forward,
+           each prompt plugs in and its repair appears in the schematic scene. -->
+      <div class="se-how" data-step="1" data-anim="fade">
+        <svg class="se-svg" viewBox="0 0 1040 540" aria-label="Three learned task prompts steer one frozen diffusion model, which fills the background, completes the subject and matches light and shadow">
+          <defs><clipPath id="se-clip"><rect x="692" y="120" width="348" height="300" rx="16"/></clipPath></defs>
+          <text class="se-hdr" x="0" y="44">learned task prompts, not words</text>
+          <g class="se-card k1">
+            <rect class="se-cbox" x="0" y="70" width="410" height="100" rx="18"/>
+            <circle class="se-badge" cx="34" cy="120" r="19"/><text class="se-bn" x="34" y="128">1</text>
+            <g class="se-tok"><rect x="64" y="106" width="10" height="28" rx="3"/><rect class="o2" x="78" y="100" width="10" height="40" rx="3"/><rect class="o3" x="92" y="110" width="10" height="20" rx="3"/><rect class="o2" x="106" y="103" width="10" height="34" rx="3"/></g>
+            <text class="se-cl" x="130" y="129">fill the background</text>
+          </g>
+          <g class="se-card k2">
+            <rect class="se-cbox" x="0" y="220" width="410" height="100" rx="18"/>
+            <circle class="se-badge" cx="34" cy="270" r="19"/><text class="se-bn" x="34" y="278">2</text>
+            <g class="se-tok"><rect class="o3" x="64" y="252" width="10" height="36" rx="3"/><rect x="78" y="258" width="10" height="24" rx="3"/><rect class="o2" x="92" y="250" width="10" height="40" rx="3"/><rect class="o3" x="106" y="259" width="10" height="22" rx="3"/></g>
+            <text class="se-cl" x="130" y="279">complete the subject</text>
+          </g>
+          <g class="se-card k3">
+            <rect class="se-cbox" x="0" y="370" width="410" height="100" rx="18"/>
+            <circle class="se-badge" cx="34" cy="420" r="19"/><text class="se-bn" x="34" y="428">3</text>
+            <g class="se-tok"><rect class="o2" x="64" y="409" width="10" height="22" rx="3"/><rect class="o3" x="78" y="401" width="10" height="38" rx="3"/><rect x="92" y="404" width="10" height="32" rx="3"/><rect class="o2" x="106" y="408" width="10" height="24" rx="3"/></g>
+            <text class="se-cl" x="130" y="429">match light &amp; shadow</text>
+          </g>
+          <g class="wire k1"><path class="w ours" d="M410 120C448 120 442 262 458 262"/><path class="hd ours" d="M456 254L468 262L456 270Z"/></g>
+          <g class="wire k2"><path class="w ours" d="M410 270H458"/><path class="hd ours" d="M456 262L468 270L456 278Z"/></g>
+          <g class="wire k3"><path class="w ours" d="M410 420C448 420 442 278 458 278"/><path class="hd ours" d="M456 270L468 278L456 286Z"/></g>
+          <rect class="se-box" x="470" y="170" width="190" height="200" rx="24"/>
+          <rect class="se-flash" x="470" y="170" width="190" height="200" rx="24"/>
+          <g class="ak-snow" transform="translate(565 226)">
+            <path d="M0 -19V19M-16.5 -9.5L16.5 9.5M-16.5 9.5L16.5 -9.5"/>
+            <path d="M-5 -15L0 -10L5 -15M-5 15L0 10L5 15M-15.5 -3L-9 -5L-11 -11.5M15.5 3L9 5L11 11.5M-15.5 3L-9 5L-11 11.5M15.5 -3L9 -5L11 -11.5"/>
+          </g>
+          <text class="se-m1" x="565" y="294">one frozen</text>
+          <text class="se-m2" x="565" y="328">diffusion model</text>
+          <path class="w" d="M660 270H676"/><path class="hd" d="M674 262L686 270L674 278Z"/>
+          <text class="se-hdr mid" x="866" y="102">after the drag</text>
+          <g clip-path="url(#se-clip)">
+            <rect class="se-sky" x="692" y="120" width="348" height="300"/>
+            <rect class="se-ground" x="692" y="320" width="348" height="100"/>
+          </g>
+          <rect class="se-frame" x="692" y="120" width="348" height="300" rx="16"/>
+          <path class="se-move" d="M808 214Q860 180 910 208"/><path class="se-move-hd" d="M900 199L915 211L897 215Z"/>
+          <!-- 1: the hole left behind (before), filled with background (after) -->
+          <g class="se-pre p1"><circle cx="770" cy="256" r="20"/><rect x="741" y="279" width="58" height="66" rx="20"/><rect x="746" y="342" width="48" height="50" rx="10"/></g>
+          <!-- 3: shadow (after) -->
+          <ellipse class="se-fix f3 se-shadow" cx="972" cy="394" rx="46" ry="9"/>
+          <!-- the moved subject; 2: its hidden legs (dashed before, completed after) -->
+          <g class="se-subj"><circle cx="950" cy="256" r="20"/><rect x="921" y="279" width="58" height="66" rx="20"/></g>
+          <rect class="se-fix f2 se-legs" x="926" y="342" width="48" height="50" rx="10"/>
+          <rect class="se-pre p2 se-legs-pre" x="926" y="342" width="48" height="50" rx="10"/>
+          <!-- 3: the pasted look (before): a hard bright outline -->
+          <g class="se-pre p3 se-halo"><circle cx="950" cy="256" r="20"/><rect x="921" y="279" width="58" height="66" rx="20"/></g>
+          <g class="se-fix b1"><circle class="se-badge" cx="770" cy="312" r="16"/><text class="se-bn sm" x="770" y="320">1</text></g>
+          <g class="se-fix b2"><circle class="se-badge" cx="1004" cy="366" r="16"/><text class="se-bn sm" x="1004" y="374">2</text></g>
+          <g class="se-fix b3"><circle class="se-badge" cx="900" cy="398" r="16"/><text class="se-bn sm" x="900" y="406">3</text></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <p class="src">SEELE · TMLR 2024 (J2C Certification) · <span class="role first">first author</span></p>
+  <p class="concl" data-step="1" data-anim="fade"><b>Render</b> · a change can carry through the whole scene</p>
+  <aside class="notes">
+    <p>When something changes, the whole scene has to respond. <b>SEELE</b> is my TMLR 2024 paper, as first author. It earned a journal-to-conference certification, given to the top ten percent. Here's the task. You drag the subject to a new spot.</p>
+    <p><em>[click]</em> Three jobs follow. Fill the background she left. Complete her hidden parts. And match the light and shadow. Usually, each job needs a specialist model. Our key idea is one frozen diffusion model for all three. We steer it with a <b>learned task prompt</b> for each job, in place of words. Each prompt is learned from examples of its job. In our user study, people preferred SEELE's results most. So a change can carry through the whole scene.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s-direct" data-title="DIRECT: insert in a 3D pose" data-section="Render" data-time="55">
+  <div class="track" data-at="render"></div>
+  <header class="hd">
+    <p class="kicker link">Render · can a change follow an exact 3D pose?</p>
+    <h2 class="title">Geometry from a 3D proxy, looks from the photo</h2>
+  </header>
+  <div class="bd">
+    <div class="dr-cell">
+      <!-- Step 0: the interactive demo: 3D handles on the left, the generated insertion on the right -->
+      <figure class="ctl dr-vid" data-step-hide="1" data-anim="fade">
+        <figcaption class="ctl-sig">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <ellipse class="ico-ring" cx="24" cy="27" rx="17" ry="8"/>
+            <path class="ico-ax ax-y" d="M24 27V5"/><path class="ico-ax ax-x" d="M24 27l18 8"/><path class="ico-ax ax-z" d="M24 27L7 37"/>
+            <circle class="ico-fill" cx="24" cy="27" r="4"/>
+          </svg>
+          <span>a 3D pose</span>
+        </figcaption>
+        <div class="ctl-media">
+          <video data-autoplay data-start="2.4" data-loop muted playsinline preload="none"
+                 poster="media/direct/direct-gizmo-poster.jpg" src="media/direct/direct-gizmo.mp4"></video>
+          <span class="ctl-chip">3D handles</span>
+          <span class="ctl-chip at-right">output</span>
+          <svg class="ctl-arrow" viewBox="0 0 40 24" aria-hidden="true"><path d="M3 12h28M24 5l8 7-8 7"/></svg>
+        </div>
+        <p class="ctl-name"><span>DIRECT</span><span class="ctl-speed">video sped up 3.2×</span></p>
+      </figure>
+      <!-- Step 1: the key idea (Fig. 2 and Sec. 3.2, decomposed visual proxies): the photo is lifted to a rough 3D proxy,
+           posed by the user and rendered into the scene (geometry); the photo itself gives the appearance, since the
+           proxy's texture is degraded; the background gives the context. Three separate pathways into one generator.
+           Stills from the DIRECT demo video (t = 14.7 s), shown at their native 306 x 262. -->
+      <div class="dr-how" data-step="1" data-anim="fade">
+        <svg class="dr-wires" viewBox="0 0 1590 620" aria-hidden="true">
+          <g class="wire k0"><path class="w" d="M139 230V146Q139 131 154 131H416"/><path class="hd" d="M414 122L426 131L414 140Z"/></g>
+          <text class="dr-lift k0t" x="282" y="114">lift to 3D</text>
+          <g class="wire k1"><path class="w" d="M738 131C846 131 852 228 938 228"/><path class="hd" d="M936 219L948 228L936 237Z"/></g>
+          <g class="wire k2"><path class="w" d="M278 310H938"/><path class="hd" d="M936 301L948 310L936 319Z"/></g>
+          <g class="wire k3"><path class="w" d="M738 489C846 489 852 392 938 392"/><path class="hd" d="M936 383L948 392L936 401Z"/></g>
+          <text class="dr-lane k1t" x="768" y="112">geometry</text>
+          <text class="dr-lane k2t" x="768" y="290">appearance</text>
+          <text class="dr-lane k3t" x="768" y="540">context</text>
+          <rect class="dr-box" x="952" y="190" width="170" height="240" rx="22"/>
+          <rect class="dr-flash" x="952" y="190" width="170" height="240" rx="22"/>
+          <circle class="dr-port" cx="952" cy="228" r="6"/><circle class="dr-port" cx="952" cy="310" r="6"/><circle class="dr-port" cx="952" cy="392" r="6"/>
+          <text class="dr-bt" x="1037" y="319">generator</text>
+          <g class="wire k4"><path class="w" d="M1122 310H1264"/><path class="hd" d="M1262 301L1274 310L1262 319Z"/></g>
+        </svg>
+        <figure class="dr-photo">
+          <img src="media/direct/key-photo.png" alt="Reference photo of a white sports car">
+          <figcaption>the photo</figcaption>
+        </figure>
+        <figure class="dr-card dr-proxy">
+          <img src="media/direct/key-proxy.jpg" alt="Rough 3D proxy of the car, posed with 3D handles on the road">
+          <span class="ctl-chip">rough 3D proxy, posed</span>
+        </figure>
+        <figure class="dr-card dr-scene">
+          <img src="media/direct/key-scene.jpg" alt="The empty road scene">
+          <span class="ctl-chip">the scene</span>
+        </figure>
+        <figure class="dr-card dr-out">
+          <img src="media/direct/key-output.jpg" alt="Output: the car on the road in the chosen pose">
+          <span class="ctl-chip">output</span>
+        </figure>
+      </div>
+    </div>
+  </div>
+  <p class="src">DIRECT · ICML 2026 · <span class="role corr">co-corresponding author</span></p>
+  <p class="concl" data-step="1" data-anim="fade"><b>Render</b> · a change can follow an exact 3D pose</p>
+  <aside class="notes">
+    <p><b>DIRECT</b>, my ICML 2026 paper as co-corresponding author, places an object in an exact 3D pose. Here's the problem. Words like "leaning against" can't pin down a pose. So you grab these handles and turn the object in 3D. The car lands on the road in exactly that pose.</p>
+    <p><em>[click]</em> The key idea is to split the guidance. We lift the car's photo into a rough 3D stand-in, and render it in your pose. That render gives the generator the <b>geometry</b>. But its texture is blurry. So the original photo gives the <b>appearance</b>. The scene gives light and perspective. Each one enters the generator through its own path. So pose and looks don't fight, and a change can follow an exact 3D pose. For a world model, what changed <b>stays changed</b>.</p>
+  </aside>
+</section>
+
+<!-- ===== 06-learn.html ===== -->
+<!-- 06 · Check: s-reliable (ICI + SPR + Knockoffs-SPR, one statistical tool) · s-lexvla.
+     Colour on s-reliable: red = a wrong label, blue = a correct label (the papers' own figure colours); everything
+     else neutral ink / grey. On s-lexvla: ink = vision (the image side), violet = words (the language side). -->
+
+<section class="slide" id="s-reliable" data-title="ICI · SPR · Knockoffs-SPR: reliable training data" data-section="Check" data-time="120">
+  <div class="track" data-at="learn"></div>
+  <header class="hd">
+    <p class="kicker link">Check · can we trust what we train on?</p>
+    <h2 class="title">Reliable training data, with statistical guarantees</h2>
+  </header>
+  <div class="bd">
+    <div class="rl-wrap">
+      <!-- The key idea, shared by the three papers (ICI CVPR 2020 Fig. 3 / TPAMI 2021 Fig. 5; SPR CVPR 2022 Sec. 3.2,
+           Eq. 4-7; Knockoffs-SPR TPAMI 2023 Fig. 2): one shared linear fit plus a per-example term γ; as the sparsity
+           penalty is relaxed (λ from ∞ to 0), the γ of the examples the shared fit cannot explain leave zero first.
+           Static markup = the final state; js/sec-06.js sets step 0 (penalty strict, every γ at zero) and animates. -->
+      <figure class="rl-fig">
+        <svg viewBox="0 0 1040 690" role="img"
+             aria-label="Left: one shared linear fit through the examples; each example has its own extra term gamma, its vertical gap to the fit; the wrong labels, in red, sit far from it. Right: as the penalty is relaxed, the gammas of the wrong labels leave zero first; the correct labels, in blue, stay at zero and are kept.">
+          <defs>
+            <clipPath id="rl-clip"><rect class="rl-cliprect" x="582" y="70" width="460" height="540"/></clipPath>
+          </defs>
+
+          <!-- panel A: one shared fit, one γ per example -->
+          <text class="rl-h" x="0" y="30">One shared fit</text>
+          <text class="rl-sub" x="0" y="66">+ its own extra term <tspan class="rl-gs">γ</tspan> for each example</text>
+          <path class="rl-axis" d="M24 96 V600 H460"/>
+          <text class="rl-ax" x="460" y="640" text-anchor="end">features</text>
+          <text class="rl-ax" x="38" y="122">label</text>
+          <line class="rl-fit" x1="40" y1="560" x2="452" y2="138"/>
+          <g class="rl-sticks">
+            <line class="rl-stick rl-c" data-k="0" x1="60.0" y1="539.5" x2="60.0" y2="545.5"/>
+            <line class="rl-stick rl-c" data-k="1" x1="93.6" y1="505.1" x2="93.6" y2="497.1"/>
+            <line class="rl-stick rl-w" data-k="2" x1="127.2" y1="470.6" x2="127.2" y2="280.6"/>
+            <line class="rl-stick rl-c" data-k="3" x1="160.8" y1="436.2" x2="160.8" y2="441.2"/>
+            <line class="rl-stick rl-c" data-k="4" x1="194.4" y1="401.7" x2="194.4" y2="394.7"/>
+            <line class="rl-stick rl-w" data-k="5" x1="228.0" y1="367.3" x2="228.0" y2="532.3"/>
+            <line class="rl-stick rl-c" data-k="6" x1="261.6" y1="332.9" x2="261.6" y2="341.9"/>
+            <line class="rl-stick rl-c" data-k="7" x1="295.2" y1="298.4" x2="295.2" y2="294.4"/>
+            <line class="rl-stick rl-w" data-k="8" x1="328.8" y1="264.0" x2="328.8" y2="129.0"/>
+            <line class="rl-stick rl-c" data-k="9" x1="362.4" y1="229.5" x2="362.4" y2="235.5"/>
+            <line class="rl-stick rl-w" data-k="10" x1="396.0" y1="195.1" x2="396.0" y2="305.1"/>
+            <line class="rl-stick rl-c" data-k="11" x1="429.6" y1="160.7" x2="429.6" y2="155.7"/>
+          </g>
+          <g class="rl-pts">
+            <circle class="rl-pt rl-c" data-k="0" data-b="0.93" cx="60.0" cy="545.5" r="11"/>
+            <circle class="rl-pt rl-c" data-k="1" data-b="0.9" cx="93.6" cy="497.1" r="11"/>
+            <circle class="rl-pt rl-w" data-k="2" data-b="0.04" cx="127.2" cy="280.6" r="11"/>
+            <circle class="rl-pt rl-c" data-k="3" data-b="2" cx="160.8" cy="441.2" r="11"/>
+            <circle class="rl-pt rl-c" data-k="4" data-b="0.96" cx="194.4" cy="394.7" r="11"/>
+            <circle class="rl-pt rl-w" data-k="5" data-b="0.11" cx="228.0" cy="532.3" r="11"/>
+            <circle class="rl-pt rl-c" data-k="6" data-b="0.88" cx="261.6" cy="341.9" r="11"/>
+            <circle class="rl-pt rl-c" data-k="7" data-b="2" cx="295.2" cy="294.4" r="11"/>
+            <circle class="rl-pt rl-w" data-k="8" data-b="0.19" cx="328.8" cy="129.0" r="11"/>
+            <circle class="rl-pt rl-c" data-k="9" data-b="2" cx="362.4" cy="235.5" r="11"/>
+            <circle class="rl-pt rl-w" data-k="10" data-b="0.29" cx="396.0" cy="305.1" r="11"/>
+            <circle class="rl-pt rl-c" data-k="11" data-b="2" cx="429.6" cy="155.7" r="11"/>
+          </g>
+          <text class="rl-gl" x="112" y="392" text-anchor="end">γ</text>
+
+          <!-- panel B: the solution path, one γ path per example -->
+          <text class="rl-h" x="590" y="30">Relax the penalty</text>
+          <text class="rl-sub" x="590" y="66">one <tspan class="rl-gs">γ</tspan> path per example</text>
+          <path class="rl-axis" d="M590 96 V600 H1036"/>
+          <text class="rl-ax" x="1036" y="640" text-anchor="end">penalty: strict → relaxed</text>
+          <text class="rl-gy" x="606" y="124">γ</text>
+          <g class="rl-paths" clip-path="url(#rl-clip)">
+            <path class="rl-path rl-c" d="M590 600 L999.2 600 L1002.5 597.8 L1011.7 594.3 L1020.8 592.8 L1030.0 592.1"/>
+            <path class="rl-path rl-c" d="M590 600 L986.0 600 L993.3 594.6 L1002.5 591.3 L1011.7 589.9 L1020.8 589.3 L1030.0 589.0"/>
+            <path class="rl-path rl-c" d="M590 600 L1030.0 600"/>
+            <path class="rl-path rl-c" d="M590 600 L1012.4 600 L1020.8 594.8 L1030.0 592.2"/>
+            <path class="rl-path rl-c" d="M590 600 L977.2 600 L984.2 594.1 L993.3 590.3 L1002.5 588.7 L1011.7 587.9 L1020.8 587.6 L1030.0 587.5"/>
+            <path class="rl-path rl-c" d="M590 600 L1030.0 600"/>
+            <path class="rl-path rl-c" d="M590 600 L1030.0 600"/>
+            <path class="rl-path rl-c" d="M590 600 L1030.0 600"/>
+            <path class="rl-path rl-w" d="M590 600 L607.6 600 L608.3 593.1 L617.5 515.8 L626.7 453.0 L635.8 402.0 L645.0 360.7 L654.2 327.1 L663.3 299.8 L672.5 277.6 L681.7 259.6 L690.8 245.0 L700.0 233.2 L709.2 223.6 L718.3 215.7 L727.5 209.4 L736.7 204.2 L745.8 200.1 L755.0 196.7 L764.2 193.9 L773.3 191.7 L782.5 189.8 L791.7 188.4 L800.8 187.2 L810.0 186.2 L819.2 185.4 L828.3 184.8 L837.5 184.2 L846.7 183.8 L855.8 183.5 L865.0 183.2 L874.2 183.0 L883.3 182.8 L892.5 182.6 L901.7 182.5 L910.8 182.4 L920.0 182.3 L929.2 182.3 L938.3 182.2 L947.5 182.2 L956.7 182.1 L965.8 182.1 L975.0 182.1 L984.2 182.1 L993.3 182.1 L1002.5 182.1 L1011.7 182.0 L1020.8 182.0 L1030.0 182.0"/>
+            <path class="rl-path rl-w" d="M590 600 L638.4 600 L645.0 549.4 L654.2 490.7 L663.3 443.0 L672.5 404.2 L681.7 372.8 L690.8 347.2 L700.0 326.5 L709.2 309.7 L718.3 296.0 L727.5 284.9 L736.7 275.9 L745.8 268.6 L755.0 262.6 L764.2 257.8 L773.3 253.9 L782.5 250.7 L791.7 248.1 L800.8 246.0 L810.0 244.3 L819.2 243.0 L828.3 241.8 L837.5 240.9 L846.7 240.2 L855.8 239.6 L865.0 239.1 L874.2 238.7 L883.3 238.4 L892.5 238.1 L901.7 237.9 L910.8 237.7 L920.0 237.6 L929.2 237.5 L938.3 237.4 L947.5 237.3 L956.7 237.3 L965.8 237.2 L975.0 237.2 L984.2 237.1 L993.3 237.1 L1002.5 237.1 L1011.7 237.1 L1020.8 237.1 L1030.0 237.0"/>
+            <path class="rl-path rl-w" d="M590 600 L673.6 600 L681.7 550.2 L690.8 503.8 L700.0 466.0 L709.2 435.3 L718.3 410.5 L727.5 390.2 L736.7 373.8 L745.8 360.5 L755.0 349.7 L764.2 340.9 L773.3 333.8 L782.5 328.0 L791.7 323.3 L800.8 319.5 L810.0 316.4 L819.2 313.9 L828.3 311.8 L837.5 310.2 L846.7 308.8 L855.8 307.7 L865.0 306.8 L874.2 306.1 L883.3 305.5 L892.5 305.1 L901.7 304.7 L910.8 304.4 L920.0 304.1 L929.2 303.9 L938.3 303.7 L947.5 303.6 L956.7 303.5 L965.8 303.4 L975.0 303.3 L984.2 303.3 L993.3 303.2 L1002.5 303.2 L1011.7 303.1 L1020.8 303.1 L1030.0 303.1"/>
+            <path class="rl-path rl-w" d="M590 600 L717.6 600 L718.3 596.0 L727.5 551.2 L736.7 514.9 L745.8 485.4 L755.0 461.4 L764.2 442.0 L773.3 426.2 L782.5 413.4 L791.7 403.0 L800.8 394.5 L810.0 387.6 L819.2 382.1 L828.3 377.5 L837.5 373.9 L846.7 370.9 L855.8 368.5 L865.0 366.5 L874.2 364.9 L883.3 363.6 L892.5 362.5 L901.7 361.7 L910.8 361.0 L920.0 360.4 L929.2 360.0 L938.3 359.6 L947.5 359.3 L956.7 359.1 L965.8 358.9 L975.0 358.7 L984.2 358.6 L993.3 358.5 L1002.5 358.4 L1011.7 358.3 L1020.8 358.2 L1030.0 358.2"/>
+          </g>
+          <text class="rl-zero" x="606" y="580">strict: every <tspan class="rl-gs">γ</tspan> = 0</text>
+          <g class="rl-cursor" transform="translate(590 0)">
+            <line x1="0" y1="96" x2="0" y2="600"/>
+            <circle cx="0" cy="600" r="11"/>
+          </g>
+          <text class="rl-lw rl-end" x="1036" y="150" text-anchor="end">wrong labels leave 0 first</text>
+          <text class="rl-lc rl-end" x="1036" y="516" text-anchor="end">correct labels</text>
+          <text class="rl-lc rl-end" x="1036" y="552" text-anchor="end">stay at 0 longest: keep</text>
+
+          <!-- legend -->
+          <g class="rl-leg" transform="translate(520 684)">
+            <line class="rl-fit" x1="-372" y1="-8" x2="-336" y2="-8"/>
+            <text x="-322" y="0">shared fit</text>
+            <circle class="rl-w" cx="-142" cy="-8" r="10"/>
+            <text x="-122" y="0">wrong label</text>
+            <circle class="rl-c" cx="88" cy="-8" r="10"/>
+            <text x="108" y="0">correct label</text>
+          </g>
+        </svg>
+      </figure>
+
+      <!-- The three papers: what each adds to the tool, and its verified result. -->
+      <div class="rl-cards">
+        <article class="rl-card" data-step="2">
+          <p class="rl-name"><b>ICI</b><span>CVPR 2020 · TPAMI 2021</span></p>
+          <p class="rl-what">which of a model’s guesses to trust,<br>and a proof of when it’s right</p>
+          <p class="rl-res"><b class="num">56.06 → 66.80</b><span>one-shot accuracy,<br>same classifier</span></p>
+        </article>
+        <article class="rl-card" data-step="2">
+          <p class="rl-name"><b>SPR</b><span>CVPR 2022</span></p>
+          <p class="rl-what">small pieces in parallel: scales up</p>
+          <p class="rl-res"><b class="num">64.1 <i>vs</i> 45.7</b><span>80% of labels wrong,<br>CIFAR-10</span></p>
+        </article>
+        <article class="rl-card rl-ko" data-step="3">
+          <p class="rl-name"><b>Knockoffs-SPR</b><span>TPAMI 2023</span></p>
+          <div class="rl-korow">
+            <svg class="rl-race" viewBox="0 0 250 120" role="img"
+                 aria-label="A label races a decoy label: the decoy's gamma leaves zero first, the correct label's gamma stays at zero longer">
+              <defs><clipPath id="rl-rclip"><rect class="rl-rcliprect" x="0" y="0" width="250" height="120"/></clipPath></defs>
+              <path class="rl-raxis" d="M6 100 H176"/>
+              <g clip-path="url(#rl-rclip)">
+                <path class="rl-rdecoy" d="M6 100 H44 C66 100 78 34 176 26"/>
+                <path class="rl-rlabel" d="M6 100 H128 C146 100 154 86 176 82"/>
+              </g>
+              <text class="rl-rt rl-rtd" x="184" y="36">decoy</text>
+              <text class="rl-rt rl-rtl" x="184" y="92">label</text>
+            </svg>
+            <p class="rl-what">each label races<br>a decoy label</p>
+          </div>
+          <p class="rl-res"><b class="num">1.27%</b><span>wrong labels kept (40% noise),<br>estimated bound 5.59%</span></p>
+        </article>
+      </div>
+    </div>
+  </div>
+  <p class="src">ICI · CVPR 2020 · <span class="role first">first author</span><span class="sep">|</span>ICI (journal) · TPAMI 2021 · <span class="role first">first author</span><span class="sep">|</span>SPR · CVPR 2022 · <span class="role first">first author</span><span class="sep">|</span>Knockoffs-SPR · TPAMI 2023 · <span class="role first">first author</span></p>
+  <p class="concl" data-step="3" data-anim="fade" style="bottom: 112px"><b>Check</b> · training data can be selected with statistical guarantees</p>
+  <aside class="notes">
+    <p>Last stage: <b>check</b>. This is where my Ph.D. in statistics comes in. Video gives free labels. The later frame is the answer key. But some labels are wrong, because the camera moved or the scene cut. So which data can we trust? One statistical tool runs through four of my papers. Fit one shared linear model, the black line. Then give each example its own extra term, called <b>gamma</b>, for what the fit can't explain.</p>
+    <p><em>[click]</em> On the right, a penalty holds every gamma at zero. Then we slowly relax it. The wrong labels, in red, <b>leave zero first</b>. The correct ones, in blue, stay at zero the longest. We keep those.</p>
+    <p><em>[click]</em> <b>ICI</b>, my CVPR 2020 paper as first author, picks which of a model's own guesses to trust. With one labelled photo per class, it lifts the same classifier from 56 to almost <b>67 percent</b>. The TPAMI 2021 version, again as first author, proves when this selection is right. <b>SPR</b>, my CVPR 2022 paper as first author, solves small pieces in parallel, so it scales up. On a standard benchmark with 80 percent of labels wrong, SPR still reaches <b>64.1</b> percent. The best prior method reaches 45.7.</p>
+    <p><em>[click]</em> <b>Knockoffs-SPR</b>, my TPAMI 2023 paper as first author, adds a guarantee. Each label races against a fake decoy label. A correct label stays at zero longer than its decoy. A wrong label is no better, so each wins about half the time. Counting how often the decoys win then bounds the share of wrong labels we keep. Of the labels we keep, <b>1.27 percent</b> are wrong. That's inside the estimated bound of 5.59 percent. So training data can be selected with statistical guarantees.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s-lexvla" data-title="LexVLA: words read out vision" data-section="Check" data-time="65">
+  <div class="track" data-at="learn"></div>
+  <p class="recog">Featured in a survey of interpretable multimodal LLMs</p>
+  <header class="hd">
+    <p class="kicker link">Check · can we read out the hidden state?</p>
+    <h2 class="title">Words are a read-out of vision</h2>
+  </header>
+  <div class="bd">
+    <!-- Key idea (LexVLA, arXiv 2407.17827, Fig. 2 and Sec. 3): a frozen DINOv2 (image) and a language model (caption)
+         are both mapped into ONE shared vocabulary, one dimension per word (17,149 words, Sec. 3.1), kept sparse by an
+         overuse penalty (Eq. 7) and trained with image-caption pairs only. Image-side words all appear in the paper's global
+         word cloud for this image (Fig. 1); the caption is an illustrative training pair; the greyed words are illustrative. -->
+    <div class="lx-grid">
+      <div class="lx-left">
+        <div class="lx-img">
+          <img src="media/lexvla/knight.jpg" width="720" height="732" alt="Knight seated on logs beside a horse" data-step-only="0" data-anim="fade">
+          <img src="media/lexvla/horse-pred.jpg" width="720" height="723" alt="Patches activated by the word horse" data-step="1" data-anim="fade">
+          <svg class="lx-patches" viewBox="0 0 8 8" preserveAspectRatio="none" aria-hidden="true" data-step-only="0" data-anim="fade">
+            <path d="M1 0V8M2 0V8M3 0V8M4 0V8M5 0V8M6 0V8M7 0V8M0 1H8M0 2H8M0 3H8M0 4H8M0 5H8M0 6H8M0 7H8"/>
+          </svg>
+        </div>
+        <p class="lx-tag"><span class="lx-lock" aria-hidden="true"></span>frozen DINOv2<i>→</i></p>
+      </div>
+
+      <svg class="lx-vocab" viewBox="0 0 640 640" role="img"
+           aria-label="One shared vocabulary, one dimension per word. Bars from the image (left) and from the caption (right) light up the same few words: horse, medieval, soldier; most words stay at zero.">
+        <text class="lx-vh" x="320" y="30" text-anchor="middle">One shared vocabulary</text>
+        <text class="lx-vs" x="320" y="66" text-anchor="middle">one dimension per word · only a few light up</text>
+        <text class="lx-colh lx-colh-i" x="244" y="124" text-anchor="end">from the image</text>
+        <text class="lx-colh lx-colh-t" x="396" y="124" text-anchor="start">from the caption</text>
+        <g class="lx-row lx-horse" data-i="0">
+          <rect class="lx-pill" data-step="1" data-anim="fade" x="246" y="147" width="148" height="42" rx="21"/>
+          <rect class="lx-bi" x="30" y="153" width="214" height="30" rx="6"/>
+          <rect class="lx-bt" x="396" y="153" width="203" height="30" rx="6"/>
+          <text class="lx-w" x="320" y="178" text-anchor="middle">horse</text>
+        </g>
+        <g class="lx-row" data-i="1">
+          <rect class="lx-bi" x="51" y="207" width="193" height="30" rx="6"/>
+          <rect class="lx-bt" x="396" y="207" width="150" height="30" rx="6"/>
+          <text class="lx-w" x="320" y="232" text-anchor="middle">medieval</text>
+        </g>
+        <g class="lx-row" data-i="2">
+          <rect class="lx-bi" x="62" y="261" width="182" height="30" rx="6"/>
+          <text class="lx-w" x="320" y="286" text-anchor="middle">sword</text>
+        </g>
+        <g class="lx-row" data-i="3">
+          <rect class="lx-bi" x="126" y="315" width="118" height="30" rx="6"/>
+          <rect class="lx-bt" x="396" y="315" width="182" height="30" rx="6"/>
+          <text class="lx-w" x="320" y="340" text-anchor="middle">soldier</text>
+        </g>
+        <g class="lx-row lx-off" data-i="4">
+          <text class="lx-w" x="320" y="394" text-anchor="middle">ocean</text>
+        </g>
+        <g class="lx-row lx-off" data-i="5">
+          <text class="lx-w" x="320" y="448" text-anchor="middle">pizza</text>
+        </g>
+        <g class="lx-row lx-off" data-i="6">
+          <text class="lx-w" x="320" y="502" text-anchor="middle">guitar</text>
+        </g>
+        <g class="lx-row lx-off" data-i="7">
+          <text class="lx-w" x="320" y="556" text-anchor="middle">piano</text>
+        </g>
+        <text class="lx-more" x="320" y="622" text-anchor="middle">… 17,149 words</text>
+        <!-- step 1: the word goes back to the patches -->
+        <path class="lx-back" data-step="1" data-anim="fade" d="M240 168 H-28 M-8 150 L-30 168 L-8 186"/>
+      </svg>
+
+      <div class="lx-right">
+        <div class="lx-cap" data-step-only="0" data-anim="fade">
+          <p class="lx-capk">paired caption</p>
+          <p class="lx-capt">“a <b>medieval soldier</b> sits by his <b>horse</b>”</p>
+          <p class="lx-tag lx-tag-t"><i>←</i>language model</p>
+        </div>
+        <div class="lx-query" data-step="1" data-anim="fade">
+          <p class="lx-qk"><b>PatchDis</b> · does the word<br>find its patches?</p>
+          <div class="lx-bar lx-ours"><span class="lx-name">LexVLA · frozen DINOv2</span><span class="lx-track"><i style="--v:36.3"></i><b class="num">36.3</b></span></div>
+          <div class="lx-bar"><span class="lx-name">same framework · CLIP’s visual encoder</span><span class="lx-track"><i style="--v:13.9"></i><b class="num">13.9</b></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="src">LexVLA · NeurIPS 2024 · <span class="role corr">corresponding author</span></p>
+  <p class="concl" data-step="1" data-anim="fade"><b>Check</b> · a visual state can be read out in words</p>
+  <aside class="notes">
+    <p>How do you check a state you can't see? You read it out. That's <b>LexVLA</b>, my NeurIPS 2024 paper, as corresponding author. The key idea is <b>one shared vocabulary</b>. Each dimension is one word, like horse or sword. On the left is a frozen DINOv2, a vision model that never saw language. We map each image patch onto those words. On the right, a language model maps the caption onto the same words. Image–caption pairs alone teach the two sides to agree. A penalty on overused words keeps meaningless words dark. So just a few words light up.</p>
+    <p><em>[click]</em> And it runs both ways. Ask for "horse", and the horse patches light up. Yet training never paired a word with an image region. On this word-to-patch test, LexVLA scores <b>36.3</b>. The same framework on CLIP's visual encoder scores 13.9. So a visual state can be read out in words. The state itself stays visual.</p>
+  </aside>
+</section>
+
+<!-- ===== 07-act.html ===== -->
+<!-- 07 · Act: s-act. Step 0: ProWAM sub-goals + NAVA-WAM motion transfer, two full-width rows. Step 1: DP4 Gaussian
+     world model + ActiveVLA view sphere replace them in the same rows. Step 2: all four tiles glide into a strip and
+     the off-screen robot tasks of OS s-act (05-plan.html) come in, with the frozen-memory control. Media from WM
+     media/{navawam,dp4,activevla}; ProWAM frames cropped from WM media-unused/prowam/closedloop-subgoals.jpg (row 1,
+     simulation: obs t0, r = 0.3 / 0.5 / 0.7); ActiveVLA sphere re-exported with the paper's lilac background neutralised
+     (active-view-sphere-wb.jpg). All native size or smaller. Facts: WM 05a-act.html / 08c-act.html markup and notes
+     (DP4 +16.4 Adroit, training-only auxiliary loss). NAVA-WAM / ProWAM: co-author (the user, 2026-12-03), plus the speaker's line. -->
+
+<section class="slide" id="s-act" data-title="Act with it" data-section="Act" data-time="75">
+  <div class="track" data-at="act"></div>
+  <header class="hd">
+    <p class="kicker link">Act · where world models get used</p>
+    <h2 class="title">Act with it: plan with what you cannot see</h2>
+  </header>
+  <div class="bd">
+    <div class="ac-stage">
+
+      <!-- ProWAM: from the current frame, imagined sub-goals indexed by task progress (closed-loop figure, simulation row) -->
+      <article class="ac-tile ac-t1" data-step-only="0,2" data-anim="fade">
+        <h3 class="ac-th"><b>ProWAM</b><span class="ac-cap">plans with imagined <span class="ac-nw">sub-goals</span></span></h3>
+        <div class="ac-m">
+          <svg class="ac-svg" viewBox="0 0 950 248" style="max-width:950px;max-height:248px" role="img" aria-label="Current frame, then imagined sub-goal frames at 30, 50 and 70 percent task progress">
+            <g class="ac-lbl">
+              <text class="ac-l-now" x="118" y="30">now</text>
+              <text class="ac-l-imag" x="358" y="30">30%</text>
+              <text class="ac-l-imag" x="598" y="30">50%</text>
+              <text class="ac-l-imag" x="838" y="30">70%</text>
+            </g>
+            <line class="ac-axis" x1="118" y1="52" x2="918" y2="52"></line>
+            <path class="ac-axhead" d="M916 42 L936 52 L916 62 Z"></path>
+            <circle class="ac-dot now" cx="118" cy="52" r="8"></circle>
+            <g class="ac-sg" style="--i:1"><circle class="ac-dot" cx="358" cy="52" r="8"></circle></g>
+            <g class="ac-sg" style="--i:2"><circle class="ac-dot" cx="598" cy="52" r="8"></circle></g>
+            <g class="ac-sg" style="--i:3"><circle class="ac-dot" cx="838" cy="52" r="8"></circle></g>
+            <image href="media/prowam/subgoal-sim-0.jpg" x="12" y="76" width="212" height="167"></image>
+            <rect class="ac-fr now" x="12" y="76" width="212" height="167" rx="3"></rect>
+            <g class="ac-sg" style="--i:1">
+              <image href="media/prowam/subgoal-sim-1.jpg" x="252" y="76" width="212" height="167"></image>
+              <rect class="ac-fr imag" x="252" y="76" width="212" height="167" rx="3"></rect>
+            </g>
+            <g class="ac-sg" style="--i:2">
+              <image href="media/prowam/subgoal-sim-2.jpg" x="492" y="76" width="212" height="167"></image>
+              <rect class="ac-fr imag" x="492" y="76" width="212" height="167" rx="3"></rect>
+            </g>
+            <g class="ac-sg" style="--i:3">
+              <image href="media/prowam/subgoal-sim-3.jpg" x="732" y="76" width="212" height="167"></image>
+              <rect class="ac-fr imag" x="732" y="76" width="212" height="167" rx="3"></rect>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+      <!-- NAVA-WAM: motion features taken from a simulated arm, injected into a real scene (paper Fig., sim-to-real row) -->
+      <article class="ac-tile ac-t2" data-step-only="0,2" data-anim="fade">
+        <h3 class="ac-th"><b>NAVA-WAM</b><span class="ac-cap">learns motion by watching video</span></h3>
+        <div class="ac-m">
+          <svg class="ac-svg" viewBox="0 0 926 324" style="max-width:926px;max-height:324px" role="img" aria-label="A downward motion from a simulated arm is transferred to a real robot scene">
+            <g class="ac-lbl">
+              <text class="ac-l-mut" x="140" y="32">simulation</text>
+              <text class="ac-l-mut" x="490" y="32">real robot</text>
+              <text class="ac-l-act" x="786" y="32">borrowed motion</text>
+            </g>
+            <image href="media/navawam/transfer-sim-source.jpg" x="0" y="44" width="280" height="280"></image>
+            <image href="media/navawam/transfer-real-target.jpg" x="350" y="44" width="280" height="280"></image>
+            <image href="media/navawam/transfer-real-borrowed.jpg" x="646" y="44" width="280" height="280"></image>
+            <rect class="ac-fr act" x="646" y="44" width="280" height="280" rx="3"></rect>
+            <path class="ac-xfer" d="M292 184 H326"></path>
+            <path class="ac-xferh" d="M322 170 L344 184 L322 198 Z"></path>
+          </svg>
+        </div>
+      </article>
+
+      <!-- DP4: 3D Gaussian world model, state + action -> next state; an auxiliary loss used in training only -->
+      <article class="ac-tile ac-t3" data-step="1" data-anim="fade">
+        <h3 class="ac-th"><b>DP4</b><span class="ac-cap">a 3D world model <span class="ac-nw">teaches the policy</span></span><span class="ac-rec">baseline for the GSWAM world model</span></h3>
+        <div class="ac-m">
+          <svg class="ac-svg" viewBox="0 0 690 306" style="max-width:690px;max-height:306px" role="img" aria-label="3D Gaussian world model now, plus the action, predicts the next 3D Gaussian state">
+            <g class="ac-lbl">
+              <text class="ac-l-mut" x="131" y="32">now</text>
+              <text class="ac-l-mut" x="543" y="32">next</text>
+              <text class="ac-l-ink" x="337" y="150">+ action</text>
+            </g>
+            <image href="media/dp4/cube-now.jpg" x="0" y="44" width="262" height="262"></image>
+            <image href="media/dp4/cube-next.jpg" x="412" y="44" width="262" height="262"></image>
+            <path class="ac-step" d="M282 184 H372"></path>
+            <path class="ac-steph" d="M368 170 L392 184 L368 198 Z"></path>
+          </svg>
+          <p class="ac-stat"><b class="num">+16.4</b><span>Adroit success</span><span class="mut">training only</span></p>
+        </div>
+      </article>
+
+      <!-- ActiveVLA: candidate virtual cameras around the observed point cloud, keep the best three (paper figure) -->
+      <article class="ac-tile ac-t4" data-step="1" data-anim="fade">
+        <h3 class="ac-th"><b>ActiveVLA</b><span class="ac-cap">chooses where to look</span><span class="ac-rec">50 citations in 11 months</span></h3>
+        <div class="ac-m">
+          <svg class="ac-svg" viewBox="0 0 1832 570" style="max-width:1832px;max-height:570px" role="img" aria-label="Candidate virtual cameras on a sphere around the scene; the best three are kept">
+            <g class="ac-lbl">
+              <text class="ac-l-big end" x="300" y="268">candidate</text>
+              <text class="ac-l-big end" x="300" y="340">views</text>
+              <text class="ac-l-big ink start" x="1532" y="304">best 3</text>
+            </g>
+            <image href="media/activevla/active-view-sphere-wb.jpg" x="324" y="0" width="1184" height="570"></image>
+          </svg>
+        </div>
+      </article>
+
+      <!-- build 2: the off-screen robot tasks (port of OS s-act cards); dashed = proposed, as in the tracker, and labelled -->
+      <p class="ac-tasks-h" data-step="2" data-anim="fade">Next: off-screen tasks</p>
+      <div class="ac-tasks" data-step="2">
+        <article class="ac-card">
+          <svg class="ac-fig" viewBox="0 0 440 230" role="img" aria-label="A tap fills a cup while the camera looks the other way">
+            <path class="ac-tap" d="M60 40 H150 V76"></path>
+            <line class="ac-stream" x1="150" y1="82" x2="150" y2="118"></line>
+            <clipPath id="s07-cup"><path d="M108 112 H192 L184 216 H116 Z"></path></clipPath>
+            <g clip-path="url(#s07-cup)"><rect class="ac-water" x="100" y="122" width="100" height="100"></rect></g>
+            <path class="ac-cup" d="M108 112 H192 L184 216 H116 Z"></path>
+            <path class="ac-fov" d="M330 210 L270 60 L420 60 Z"></path>
+            <circle class="ac-cam" cx="330" cy="210" r="14"></circle>
+          </svg>
+          <h4>Stop the tap in time</h4>
+        </article>
+        <article class="ac-card">
+          <svg class="ac-fig" viewBox="0 0 440 230" role="img" aria-label="A ball rolls behind a box">
+            <path class="ac-trail" d="M40 200 Q160 180 250 130"></path>
+            <g class="ac-ballg"><circle class="ac-ball" cx="268" cy="118" r="20"></circle></g>
+            <rect class="ac-box" x="230" y="40" width="160" height="150" rx="10"></rect>
+            <path class="ac-tape" d="M230 115 H390"></path>
+            <text class="ac-q" x="396" y="64">?</text>
+          </svg>
+          <h4>Find the rolled-away ball</h4>
+        </article>
+        <article class="ac-card">
+          <svg class="ac-fig" viewBox="0 0 440 230" role="img" aria-label="A conveyor brings the next item toward the camera's view">
+            <rect class="ac-belt" x="20" y="130" width="400" height="44" rx="22"></rect>
+            <circle class="ac-roll" cx="44" cy="152" r="12"></circle>
+            <circle class="ac-roll" cx="396" cy="152" r="12"></circle>
+            <g class="ac-itemg">
+              <rect class="ac-item" x="70" y="84" width="58" height="46" rx="6"></rect>
+              <path class="ac-mv" d="M150 104 H210"></path>
+              <path class="ac-mvh" d="M206 94 L222 104 L206 114 Z"></path>
+            </g>
+            <path class="ac-fov" d="M330 216 L262 30 L420 30 Z"></path>
+          </svg>
+          <h4>Catch the next item</h4>
+        </article>
+      </div>
+
+      <p class="ac-foot" data-step="2" data-anim="fade">
+        <svg class="ac-clk" viewBox="-26 -26 52 52" aria-hidden="true"><g class="oc-clock ours" data-clock="10:15" data-r="24"></g></svg>
+        <b>keeps time</b><span class="ac-vs">vs</span>
+        <svg class="ac-clk" viewBox="-26 -26 52 52" aria-hidden="true"><g class="oc-clock ac-frz" data-clock="10:10" data-r="24"></g></svg>
+        <span class="ac-frzt">frozen memory</span>
+      </p>
+
+    </div>
+  </div>
+  <p class="src">ProWAM · Preprint 2026 · <span class="role">co-author</span> <span class="sep">|</span> NAVA-WAM · Preprint 2026 · <span class="role">co-author</span> <span class="sep">|</span> DP4 · ICCV 2025 · <span class="role">co-author</span> <span class="sep">|</span> ActiveVLA · CVPR 2026 · <span class="role">co-author</span></p>
+  <aside class="notes">
+    <p>Finally, why does this matter? World models get used for <b>acting</b>. World action models imagine the next frames and choose the robot's actions together. I've been involved in the world-action-model projects at Meta. In these works, I was mainly involved in exploring and discussing the method design for the video part. At the top, ProWAM plans with imagined sub-goals. Below, NAVA-WAM learns motion by watching video, and transfers from simulation to a real arm. Both are 2026 preprints.</p>
+    <p><em>[click]</em> I'm also a co-author on two more. In <b>DP4</b>, at ICCV 2025, a 3D world model teaches the robot's policy during training. That adds <b>16.4 points</b> of success on a robot-hand benchmark. <b>ActiveVLA</b>, at CVPR 2026, chooses where to look. It has about fifty citations in under a year. Looking is itself an action.</p>
+    <p><em>[click]</em> Next come off-screen tasks. Stop the tap in time. Find the ball that rolled away. Catch the next item. A world model that keeps running pays off here, as planner and teacher. It <b>keeps time</b>, where a frozen memory stands still.</p>
+  </aside>
+</section>
+
+<!-- ===== 08-close.html ===== -->
+<!-- 08 · Close: the s-map grid returns (same columns, tiles and role chips; css/sec-08.css mirrors css/sec-02.css).
+     Every stage clock now reads 10:15 with a check: the world kept running. Each question is replaced by what the
+     stage does to the clock (the talk's running example); the next step (one model that passes the clock test)
+     sits in the band below. Build 1: the map fades to a faint ghost, and the 10:15 clock and the closing line come up
+     over it, then "Thank you". -->
+<section class="slide" id="s-summary" data-title="The world keeps running" data-section="Summary" data-time="55">
+  <header class="hd">
+    <h2 class="title">The world keeps running</h2>
+  </header>
+  <div class="bd">
+    <div class="sm-stage" data-step-dim="1">
+      <div class="mp-grid">
+        <div class="mp-col">
+          <div class="mp-head">
+            <div class="mp-name">
+              <svg class="mp-ico" viewBox="0 0 62 60" width="62" height="60" aria-hidden="true">
+                <rect class="mp-card" x="2" y="3" width="52" height="54" rx="10"></rect>
+                <g class="oc-clock" data-clock="10:15" data-r="19" transform="translate(28 30)"></g>
+                <g class="mp-check" transform="translate(50 10)"><circle r="11"></circle><path d="M-5.5 0.5 L-1.6 4.2 L5.5 -3.8"></path></g>
+              </svg>
+              <h3>Store</h3>
+            </div>
+            <p class="mp-a"><span>Where the hands are,</span> <span>in a few tokens</span></p>
+          </div>
+          <ul class="mp-tiles">
+            <li class="mp-tile"><img src="media/map/nvg.jpg" alt="NVG" width="96" height="96"><div><b>NVG</b><span class="role first">first author</span></div></li>
+            <li class="mp-tile"><img src="media/map/affinetok.jpg" alt="AffineTok" width="96" height="96"><div><b>AffineTok</b><span class="role corr">co-corresponding author</span></div></li>
+            <li class="mp-tile"><img src="media/map/neuropictor.jpg" alt="NeuroPictor" width="96" height="96"><div><b>NeuroPictor</b><small class="sm-plus">+ LEA</small><span class="role first">co-first author</span></div></li>
+          </ul>
+        </div>
+        <div class="mp-col">
+          <div class="mp-head">
+            <div class="mp-name">
+              <svg class="mp-ico" viewBox="0 0 104 60" width="104" height="60" aria-hidden="true">
+                <g class="oc-clock ghost" data-clock="10:10" data-r="15" transform="translate(17 30)"></g>
+                <path class="mp-arrow" d="M38 30 H50 M45 24.5 L51 30 L45 35.5"></path>
+                <g class="oc-clock" data-clock="10:15" data-r="21" transform="translate(76 30)"></g>
+                <g class="mp-check" transform="translate(94 10)"><circle r="11"></circle><path d="M-5.5 0.5 L-1.6 4.2 L5.5 -3.8"></path></g>
+              </svg>
+              <h3>Evolve</h3>
+            </div>
+            <p class="mp-a"><span>Fast forward</span> <span>to 10:15, no drift</span></p>
+          </div>
+          <ul class="mp-tiles">
+            <li class="mp-tile"><img src="media/map/flashforward.jpg" alt="FlashForward" width="96" height="96"><div><b>FlashForward</b><span class="role first">first author</span></div></li>
+            <li class="mp-tile"><img src="media/map/pruning.jpg" alt="Adaptive Pruning" width="96" height="96"><div><b>Adaptive Pruning</b><span class="role corr">co-corresponding author</span></div></li>
+          </ul>
+        </div>
+        <div class="mp-col">
+          <div class="mp-head">
+            <div class="mp-name">
+              <svg class="mp-ico" viewBox="0 0 66 60" width="66" height="60" aria-hidden="true">
+                <path class="mp-vf" d="M2 14 V4 H14 M46 4 H58 V14 M58 46 V56 H46 M14 56 H2 V46"></path>
+                <g class="oc-clock" data-clock="10:15" data-r="19" transform="translate(30 30)"></g>
+                <g class="mp-check" transform="translate(56 8)"><circle r="11"></circle><path d="M-5.5 0.5 L-1.6 4.2 L5.5 -3.8"></path></g>
+              </svg>
+              <h3>Render</h3>
+            </div>
+            <p class="mp-a"><span>Draw 10:15, add nothing,</span> <span>keep what changed</span></p>
+          </div>
+          <ul class="mp-tiles">
+            <li class="mp-tile"><img src="media/map/asuka.jpg" alt="ASUKA" width="96" height="96"><div><b>ASUKA <small>+ extension</small></b><span class="role first">first author</span></div></li>
+            <li class="mp-tile"><img src="media/map/partial2global.jpg" alt="Partial2Global" width="96" height="96"><div><b>Partial2Global</b><span class="role corr">corresponding author</span></div></li>
+            <li class="mp-tile"><img src="media/map/seele.jpg" alt="SEELE" width="96" height="96"><div><b>SEELE</b><span class="role first">first author</span></div></li>
+            <li class="mp-tile"><img src="media/map/direct.jpg" alt="DIRECT" width="96" height="96"><div><b>DIRECT</b><span class="role corr">co-corresponding author</span></div></li>
+          </ul>
+        </div>
+        <div class="mp-col">
+          <div class="mp-head">
+            <div class="mp-name">
+              <svg class="mp-ico" viewBox="0 0 66 60" width="66" height="60" aria-hidden="true">
+                <g class="oc-clock" data-clock="10:15" data-r="21" transform="translate(23 31)"></g>
+                <g class="mp-check" transform="translate(51 14)"><circle r="11"></circle><path d="M-5.5 0.5 L-1.6 4.2 L5.5 -3.8"></path></g>
+              </svg>
+              <h3>Check</h3>
+            </div>
+            <p class="mp-a"><span>Check the answer keys,</span> <span>read out the time</span></p>
+          </div>
+          <ul class="mp-tiles">
+            <li class="mp-tile"><img src="media/map/ici.jpg" alt="ICI" width="96" height="96"><div><b>ICI <small>+ TPAMI</small></b><span class="role first">first author</span></div></li>
+            <li class="mp-tile"><img src="media/map/spr.jpg" alt="SPR" width="96" height="96"><div><b>SPR</b><span class="role first">first author</span></div></li>
+            <li class="mp-tile"><img src="media/map/knockoffs.jpg" alt="Knockoffs-SPR" width="96" height="96"><div><b>Knockoffs-SPR</b><span class="role first">first author</span></div></li>
+            <li class="mp-tile"><img src="media/map/lexvla.jpg" alt="LexVLA" width="96" height="96"><div><b>LexVLA</b><span class="role corr">corresponding author</span></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="sm-band">
+        <p class="sm-idea">Next: one world model that passes the clock test</p>
+      </div>
+    </div>
+    <div class="sm-close" data-step="1" data-anim="fade">
+      <svg class="sm-clock" viewBox="-70 -70 140 140" width="160" height="160" aria-hidden="true"><g class="oc-clock ours" data-clock="10:15" data-r="60"></g></svg>
+      <p class="sm-say"><span class="sm-say-1">Language names the task.</span><span class="sm-say-2">Vision holds the world.</span></p>
+      <p class="sm-thanks">Thank you</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>So here's the whole picture again, with the clock. <b>Store</b> keeps where the hands are, not just "a clock", in a few tokens. <b>Evolve</b> moves forward to ten fifteen, fast and without drift. <b>Render</b> draws ten fifteen from context, adds nothing, and keeps what changed. <b>Check</b> tests the answer keys and reads out the time. Each of the four already has my work behind it. The next step is to put the four together, in <b>one world model that passes the clock test</b>.</p>
+    <p><em>[click]</em> Today's world models remember what the clock looked like. I want world models that know what time it is when you look back. Language names the task. <b>Vision holds the world</b>. And the world keeps running. Thank you. I'm happy to take your questions.</p>
+  </aside>
+</section>
+
+<!-- ===== 09-backup.html ===== -->
+<!-- 09 · Backup (data-section "Backup", data-time 0, no tracker). s-bk-ledger (Q&A: "which papers are yours?").
+     The proposal backups and the co-authored-paper backups were deleted (the user, 2026-12-03); the FlashForward and
+     ASUKA-extension backups follow in 10-backup-wm.html. -->
+
+<section class="slide" id="s-bk-ledger" data-title="Paper ledger" data-section="Backup" data-time="0">
+  <header class="hd">
+    <p class="kicker">Q&amp;A · paper ledger</p>
+    <h2 class="title">Every paper, by the stage it serves</h2>
+  </header>
+  <div class="bd">
+    <div class="lg">
+      <div class="lg-band">
+        <p class="lg-stage">Store</p>
+        <ul class="lg-list" style="--r:4">
+          <li class="led"><b>NVG</b><span class="v">ICLR 2026</span><span class="role first">first author</span></li>
+          <li class="led"><b>AffineTok</b><span class="v">Preprint 2026</span><span class="role corr">co-corresponding author</span></li>
+          <li class="led"><b>NeuroPictor</b><span class="v">ECCV 2024</span><span class="role first">co-first author</span></li>
+          <li class="led"><b>LEA</b><span class="v">TMLR 2024</span><span class="role first">co-first author</span></li>
+          <li><b>Cross-subject fMRI-to-Image</b><span class="v">JBHI 2026</span><span class="role">co-author</span></li>
+          <li><b>fMRI2Face</b><span class="v">Neurocomputing 2026</span><span class="role">co-author</span></li>
+          <li><b>Pictorial Cortex</b><span class="v">Preprint 2026</span><span class="role">co-author</span></li>
+        </ul>
+      </div>
+      <div class="lg-band">
+        <p class="lg-stage">Evolve</p>
+        <ul class="lg-list" style="--r:2">
+          <li class="led"><b>FlashForward</b><span class="v">Preprint 2026</span><span class="role first">first author</span></li>
+          <li class="led"><b>Adaptive Pruning</b><span class="v">ICLR 2025</span><span class="role corr">co-corresponding author</span></li>
+        </ul>
+      </div>
+      <div class="lg-band">
+        <p class="lg-stage">Render</p>
+        <ul class="lg-list" style="--r:5">
+          <li class="led"><b>ASUKA</b><span class="v">CVPR 2025 Highlight</span><span class="role first">first author</span></li>
+          <li class="led"><b>ASUKA extension</b><span class="v">Preprint 2026</span><span class="role first">first author</span></li>
+          <li class="led"><b>SEELE</b><span class="v">TMLR 2024 · J2C</span><span class="role first">first author</span></li>
+          <li class="led"><b>DIRECT</b><span class="v">ICML 2026</span><span class="role corr">co-corresponding author</span></li>
+          <li class="led"><b>Partial2Global</b><span class="v">NeurIPS 2024</span><span class="role corr">corresponding author</span></li>
+          <li><b>Puffin</b><span class="v">ICLR 2026</span><span class="role">co-author</span></li>
+          <li><b>StreetUnveiler</b><span class="v">ICLR 2025</span><span class="role">co-author</span></li>
+          <li><b>ReasonGrounder</b><span class="v">CVPR 2025</span><span class="role">co-author</span></li>
+          <li><b>LeftRefill</b><span class="v">CVPR 2024</span><span class="role">co-author</span></li>
+          <li><b>C2F-Seg</b><span class="v">ICCV 2023</span><span class="role">co-author</span></li>
+        </ul>
+      </div>
+      <div class="lg-band">
+        <p class="lg-stage">Check</p>
+        <ul class="lg-list" style="--r:5">
+          <li class="led"><b>LexVLA</b><span class="v">NeurIPS 2024</span><span class="role corr">corresponding author</span></li>
+          <li class="led"><b>Knockoffs-SPR</b><span class="v">TPAMI 2023</span><span class="role first">first author</span></li>
+          <li class="led"><b>SPR</b><span class="v">CVPR 2022</span><span class="role first">first author</span></li>
+          <li class="led"><b>ICI (journal)</b><span class="v">TPAMI 2021</span><span class="role first">first author</span></li>
+          <li class="led"><b>ICI</b><span class="v">CVPR 2020</span><span class="role first">first author</span></li>
+          <li><b>CReL</b><span class="v">ICML 2026</span><span class="role">co-author</span></li>
+          <li><b>Test-time linear OOD</b><span class="v">CVPR 2024</span><span class="role">co-author</span></li>
+        </ul>
+      </div>
+      <div class="lg-band">
+        <p class="lg-stage">Act</p>
+        <ul class="lg-list" style="--r:2">
+          <li><b>ProWAM</b><span class="v">Preprint 2026</span><span class="role">co-author</span></li>
+          <li><b>NAVA-WAM</b><span class="v">Preprint 2026</span><span class="role">co-author</span></li>
+          <li><b>ActiveVLA</b><span class="v">CVPR 2026</span><span class="role">co-author</span></li>
+          <li><b>DP4</b><span class="v">ICCV 2025</span><span class="role">co-author</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Here's the whole ledger, grouped by the stage each paper serves. Store: NVG as first author, AffineTok as co-corresponding author, NeuroPictor and LEA as co-first author, plus three brain-decoding follow-ups I co-authored. Evolve: FlashForward as first author, and Adaptive Pruning as co-corresponding author.</p>
+    <p>Render: ASUKA, its extension and SEELE as first author, DIRECT as co-corresponding author, Partial2Global as corresponding author, and five co-authored papers on hidden objects, filling and camera control. Check: ICI, its TPAMI journal version, SPR and Knockoffs-SPR as first author, LexVLA as corresponding author, and, as co-author, CReL and a test-time method that flags inputs unlike anything the model was trained on.</p>
+    <p>Act: I've been involved in the world-action-model projects at Meta. In these works, I was mainly involved in exploring and discussing the method design for the video part. I'm a co-author on all four of these, NAVA-WAM, ProWAM, DP4 and ActiveVLA. That's sixteen papers where I'm first, co-first or corresponding author.</p>
+  </aside>
+</section>
+
+<!-- ===== Proposal backups, ported from glgjssyqyhfbqz/offscreen ===== -->
+
+<!-- ===== 10-backup-wm.html ===== -->
+<!-- Section 10 · Backup (world-model deck ports). Ids are prefixed s-bk- so nothing collides with the main deck.
+     FlashForward: s-bk-ffgrid (the four-setting speed grid, s-ff-race step 1) · s-bk-ff-inflight · s-bk-ff-wavefront · s-bk-ff-drift.
+     Render: s-bk-asuka2. (Co-authored-paper backups were deleted, 2026-12-03.)
+     Source: ../worldmodel/src/sections/04-time.html. All FlashForward quality numbers are
+     1.3B · 480p; 14B rows are timing-only (GB300). -->
+
+<!-- s-bk-ffgrid · the speed-up grid of WM s-ff-race (step 1), as its own slide ------------------------------- -->
+<section class="slide dark" id="s-bk-ffgrid" data-title="FlashForward speed-ups, all four settings" data-section="Backup" data-time="0">
+  <header class="hd">
+    <p class="kicker">Evolve · FlashForward speed</p>
+    <h2 class="title">FlashForward is the fastest in all four settings</h2>
+  </header>
+  <div class="bd">
+    <!-- Speed-ups of FlashForward over Self-Forcing and over HiAR: 65 s video, 4 GPUs, denoising path, mean of 20 videos
+         (paper Table generation-time). FlashForward = the faster of its two 4-GPU planner allocations (default at
+         1.3B · 480p, context-parallel in the other three cells); 14B on GB300, timing-only. -->
+    <div class="fg">
+      <div class="fg-head">
+        <b>Speed-up of FlashForward</b>
+        <span class="fg-lg"><i class="fg-sw"></i>1.3B · 480p: the race in the talk</span>
+      </div>
+      <div class="fg-mx">
+        <span></span><span class="fg-ch">720p</span><span class="fg-ch">480p</span>
+        <span></span>
+        <span class="fg-sub"><span>vs Self-Forcing</span><span>vs HiAR</span></span>
+        <span class="fg-sub"><span>vs Self-Forcing</span><span>vs HiAR</span></span>
+        <span class="fg-rh">14B</span>
+        <div class="fg-cell" data-k="b720">
+          <span class="fg-v"><span class="fg-x num" data-x="1.49">1.49×</span></span>
+          <span class="fg-v"><span class="fg-x num" data-x="1.68">1.68×</span></span>
+        </div>
+        <div class="fg-cell" data-k="b480">
+          <span class="fg-v"><span class="fg-x num" data-x="2.64">2.64×</span></span>
+          <span class="fg-v"><span class="fg-x num" data-x="1.40">1.40×</span></span>
+        </div>
+        <span class="fg-rh">1.3B</span>
+        <div class="fg-cell" data-k="s720">
+          <span class="fg-v"><span class="fg-x num" data-x="1.66">1.66×</span></span>
+          <span class="fg-v"><span class="fg-x num" data-x="1.47">1.47×</span></span>
+        </div>
+        <div class="fg-cell" data-k="s480">
+          <span class="fg-v"><span class="fg-x num" data-x="3.06">3.06×</span></span>
+          <span class="fg-v"><span class="fg-x num" data-x="1.16">1.16×</span></span>
+        </div>
+      </div>
+      <p class="fg-cite">65 s videos · 4 GPUs · denoising path only, mean of 20 videos · 14B on GB300, timing only</p>
+    </div>
+  </div>
+  <p class="src">FlashForward · Preprint 2026 · <span class="role first">first author</span> · FlashForward = the faster of its two 4-GPU planner settings</p>
+  <aside class="notes">
+    <p>Here's every setting: two model sizes, two resolutions, against both baselines. FlashForward is the fastest in all four: up to 3.06 times faster than Self-Forcing. HiAR, the newest baseline, is close at the small size from the talk. At 720p and 14 billion parameters, the most expensive setting, FlashForward is 1.68 times faster than HiAR too. And it's not just fast: the video stays stable, even after a full minute.</p>
+  </aside>
+</section>
+
+<!-- s-bk-ff-inflight · port of WM s-ff-inflight ------------------------------------------------------- -->
+<section class="slide" id="s-bk-ff-inflight" data-title="In-flight history" data-section="Backup" data-time="0">
+  <header class="hd">
+    <p class="kicker">Evolve · FlashForward, in-flight history</p>
+    <h2 class="title">Every forward already computes the memory</h2>
+  </header>
+  <div class="bd">
+<svg class="fig" viewBox="0 0 1700 780" role="img" aria-label="Anatomy of one denoising forward">
+<defs>
+  <marker id="bk-tffi-ak" class="mk-kv" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker>
+  <marker id="bk-tffi-as" class="mk-slate" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker>
+  <clipPath id="bk-tffi-cl"><rect x="40" y="226" width="290" height="167" rx="14"/></clipPath>
+  <clipPath id="bk-tffi-cr"><rect x="1010" y="226" width="290" height="167" rx="14"/></clipPath>
+  <pattern id="bk-tffi-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="hatch-bg" width="9" height="9"/><line class="hatch-ln" x1="0" y1="0" x2="0" y2="9"/></pattern>
+</defs>
+<g transform="translate(130 0)">
+<g class="mem-stack">
+<rect class="kv-card" x="590" y="56" width="220" height="58" rx="12"/>
+<rect class="kv-tok" x="610" y="76" width="18" height="18" rx="4"/><rect class="kv-tok" x="636" y="76" width="18" height="18" rx="4"/><rect class="kv-tok" x="662" y="76" width="18" height="18" rx="4"/><rect class="kv-tok" x="688" y="76" width="18" height="18" rx="4"/><rect class="kv-tok" x="714" y="76" width="18" height="18" rx="4"/><rect class="kv-tok" x="740" y="76" width="18" height="18" rx="4"/><rect class="kv-tok" x="766" y="76" width="18" height="18" rx="4"/>
+<rect class="kv-card" x="575" y="72" width="220" height="58" rx="12"/>
+<rect class="kv-tok" x="595" y="92" width="18" height="18" rx="4"/><rect class="kv-tok" x="621" y="92" width="18" height="18" rx="4"/><rect class="kv-tok" x="647" y="92" width="18" height="18" rx="4"/><rect class="kv-tok" x="673" y="92" width="18" height="18" rx="4"/><rect class="kv-tok" x="699" y="92" width="18" height="18" rx="4"/><rect class="kv-tok" x="725" y="92" width="18" height="18" rx="4"/><rect class="kv-tok" x="751" y="92" width="18" height="18" rx="4"/>
+<rect class="kv-card" x="560" y="88" width="220" height="58" rx="12"/>
+<rect class="kv-tok" x="580" y="108" width="18" height="18" rx="4"/><rect class="kv-tok" x="606" y="108" width="18" height="18" rx="4"/><rect class="kv-tok" x="632" y="108" width="18" height="18" rx="4"/><rect class="kv-tok" x="658" y="108" width="18" height="18" rx="4"/><rect class="kv-tok" x="684" y="108" width="18" height="18" rx="4"/><rect class="kv-tok" x="710" y="108" width="18" height="18" rx="4"/><rect class="kv-tok" x="736" y="108" width="18" height="18" rx="4"/>
+<text class="t-lbl t-kvtext" x="830" y="112" data-step-only="0,1" data-anim="fade">memory from earlier chunks</text>
+<text class="t-lbl t-kvtext" x="830" y="112" data-step-only="2" data-anim="fade">memory from earlier chunks · stage k</text>
+</g>
+<path class="ln-kv" d="M670 152 V224" marker-end="url(#bk-tffi-ak)"/>
+<g clip-path="url(#bk-tffi-cl)"><image href="media/flashforward/bear-noise-2.jpg" x="34" y="214" width="420" height="242" preserveAspectRatio="xMinYMin slice"/></g>
+<rect class="thumb-frame" x="40" y="226" width="290" height="167" rx="14"/>
+<text class="t-lbl t-strong" x="185" y="436" text-anchor="middle">chunk i · stage k</text>
+<text class="t-lbl t-sub" x="185" y="470" text-anchor="middle">(noisy)</text>
+<path class="ln-slate" d="M340 310 H456" marker-end="url(#bk-tffi-as)"/>
+<rect class="fwd" x="470" y="236" width="400" height="150" rx="22"/>
+<text class="t-fwd" x="670" y="296" text-anchor="middle">denoising forward</text>
+<rect class="layer" x="508" y="320" width="30" height="40" rx="6"/>
+<rect class="layer" x="550" y="320" width="30" height="40" rx="6"/>
+<rect class="layer" x="592" y="320" width="30" height="40" rx="6"/>
+<rect class="layer" x="634" y="320" width="30" height="40" rx="6"/>
+<rect class="layer" x="676" y="320" width="30" height="40" rx="6"/>
+<rect class="layer" x="718" y="320" width="30" height="40" rx="6"/>
+<rect class="layer" x="760" y="320" width="30" height="40" rx="6"/>
+<rect class="layer" x="802" y="320" width="30" height="40" rx="6"/>
+<g class="layer-kv" data-step="1" data-anim="fade">
+<rect class="layer-cap" x="508" y="344" width="30" height="16" rx="4"/>
+<rect class="layer-cap" x="550" y="344" width="30" height="16" rx="4"/>
+<rect class="layer-cap" x="592" y="344" width="30" height="16" rx="4"/>
+<rect class="layer-cap" x="634" y="344" width="30" height="16" rx="4"/>
+<rect class="layer-cap" x="676" y="344" width="30" height="16" rx="4"/>
+<rect class="layer-cap" x="718" y="344" width="30" height="16" rx="4"/>
+<rect class="layer-cap" x="760" y="344" width="30" height="16" rx="4"/>
+<rect class="layer-cap" x="802" y="344" width="30" height="16" rx="4"/>
+</g>
+<path class="ln-slate" d="M880 310 H996" marker-end="url(#bk-tffi-as)"/>
+<g clip-path="url(#bk-tffi-cr)"><image href="media/flashforward/bear-noise-3.jpg" x="1004" y="214" width="420" height="242" preserveAspectRatio="xMinYMin slice"/></g>
+<rect class="thumb-frame" x="1010" y="226" width="290" height="167" rx="14"/>
+<text class="t-lbl t-strong" x="1155" y="436" text-anchor="middle">chunk i · stage k−1</text>
+<text class="t-lbl t-sub" x="1155" y="470" text-anchor="middle">(less noisy)</text>
+<g class="kv-muted">
+<path class="ln-kv" d="M670 390 V466" marker-end="url(#bk-tffi-ak)"/>
+<rect class="kv-out" x="470" y="474" width="400" height="76" rx="14"/><text class="t-kvcard" x="670" y="522" text-anchor="middle">in-flight KV of chunk i</text>
+</g>
+<g class="kv-lit" data-step="1" data-anim="fade">
+<path class="ln-kv" d="M670 390 V466" marker-end="url(#bk-tffi-ak)"/>
+<g class="kv-glow"><rect class="kv-out" x="470" y="474" width="400" height="76" rx="14"/><text class="t-kvcard" x="670" y="522" text-anchor="middle">in-flight KV of chunk i</text></g>
+</g>
+<g class="cap-before" data-step="1" data-step-dim="2">
+<rect class="memonly" x="40" y="612" width="64" height="48" rx="6"/>
+<text class="t-cap" x="128" y="648"><tspan class="t-kvbold">Before:</tspan> thrown away, then recomputed by an extra forward</text>
+</g>
+<g class="next" data-step="2" data-anim="fade">
+<path class="ln-kv ln-kv-big draw" pathLength="100" d="M874 512 H1350 V584"/>
+<path class="draw-head" d="M1337 571 H1363 L1350 598 Z"/>
+<rect class="fwd-ghost" x="1150" y="600" width="400" height="136" rx="22"/>
+<text class="t-ghost-sm" x="1350" y="652" text-anchor="middle">denoising forward</text>
+<text class="t-ghost" x="1350" y="698" text-anchor="middle">chunk i+1 · same stage k</text>
+<rect class="tag-kv" x="930" y="488" width="330" height="48" rx="24"/>
+<text class="t-tag" x="1095" y="521" text-anchor="middle">in-flight history</text>
+<g class="cap-after">
+<circle class="ok-dot" cx="72" cy="720" r="24"/><path class="ok-tick" d="M60 720 l8 9 l16 -18"/>
+<text class="t-cap t-oursbold" x="128" y="731">Reuse it at the same stage: <tspan class="t-zero">0 extra forwards</tspan></text>
+</g>
+</g>
+</g>
+</svg>
+  </div>
+  <p class="src">FlashForward · Preprint 2026 · <span class="role first">first author</span></p>
+  <aside class="notes">
+    <p>FlashForward, my first-author preprint, keeps two memories: the clean anchors from the talk for the long range, and this one for the short range. This is one denoising step inside the model. On the left, the current chunk, this bear, still noisy at stage k. The forward pass reads a memory of earlier chunks and gives back a cleaner chunk.</p>
+    <p><em>[click]</em> Here's the thing. To do that, every attention layer computes keys and values for this chunk: the <b>in-flight KV</b>. Self-Forcing and HiAR throw it away, then spend an extra forward pass to rebuild their memory.</p>
+    <p><em>[click]</em> We keep it. When the next chunk reaches the same stage k, it reads this memory, which is exactly as noisy as the chunk itself. That's our in-flight history, a short-range memory of how the scene moves. It costs <b>zero</b> extra forward passes, and it's ready the moment the stage finishes.</p>
+  </aside>
+</section>
+
+<section class="slide" id="s-bk-ff-wavefront" data-title="Wavefront" data-section="Backup" data-time="0">
+  <header class="hd">
+    <p class="kicker">Evolve · FlashForward, the wavefront</p>
+    <h2 class="title">Reusing in-flight KV: an assembly line that never stops</h2>
+  </header>
+  <div class="bd">
+    <div class="legend lg"><span><i class="den-ours"></i>denoising forward</span></div>
+<div class="wf-fig">
+<svg class="fig" viewBox="0 56 1700 656" role="img" aria-label="Wavefront schedule, 6 chunks on 4 GPUs">
+<defs>
+  <marker id="bk-ffw-ak" class="mk-kv" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker>
+  <marker id="bk-ffw-as" class="mk-slate" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker>
+</defs>
+<g class="lanes">
+<rect class="lane" x="284" y="100" width="1272" height="88" rx="12"/>
+<text class="t-row" x="264" y="153.0" text-anchor="end">GPU 1 · stage 4</text>
+<rect class="lane" x="284" y="194" width="1272" height="88" rx="12"/>
+<text class="t-row" x="264" y="247.0" text-anchor="end">GPU 2 · stage 3</text>
+<rect class="lane" x="284" y="288" width="1272" height="88" rx="12"/>
+<text class="t-row" x="264" y="341.0" text-anchor="end">GPU 3 · stage 2</text>
+<rect class="lane" x="284" y="382" width="1272" height="88" rx="12"/>
+<text class="t-row" x="264" y="435.0" text-anchor="end">GPU 4 · stage 1</text>
+<rect class="lane lane-done" x="284" y="520" width="1272" height="85" rx="12"/>
+<text class="t-row t-row-done" x="264" y="572" text-anchor="end">finished</text>
+<text class="t-axis" x="353.0" y="502" text-anchor="middle">1</text>
+<text class="t-axis" x="493.0" y="502" text-anchor="middle">2</text>
+<text class="t-axis" x="633.0" y="502" text-anchor="middle">3</text>
+<text class="t-axis" x="773.0" y="502" text-anchor="middle">4</text>
+<text class="t-axis" x="913.0" y="502" text-anchor="middle">5</text>
+<text class="t-axis" x="1053.0" y="502" text-anchor="middle">6</text>
+<text class="t-axis" x="1193.0" y="502" text-anchor="middle">7</text>
+<text class="t-axis" x="1333.0" y="502" text-anchor="middle">8</text>
+<text class="t-axis" x="1473.0" y="502" text-anchor="middle">9</text>
+<text class="t-axis t-axis-name" x="264" y="502" text-anchor="end">round</text>
+</g>
+<g class="dep" data-step-hide="1">
+<rect class="bx-src" x="710" y="200" width="126" height="76" rx="6"/>
+<text class="t-num t-num-src" x="773.0" y="247.0" text-anchor="middle">3</text>
+<rect class="bx-src" x="710" y="294" width="126" height="76" rx="6"/>
+<text class="t-num t-num-src" x="773.0" y="341.0" text-anchor="middle">2</text>
+<rect class="bx-hi-ring" x="843" y="287" width="140" height="90" rx="11"/>
+<rect class="bx" x="850" y="294" width="126" height="76" rx="6"/>
+<text class="t-num" x="913.0" y="341.0" text-anchor="middle">3</text>
+<path class="ln-slate" d="M840 238.0 H913.0 V280" marker-end="url(#bk-ffw-as)"/>
+<text class="t-dep t-dep-slate" x="939.0" y="248.0">same chunk, previous stage</text>
+<path class="ln-kv" d="M773.0 374 C773.0 432, 913.0 432, 913.0 384" marker-end="url(#bk-ffw-ak)"/>
+<text class="t-dep t-dep-kv" x="939.0" y="420">previous chunk, same stage (memory)</text>
+</g>
+<g class="wave" data-step="1" data-anim="none">
+<g class="nd" data-round="0"><rect class="bx" x="290" y="106" width="126" height="76" rx="6"/><text class="t-num" x="353.0" y="153.0" text-anchor="middle">1</text></g>
+<g class="nd" data-round="1"><rect class="bx" x="430" y="106" width="126" height="76" rx="6"/><text class="t-num" x="493.0" y="153.0" text-anchor="middle">2</text></g>
+<g class="nd" data-round="1"><rect class="bx" x="430" y="200" width="126" height="76" rx="6"/><text class="t-num" x="493.0" y="247.0" text-anchor="middle">1</text></g>
+<g class="nd" data-round="2"><rect class="bx" x="570" y="106" width="126" height="76" rx="6"/><text class="t-num" x="633.0" y="153.0" text-anchor="middle">3</text></g>
+<g class="nd" data-round="2"><rect class="bx" x="570" y="200" width="126" height="76" rx="6"/><text class="t-num" x="633.0" y="247.0" text-anchor="middle">2</text></g>
+<g class="nd" data-round="2"><rect class="bx" x="570" y="294" width="126" height="76" rx="6"/><text class="t-num" x="633.0" y="341.0" text-anchor="middle">1</text></g>
+<g class="nd" data-round="3"><rect class="bx" x="710" y="106" width="126" height="76" rx="6"/><text class="t-num" x="773.0" y="153.0" text-anchor="middle">4</text></g>
+<g class="nd" data-round="3"><rect class="bx" x="710" y="200" width="126" height="76" rx="6"/><text class="t-num" x="773.0" y="247.0" text-anchor="middle">3</text></g>
+<g class="nd" data-round="3"><rect class="bx" x="710" y="294" width="126" height="76" rx="6"/><text class="t-num" x="773.0" y="341.0" text-anchor="middle">2</text></g>
+<g class="nd" data-round="3"><rect class="bx" x="710" y="388" width="126" height="76" rx="6"/><text class="t-num" x="773.0" y="435.0" text-anchor="middle">1</text></g>
+<g class="nd" data-round="4"><rect class="bx" x="850" y="106" width="126" height="76" rx="6"/><text class="t-num" x="913.0" y="153.0" text-anchor="middle">5</text></g>
+<g class="nd" data-round="4"><rect class="bx" x="850" y="200" width="126" height="76" rx="6"/><text class="t-num" x="913.0" y="247.0" text-anchor="middle">4</text></g>
+<g class="nd" data-round="4"><rect class="bx" x="850" y="294" width="126" height="76" rx="6"/><text class="t-num" x="913.0" y="341.0" text-anchor="middle">3</text></g>
+<g class="nd" data-round="4"><rect class="bx" x="850" y="388" width="126" height="76" rx="6"/><text class="t-num" x="913.0" y="435.0" text-anchor="middle">2</text></g>
+<g class="nd" data-round="5"><rect class="bx" x="990" y="106" width="126" height="76" rx="6"/><text class="t-num" x="1053.0" y="153.0" text-anchor="middle">6</text></g>
+<g class="nd" data-round="5"><rect class="bx" x="990" y="200" width="126" height="76" rx="6"/><text class="t-num" x="1053.0" y="247.0" text-anchor="middle">5</text></g>
+<g class="nd" data-round="5"><rect class="bx" x="990" y="294" width="126" height="76" rx="6"/><text class="t-num" x="1053.0" y="341.0" text-anchor="middle">4</text></g>
+<g class="nd" data-round="5"><rect class="bx" x="990" y="388" width="126" height="76" rx="6"/><text class="t-num" x="1053.0" y="435.0" text-anchor="middle">3</text></g>
+<g class="nd" data-round="6"><rect class="bx" x="1130" y="200" width="126" height="76" rx="6"/><text class="t-num" x="1193.0" y="247.0" text-anchor="middle">6</text></g>
+<g class="nd" data-round="6"><rect class="bx" x="1130" y="294" width="126" height="76" rx="6"/><text class="t-num" x="1193.0" y="341.0" text-anchor="middle">5</text></g>
+<g class="nd" data-round="6"><rect class="bx" x="1130" y="388" width="126" height="76" rx="6"/><text class="t-num" x="1193.0" y="435.0" text-anchor="middle">4</text></g>
+<g class="nd" data-round="7"><rect class="bx" x="1270" y="294" width="126" height="76" rx="6"/><text class="t-num" x="1333.0" y="341.0" text-anchor="middle">6</text></g>
+<g class="nd" data-round="7"><rect class="bx" x="1270" y="388" width="126" height="76" rx="6"/><text class="t-num" x="1333.0" y="435.0" text-anchor="middle">5</text></g>
+<g class="nd" data-round="8"><rect class="bx" x="1410" y="388" width="126" height="76" rx="6"/><text class="t-num" x="1473.0" y="435.0" text-anchor="middle">6</text></g>
+<g class="fin" data-round="3"><clipPath id="bk-ffw-c0"><rect x="710" y="526" width="126" height="73" rx="8"/></clipPath><image href="media/flashforward/bear-c00.jpg" x="710" y="526" width="126" height="73" preserveAspectRatio="xMidYMid slice" clip-path="url(#bk-ffw-c0)"/><rect class="fin-frame" x="710" y="526" width="126" height="73" rx="8"/><circle class="fin-dot" cx="819" cy="543" r="13"/><path class="fin-tick" d="M813 543 l4.5 4.5 l8 -9"/></g>
+<g class="fin" data-round="4"><clipPath id="bk-ffw-c1"><rect x="850" y="526" width="126" height="73" rx="8"/></clipPath><image href="media/flashforward/bear-c01.jpg" x="850" y="526" width="126" height="73" preserveAspectRatio="xMidYMid slice" clip-path="url(#bk-ffw-c1)"/><rect class="fin-frame" x="850" y="526" width="126" height="73" rx="8"/><circle class="fin-dot" cx="959" cy="543" r="13"/><path class="fin-tick" d="M953 543 l4.5 4.5 l8 -9"/></g>
+<g class="fin" data-round="5"><clipPath id="bk-ffw-c2"><rect x="990" y="526" width="126" height="73" rx="8"/></clipPath><image href="media/flashforward/bear-c02.jpg" x="990" y="526" width="126" height="73" preserveAspectRatio="xMidYMid slice" clip-path="url(#bk-ffw-c2)"/><rect class="fin-frame" x="990" y="526" width="126" height="73" rx="8"/><circle class="fin-dot" cx="1099" cy="543" r="13"/><path class="fin-tick" d="M1093 543 l4.5 4.5 l8 -9"/></g>
+<g class="fin" data-round="6"><clipPath id="bk-ffw-c3"><rect x="1130" y="526" width="126" height="73" rx="8"/></clipPath><image href="media/flashforward/bear-c03.jpg" x="1130" y="526" width="126" height="73" preserveAspectRatio="xMidYMid slice" clip-path="url(#bk-ffw-c3)"/><rect class="fin-frame" x="1130" y="526" width="126" height="73" rx="8"/><circle class="fin-dot" cx="1239" cy="543" r="13"/><path class="fin-tick" d="M1233 543 l4.5 4.5 l8 -9"/></g>
+<g class="fin" data-round="7"><clipPath id="bk-ffw-c4"><rect x="1270" y="526" width="126" height="73" rx="8"/></clipPath><image href="media/flashforward/bear-c04.jpg" x="1270" y="526" width="126" height="73" preserveAspectRatio="xMidYMid slice" clip-path="url(#bk-ffw-c4)"/><rect class="fin-frame" x="1270" y="526" width="126" height="73" rx="8"/><circle class="fin-dot" cx="1379" cy="543" r="13"/><path class="fin-tick" d="M1373 543 l4.5 4.5 l8 -9"/></g>
+<g class="fin" data-round="8"><clipPath id="bk-ffw-c5"><rect x="1410" y="526" width="126" height="73" rx="8"/></clipPath><image href="media/flashforward/bear-c05.jpg" x="1410" y="526" width="126" height="73" preserveAspectRatio="xMidYMid slice" clip-path="url(#bk-ffw-c5)"/><rect class="fin-frame" x="1410" y="526" width="126" height="73" rx="8"/><circle class="fin-dot" cx="1519" cy="543" r="13"/><path class="fin-tick" d="M1513 543 l4.5 4.5 l8 -9"/></g>
+<line class="now" x1="0" x2="0" y1="84" y2="610"/>
+</g>
+<g class="ann" data-step="2" data-anim="fade">
+<line class="finish" x1="1543" x2="1543" y1="76" y2="606"/>
+<text class="t-finish" x="1531" y="84" text-anchor="end">6 chunks: 9 rounds</text>
+<path class="brace brace-slate" d="M290 623 q0 14 14 14 H479.0 q14 0 14 14 q0 -14 14 -14 H682 q14 0 14 -14"/>
+<text class="t-ann" x="493.0" y="693" text-anchor="middle">warm-up: 3 rounds</text>
+<path class="brace brace-done" d="M710 623 q0 14 14 14 H1109.0 q14 0 14 14 q0 -14 14 -14 H1522 q14 0 14 -14"/>
+<text class="t-ann t-ann-done" x="1123.0" y="693" text-anchor="middle">then 1 finished chunk every round <tspan class="t-ann-hiar">(HiAR: every 2)</tspan></text>
+</g>
+</svg>
+</div>
+    <div class="banner" data-step="2" data-anim="up"><span class="banner-dot"></span>every forward advances the video</div>
+  </div>
+  <p class="src">FlashForward · Preprint 2026 · <span class="role first">first author</span> · 4 GPUs, one denoising stage each</p>
+  <aside class="notes">
+    <p>And because that memory is ready right away, we can run the stages as a pipeline. Take one forward: chunk 3 at stage 2. It needs two things. Its own input: the same chunk, one stage noisier. And its memory: the in-flight KV of the previous chunk at the same stage. Both are ready one round earlier.</p>
+    <p><em>[click]</em> So we give each denoising stage its own GPU and let them all run. Every round, each GPU works on a different chunk. That diagonal is the <b>wavefront</b>.</p>
+    <p><em>[click]</em> After three rounds of warm-up, one finished chunk comes off the line every round. HiAR finishes one every two. No forward is spent only on memory: <b>every forward advances the video</b>.</p>
+  </aside>
+</section>
+
+<section class="slide dark" id="s-bk-ff-drift" data-title="History alone drifts" data-section="Backup" data-time="0">
+  <header class="hd">
+    <p class="kicker">Evolve · FlashForward, ablation</p>
+    <h2 class="title">Short-range memory alone <span class="t-kv">drifts</span></h2>
+  </header>
+  <div class="bd">
+    <div class="drift">
+      <div class="drift-vid">
+        <figure class="vid">
+          <video data-autoplay muted playsinline loop preload="none"
+                 poster="media/flashforward/drift-history-only-poster.jpg" src="media/flashforward/drift-history-only.mp4"></video>
+        </figure>
+        <p class="vid-caption">In-flight history only, no anchors (4-step model)</p>
+        <div class="stamp-wrap"><div class="stamp">VBench: failed to score <span>(flicker)</span></div></div>
+      </div>
+      <div class="drift-side">
+        <div class="mirror-wrap" data-step="1" data-anim="fade"><svg class="mirror" viewBox="0 0 300 150" aria-hidden="true">
+  <path class="mi-stem" d="M150 10 V34"/>
+  <rect class="mi-body" x="20" y="34" width="260" height="100" rx="50"/>
+  <path class="mi-road" d="M112 128 L144 58 M188 128 L156 58"/>
+  <path class="mi-mid" d="M150 118 V104 M150 90 V80 M150 70 V64"/>
+  <g class="mi-noise"><circle cx="70" cy="70" r="4"/><circle cx="92" cy="96" r="3"/><circle cx="60" cy="104" r="3.5"/><circle cx="222" cy="66" r="3.5"/><circle cx="238" cy="100" r="4"/><circle cx="206" cy="112" r="3"/><circle cx="120" cy="50" r="3"/><circle cx="182" cy="46" r="3"/></g>
+</svg></div>
+        <div class="why" data-step="1"><svg class="why-ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="ic-frame" x="4" y="4" width="56" height="56" rx="12"/><g class="ic-dots"><circle cx="18" cy="17" r="4"/><circle cx="36" cy="14" r="3"/><circle cx="48" cy="24" r="4.5"/><circle cx="24" cy="32" r="3"/><circle cx="41" cy="38" r="4"/><circle cx="15" cy="47" r="4.5"/><circle cx="31" cy="50" r="3.5"/><circle cx="50" cy="49" r="3"/></g></svg><p><b>Noisy</b><span>→ errors pile up</span></p></div>
+        <div class="why why-2" data-step="1"><svg class="why-ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="ic-frame" x="4" y="4" width="56" height="56" rx="12"/><path class="ic-arrow" d="M48 32 H18 M30 19 L17 32 L30 45"/></svg><p><b>Only looks back</b><span>→ nothing holds the future</span></p></div>
+      </div>
+    </div>
+  </div>
+  <p class="src">FlashForward · Preprint 2026 · <span class="role first">first author</span> · ablation sample</p>
+  <aside class="notes">
+    <p>But in-flight history alone drifts. The rover's shape wobbles, and the sky and light shift from chunk to chunk. It flickers so much that VBench, the standard video-quality benchmark, couldn't even score it.</p>
+    <p><em>[click]</em> Two reasons. The memory is noisy, so small errors accumulate. And it only looks back, never ahead, so nothing tells it where the scene is going. It's like driving with a blurry <b>rear-view mirror</b>. That's why FlashForward pairs it with a second, clean memory that looks ahead: the anchors you saw in the talk.</p>
+  </aside>
+</section>
+
+<!-- s-bk-asuka2 · new: the ASUKA extension counts (Render) -->
+<section class="slide" id="s-bk-asuka2" data-title="ASUKA extension: 27 to 5" data-section="Backup" data-time="0">
+  <header class="hd">
+    <p class="kicker link">the return shows the state, not a guess</p>
+    <h2 class="title">On FLUX, invented objects fall from 27 to 5</h2>
+  </header>
+  <div class="bd">
+    <div class="a2-stage">
+      <figure class="a2-grid">
+        <div class="a2-cols"><span>Masked</span><span class="bad">FLUX-Fill</span><span class="good">ASUKA-II-FLUX</span></div>
+        <div class="a2-pic">
+          <img src="media/backup/flux-hallucination-grid.jpg" alt="Masked inputs; FLUX-Fill fills with a flag, a flower and an animal; ASUKA-II-FLUX fills with background">
+          <svg class="a2-ring" viewBox="0 0 1234 1234" aria-hidden="true">
+            <ellipse cx="578" cy="196" rx="132" ry="104"></ellipse>
+            <ellipse cx="602" cy="625" rx="104" ry="168"></ellipse>
+            <ellipse cx="460" cy="1078" rx="72" ry="78"></ellipse>
+          </svg>
+        </div>
+      </figure>
+      <div class="a2-side">
+        <p class="a2-k">Invented objects, counted by human judges</p>
+        <div class="a2-bars">
+          <p class="a2-name bad">FLUX-Fill</p>
+          <div class="a2-track"><i class="a2-bar bad" data-n="27"></i><span class="a2-n num">27</span></div>
+          <p class="a2-name">ASUKA-I-FLUX</p>
+          <div class="a2-track"><i class="a2-bar" data-n="23"></i><span class="a2-n num">23</span></div>
+          <p class="a2-name good">ASUKA-II-FLUX</p>
+          <div class="a2-track"><i class="a2-bar good" data-n="5"></i><span class="a2-n num good">5</span></div>
+        </div>
+        <p class="a2-lbl">extension, MISATO@512 · counts</p>
+      </div>
+    </div>
+  </div>
+  <p class="src">ASUKA extension · Preprint 2026 · <span class="role first">first author</span> · Table III · frozen FLUX.1-Fill backbone</p>
+  <aside class="notes">
+    <p>Here are the numbers for the ASUKA extension. I'm first author on this 2026 preprint. It brings ASUKA to FLUX, a much stronger generator, and keeps the FLUX backbone frozen.</p>
+    <p>Look at the middle column. FLUX-Fill brings back the flag, grows a new flower and adds an animal. Ours fills each hole with background: the sky, the plants, the bed.</p>
+    <p>Human judges counted the invented objects on MISATO at 512 pixels: 27 for FLUX-Fill, 23 for our first design on FLUX, and just 5 for ASUKA-II. A strict VLM judge gives the same ranking, 72 down to 50. When a region comes back into view, it shows what the context supports, and nothing more.</p>
+  </aside>
+</section>
+
+    </div>
+  </div>
+  <script src="js/deck.js?v=2afc6c5c"></script>
+  <script src="js/kit.js?v=d0388812"></script>
+  <script src="js/sec-00.js?v=55c1d8e0"></script>
+  <script src="js/sec-01.js?v=93753c4e"></script>
+  <script src="js/sec-03.js?v=9b6f5dd0"></script>
+  <script src="js/sec-04.js?v=9dddbaf4"></script>
+  <script src="js/sec-05.js?v=02984d6f"></script>
+  <script src="js/sec-06.js?v=9ccd9f1a"></script>
+  <script src="js/sec-10.js?v=ff3022fd"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+/* 02 · Map (s-map). Ported from the world-model deck's s-map grid (sec-02b.css there), re-built for the four
+   stages. css/sec-08.css repeats the grid for #s-summary; keep the column widths and tile sizes in sync.
+   Columns are sized to their widest role chip / description: "co-corresponding author" lives in Evolve and Render.
+   Text tiles (no thumbnails; the thumbnails return on s-summary): name + venue, a few words on what it does, role. */
+
+/* No kicker on this slide (the user asked for a few words per paper; the height pays for them). */
+#s-map .hd { margin-bottom: 18px; }
+
+#s-map .mp-grid {
+  display: grid;
+  grid-template-columns: 330px 440px 460px 410px;
+  gap: 20px;
+}
+
+#s-map .mp-col {
+  display: flex; flex-direction: column;
+  border-radius: 22px;
+  padding: 14px 18px 16px;
+  background: var(--surface);
+}
+
+/* Stage head: the stage's little clock, its name, its question. */
+#s-map .mp-head { padding-bottom: 8px; border-bottom: 2px solid var(--line); margin-bottom: 10px; }
+#s-map .mp-name { display: flex; align-items: center; gap: 18px; }
+#s-map .mp-ico { flex: none; height: 52px; width: auto; overflow: visible; }
+#s-map .mp-name h3 { font-size: 38px; font-weight: 750; letter-spacing: -.015em; line-height: 1; color: var(--ink); }
+#s-map .mp-q { margin-top: 4px; font-size: 24px; line-height: 1.22; color: var(--ink-soft); text-wrap: balance; }
+
+#s-map .mp-card { fill: none; stroke: var(--ink); stroke-width: 3; }
+#s-map .mp-arrow,
+#s-map .mp-vf { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+#s-map .mp-check circle { fill: var(--ink); }
+#s-map .mp-check path { fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Paper tiles, text only: line 1 = name + venue (published venues bold, preprints plain, "Highlight" in red);
+   an optional line for the companion paper; a few words on what it does; the role chip. */
+#s-map .mp-tiles { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+#s-map .mp-tiles li + li { margin-top: 0; }
+#s-map .mp-tile { display: flex; flex-direction: column; align-items: flex-start; }
+#s-map .mp-t1, #s-map .mp-t2 { font-size: 22px; line-height: 1.25; color: var(--muted); white-space: nowrap; }
+#s-map .mp-t1 b { margin-right: 4px; font-size: 27px; font-weight: 750; letter-spacing: -.01em; color: var(--ink); }
+#s-map .mp-v { font-weight: 450; color: var(--muted); }
+#s-map .mp-v.pub { font-weight: 750; color: var(--ink-soft); }
+#s-map .mp-hl { font-style: normal; font-weight: 800; color: #dc2626; }
+#s-map .mp-d { font-size: 22px; line-height: 1.25; color: var(--ink-soft); }
+#s-map .mp-tile .role { margin-top: 4px; }
+
+/* Build 1: the tiles drop in column by column, top to bottom. */
+#s-map .mp-col:nth-child(1) { --c: 0; }
+#s-map .mp-col:nth-child(2) { --c: 1; }
+#s-map .mp-col:nth-child(3) { --c: 2; }
+#s-map .mp-col:nth-child(4) { --c: 3; }
+#s-map .mp-tile:nth-child(1) { --r: 0; }
+#s-map .mp-tile:nth-child(2) { --r: 1; }
+#s-map .mp-tile:nth-child(3) { --r: 2; }
+#s-map .mp-tile:nth-child(4) { --r: 3; }
+#s-map .mp-tile.is-shown { transition-delay: calc(var(--c) * 110ms + var(--r) * 55ms); }
+
+/* Co-authored work, in grey, at the foot of the card of the stage it serves (pinned to the card bottom so the
+   Render and Check lists end on one line). The label sits on the dashed rule, like a fieldset legend. */
+#s-map .mp-co { position: relative; margin-top: auto; padding-top: 12px; border-top: 2px dashed var(--line); }
+#s-map .mp-co-l {
+  position: absolute; left: 0; top: -14px; padding-right: 10px; background: var(--surface);
+  font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+}
+#s-map .mp-co ul { list-style: none; margin: 0; padding: 0; }
+#s-map .mp-co li { margin: 0; font-size: 22px; line-height: 1.26; color: var(--muted); white-space: nowrap; }
+#s-map .mp-co li b { margin-right: 4px; font-weight: 650; color: var(--ink-soft); }
+#s-map .mp-co.is-shown { transition-delay: 420ms; }
+
+/* The Act block (where the stages are put to work) fills the free space under Store and Evolve; Render and Check
+   run the full height. Grey fill, as a band apart from the four stage cards. */
+#s-map .mp-grid { grid-template-rows: auto 1fr; }
+#s-map .mp-col:nth-child(3), #s-map .mp-col:nth-child(4) { grid-row: 1 / span 2; }
+#s-map .mp-actbox {
+  grid-column: 1 / span 2; grid-row: 2;
+  display: flex; flex-direction: column; justify-content: center; gap: 16px;
+  padding: 16px 22px; border-radius: 22px; background: var(--fill);
+}
+#s-map .mp-lbl {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 22px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+}
+#s-map .mp-tail { font-weight: 500; letter-spacing: 0; }
+#s-map .mp-actchip { padding: 7px 16px; border: 2px dashed var(--muted); border-radius: 999px; line-height: 1; }
+#s-map .mp-actq { font-weight: 500; letter-spacing: 0; text-transform: none; }
+#s-map .mp-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+#s-map .mp-act .mp-t1 b { font-size: 25px; color: var(--ink-soft); }
+#s-map .mp-act { display: flex; flex-direction: column; align-items: flex-start; }
+#s-map .mp-act .role { padding: 0; border: 0; margin-top: 2px; font-size: 22px; line-height: 1.2; }
+#s-map .mp-act.is-shown { transition-delay: 480ms; }

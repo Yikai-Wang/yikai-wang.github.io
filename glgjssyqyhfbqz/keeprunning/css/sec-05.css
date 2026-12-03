@@ -1,0 +1,272 @@
+/* 05 · Render (s-asuka, s-p2g, s-seele, s-direct). Every selector is scoped by a slide id.
+   Colour meaning on these slides: red (--kv) = an invented fill / a failed pick; blue (--ours) = what our method adds,
+   and our result; grey = unchanged parts (the frozen generator, plain wiring) and co-author work. */
+
+/* snap custom transitions when a step is jumped to (js/sec-05.js toggles .r5-snap when info.animate is false) */
+#s-asuka.r5-snap *, #s-p2g.r5-snap *, #s-seele.r5-snap *, #s-direct.r5-snap * { transition: none !important; }
+
+/* shared diagram strokes: wires (.w) with separate arrowheads (.hd), so a wire can be drawn before its head lands */
+#s-asuka .w, #s-seele .w, #s-direct .w { fill: none; stroke: var(--muted); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+#s-asuka .hd, #s-seele .hd, #s-direct .hd { fill: var(--muted); }
+#s-asuka .w.ours, #s-seele .w.ours { stroke: var(--ours); }
+#s-asuka .hd.ours, #s-seele .hd.ours { fill: var(--ours); }
+#s-asuka .ak-snow path, #s-seele .ak-snow path { fill: none; stroke: var(--muted); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- s-asuka: the key idea as a pipeline (steps 0-2), then the extension + co-authors (step 3) ---------- */
+#s-asuka .bd { justify-content: center; }
+#s-asuka .ak-cell { display: grid; place-items: center; }
+#s-asuka .ak-cell > * { grid-area: 1 / 1; }
+
+#s-asuka .ak { position: relative; width: 1700px; height: 560px; }
+#s-asuka .ak > * { position: absolute; margin: 0; }
+#s-asuka .ak-wires { left: 0; top: 0; width: 1700px; height: 560px; overflow: visible; }
+#s-asuka .ak-box { fill: var(--surface); stroke: var(--ink-soft); stroke-width: 3; }
+#s-asuka .ak-flash { fill: none; stroke: var(--ours); stroke-width: 6; opacity: 0; }
+#s-asuka .ak-t1 { font-size: 26px; font-weight: 600; fill: var(--muted); }
+#s-asuka .ak-t2 { font-size: 30px; font-weight: 700; fill: var(--ink); }
+#s-asuka .ak-t2.mid { text-anchor: middle; font-size: 26px; }
+#s-asuka .ak-dec { fill: var(--surface); stroke: var(--ink-soft); stroke-width: 3; stroke-linejoin: round; }
+#s-asuka .ak-dec-on { fill: var(--ours-soft); stroke: var(--ours); stroke-width: 5; stroke-linejoin: round; }
+#s-asuka .ak-lbl { font-size: 26px; font-weight: 700; fill: var(--ours); text-anchor: middle; }
+
+#s-asuka .ak-tile { width: 420px; top: 30px; }
+#s-asuka .ak-in { left: 0; }
+#s-asuka .ak-out { left: 1280px; }
+#s-asuka .pic { position: relative; border-radius: 18px; overflow: hidden; }
+#s-asuka .pic img { display: block; width: 100%; height: auto; }
+#s-asuka .ak-tile figcaption { margin-top: 16px; height: 40px; text-align: center; font-size: 32px; font-weight: 700; line-height: 40px; color: var(--muted); }
+#s-asuka .slot { display: grid; }
+#s-asuka .slot > * { grid-area: 1 / 1; }
+#s-asuka .ph {
+  width: 420px; aspect-ratio: 1 / 1; border: 4px dashed var(--line); border-radius: 18px;
+  display: grid; place-items: center; font-size: 150px; font-weight: 800; color: var(--line);
+}
+#s-asuka .pic.good { box-shadow: 0 0 0 6px var(--ours); overflow: visible; }
+#s-asuka .pic.good img { border-radius: 18px; }
+#s-asuka .caps { display: grid; }
+#s-asuka .caps > span { grid-area: 1 / 1; }
+#s-asuka .caps .c1 { color: var(--kv); }
+#s-asuka .caps .c2 { color: var(--ours); }
+
+#s-asuka .ring { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#s-asuka .ring ellipse { fill: none; stroke: var(--kv); stroke-width: 11; }
+#s-asuka .flag {
+  position: absolute; left: 50.8%; top: 84%; transform: translateX(-50%);
+  padding: 4px 18px; border-radius: 999px; background: var(--kv); color: #fff;
+  font-size: 28px; font-weight: 700; line-height: 1.3;
+}
+
+/* MAE + the condition slot (what steers the frozen generator) */
+#s-asuka .ak-mae {
+  left: 490px; top: 116px; width: 130px; height: 64px; border-radius: 16px;
+  display: grid; place-items: center; background: var(--ours-soft); box-shadow: inset 0 0 0 4px var(--ours);
+  font-size: 30px; font-weight: 800; color: var(--ours);
+}
+#s-asuka .ak-slot-lbl { left: 690px; top: 0; width: 220px; text-align: center; font-size: 24px; font-weight: 700; line-height: 30px; color: var(--muted); }
+#s-asuka .ak-slot {
+  left: 690px; top: 36px; width: 220px; height: 220px; border: 4px dashed var(--line); border-radius: 18px;
+  display: grid; place-items: center;
+}
+#s-asuka .ak-slot > * { grid-area: 1 / 1; }
+#s-asuka .ak-text {
+  padding: 8px 14px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 3px var(--ink-soft);
+  font-size: 26px; font-weight: 700; line-height: 1.2; color: var(--ink); white-space: nowrap;
+}
+#s-asuka .ak-text::before { content: "“"; }
+#s-asuka .ak-text::after { content: "”"; }
+#s-asuka .ak-guess { left: 690px; top: 36px; width: 220px; height: 220px; border-radius: 18px; box-shadow: 0 0 0 5px var(--ours); }
+#s-asuka .ak-guess-lbl { left: 928px; top: 128px; font-size: 26px; font-weight: 700; line-height: 1.2; color: var(--ours); white-space: nowrap; }
+
+/* step 3: the FLUX grid (extension) and the co-author column */
+#s-asuka .ak3 { display: flex; align-items: center; justify-content: center; gap: 96px; }
+#s-asuka .grid { width: 610px; margin: 0; }
+#s-asuka .grid .cols { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 10px; }
+#s-asuka .grid .cols span { text-align: center; font-size: 26px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+#s-asuka .grid .cols span.t-bad { color: var(--kv); }
+#s-asuka .grid .cols span.t-good { color: var(--ours); }
+#s-asuka .grid .pic { border-radius: 14px; }
+#s-asuka .grid .ring ellipse { stroke-width: 12; }
+#s-asuka .co { width: 650px; display: flex; flex-direction: column; gap: 26px; }
+#s-asuka .co-hd {
+  margin: 0; padding-bottom: 16px; border-bottom: 2px solid var(--line);
+  font-size: 24px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+}
+#s-asuka .co-tile { display: flex; align-items: center; gap: 22px; margin: 0; }
+#s-asuka .co-tile img { width: 110px; height: 110px; flex: none; border-radius: 14px; filter: grayscale(1); opacity: .75; }
+#s-asuka .co-tile figcaption { display: flex; flex-direction: column; min-width: 0; color: var(--muted); }
+#s-asuka .co-tile b { font-size: 30px; font-weight: 700; line-height: 1.2; color: var(--ink-soft); }
+#s-asuka .co-tile span { font-size: 24px; line-height: 1.3; }
+#s-asuka .co-tile .role { padding: 0; border: 0; vertical-align: 0; font-size: 22px; font-weight: 500; line-height: 1.3; }
+
+/* ---------- s-p2g: which example the frozen generator sees ---------- */
+#s-p2g .bd { justify-content: center; gap: 40px; }
+
+/* step 0: the comparison sits in the middle of the body; step 1 lifts it to make room for the method */
+#s-p2g .pg-top {
+  display: flex; align-items: flex-start; justify-content: center; height: 300px;
+  transform: translateY(110px); transition: transform .7s var(--ease);
+}
+#s-p2g[data-current-step="1"] .pg-top { transform: none; }
+
+#s-p2g .pg-shelf { width: 290px; height: 300px; display: flex; flex-direction: column; align-items: flex-end; }
+#s-p2g .pg-lbl, #s-p2g .pg-head span {
+  height: 36px; font-size: 24px; font-weight: 700; line-height: 36px; color: var(--muted); white-space: nowrap;
+}
+#s-p2g .pg-stack {
+  margin-top: 34px; display: grid; grid-template-columns: repeat(2, 64px); grid-auto-rows: 64px; gap: 10px;
+  margin-right: 0;
+}
+#s-p2g .pg-card { display: block; border-radius: 10px; background: var(--fill); box-shadow: inset 0 0 0 2px var(--line); }
+#s-p2g .pg-thumb { width: 64px; height: 64px; border-radius: 10px; }
+#s-p2g .pg-more { display: grid; place-items: center; font-size: 30px; font-weight: 700; font-style: normal; line-height: 1; color: var(--muted); }
+#s-p2g .pg-msg {
+  position: absolute; left: 0; right: 0; bottom: 64px; margin: 0;
+  text-align: center; font-size: 42px; font-weight: 700; color: var(--ink);
+}
+/* leaves fast at step 1 so it never ghosts behind the method while that builds */
+#s-p2g .pg-msg { transition: opacity .2s var(--ease); }
+#s-p2g .pg-thumb.is-a { grid-area: 1 / 2; box-shadow: 0 0 0 4px var(--kv); }
+#s-p2g .pg-thumb.is-b { grid-area: 3 / 2; box-shadow: 0 0 0 4px var(--ours); }
+#s-p2g .pg-links { width: 120px; height: 300px; flex: none; overflow: visible; }
+#s-p2g .pg-link { fill: none; stroke-width: 4; stroke-linecap: round; }
+#s-p2g .pg-link.a { stroke: var(--kv); }
+#s-p2g .pg-link.b { stroke: var(--ours); }
+#s-p2g #pg-ha path { fill: var(--kv); }
+#s-p2g #pg-hb path { fill: var(--ours); }
+
+#s-p2g .pg-rows { display: flex; flex-direction: column; }
+#s-p2g .pg-head { display: grid; grid-template-columns: 111px 111px 111px 111px; column-gap: 16px; margin-bottom: 10px; }
+#s-p2g .pg-head span { display: flex; justify-content: center; }
+#s-p2g .pg-head .pg-out-h { grid-column: 4; margin-left: 60px; color: var(--ink); }
+#s-p2g .pg-row { display: flex; align-items: center; gap: 16px; }
+#s-p2g .pg-row + .pg-row { margin-top: 32px; }
+#s-p2g .pg-row img { width: 111px; height: 111px; flex: none; border-radius: 8px; }
+#s-p2g .pg-arr { width: 44px; height: 24px; flex: none; fill: none; stroke: var(--muted); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+#s-p2g .pg-row.a .pg-out { box-shadow: 0 0 0 5px var(--kv); }
+#s-p2g .pg-row.b .pg-out { box-shadow: 0 0 0 5px var(--ours); }
+#s-p2g .pg-verdict { margin-left: 26px; display: flex; flex-direction: column; gap: 4px; width: 300px; }
+#s-p2g .pg-verdict b { font-size: 36px; font-weight: 700; line-height: 1.15; }
+#s-p2g .pg-verdict span { font-size: 24px; font-weight: 600; color: var(--muted); }
+#s-p2g .pg-row.a .pg-verdict b { color: var(--kv); }
+#s-p2g .pg-row.b .pg-verdict b { color: var(--ours); }
+
+/* step 1: the method, left to right; played forward, the thumbnails fly between the stages (js/sec-05.js) */
+#s-p2g .pg-how { display: flex; align-items: center; justify-content: center; gap: 56px; }
+#s-p2g .pg-flow { width: 1334px; height: 270px; flex: none; overflow: visible; }
+#s-p2g .pg-flow image { clip-path: inset(0 round 8px); }
+#s-p2g .fl-t { font-size: 24px; font-weight: 700; fill: var(--muted); text-anchor: middle; }
+#s-p2g .fl-t.sm { font-size: 22px; font-weight: 600; }
+#s-p2g .fl-t.start { text-anchor: start; }
+#s-p2g .fl-t.end { text-anchor: end; }
+#s-p2g .fl-grp { fill: none; stroke: var(--line); stroke-width: 2.5; stroke-dasharray: 9 7; }
+#s-p2g .fl-box { fill: var(--surface); stroke: var(--ink-soft); stroke-width: 3; }
+#s-p2g .fl-flash { fill: none; stroke: var(--ours); stroke-width: 6; opacity: 0; }
+#s-p2g .fl-bt { font-size: 28px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
+#s-p2g .fl-q { fill: none; stroke: var(--ink-soft); stroke-width: 3; }
+#s-p2g .fl-top { fill: none; stroke: var(--ours); stroke-width: 5; }
+#s-p2g .fl-b { fill: none; stroke: var(--ours); stroke-width: 4; }
+#s-p2g .fl-arrow, #s-p2g .fl-axis { fill: none; stroke: var(--muted); stroke-width: 4; stroke-linecap: round; }
+#s-p2g .fl-arrow.thin { stroke-width: 3; }
+#s-p2g .fl-axis { stroke-width: 3; }
+#s-p2g .fl-head { fill: var(--muted); }
+
+#s-p2g .pg-stat { width: 300px; flex: none; display: flex; flex-direction: column; gap: 6px; color: var(--ink-soft); }
+#s-p2g .pg-stat .pg-big { font-size: 72px; font-weight: 800; line-height: 1; letter-spacing: -.02em; color: var(--ours); }
+#s-p2g .pg-stat .pg-vs { font-size: 32px; font-weight: 600; }
+#s-p2g .pg-stat .pg-s { font-size: 24px; line-height: 1.3; color: var(--muted); }
+
+/* ---------- s-seele and s-direct (ported from worldmodel 08b s-control, one slide per work) ---------- */
+#s-seele .bd, #s-direct .bd { justify-content: center; }
+#s-seele .ctl, #s-direct .ctl { display: flex; flex-direction: column; gap: 18px; min-width: 0; margin: 0; }
+#s-seele .ctl-sig, #s-direct .ctl-sig { display: flex; align-items: center; gap: 16px; height: 52px; font-size: 42px; font-weight: 700; line-height: 1.1; color: var(--ink); }
+#s-seele .ctl-sig svg, #s-direct .ctl-sig svg { width: 52px; height: 52px; flex: none; }
+#s-seele .ico-fill, #s-direct .ico-fill { fill: var(--ink); }
+#s-direct .ico-ring { fill: none; stroke: var(--muted); stroke-width: 3; opacity: .6; }
+#s-direct .ico-ax { fill: none; stroke-width: 4.5; stroke-linecap: round; }
+/* the x / y / z handle colours of a 3D gizmo, as in the DIRECT video */
+#s-direct .ax-x { stroke: #e11d48; }
+#s-direct .ax-y { stroke: #16a34a; }
+#s-direct .ax-z { stroke: #2563eb; }
+#s-seele .ctl-media, #s-direct .ctl-media { position: relative; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 0 0 2px var(--line); }
+#s-seele .ctl-media video, #s-direct .ctl-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+#s-seele .ctl-chip, #s-direct .ctl-chip {
+  position: absolute; top: 12px; left: 12px;
+  padding: 3px 12px; border-radius: 8px;
+  background: rgba(10, 12, 16, .72); color: #fff;
+  font-size: 22px; font-weight: 700; line-height: 1.3; white-space: nowrap;
+}
+#s-seele .ctl-ba { font-size: 24px; }
+#s-seele .ctl-ba b { font-weight: 700; }
+#s-seele .ctl-ba .ba-after { display: none; }
+#s-seele .ctl-ba.is-after { background: var(--ours); }
+#s-seele .ctl-ba.is-after .ba-before { display: none; }
+#s-seele .ctl-ba.is-after .ba-after { display: inline; }
+
+/* s-seele: step 0 the video alone, centred (column centre 290 px -> 850 px); step 1 it slides left for the key idea */
+#s-seele .se-row { display: grid; grid-template-columns: 540px 1040px; column-gap: 80px; justify-content: center; align-items: end; }
+#s-seele .se-vid { transition: transform .7s var(--ease); }
+#s-seele[data-current-step="0"] .se-vid { transform: translateX(560px); }
+#s-seele .se-vid .ctl-media { aspect-ratio: 1 / 1; }
+#s-seele .se-svg { display: block; width: 1040px; height: 540px; overflow: visible; }
+#s-seele .se-hdr { font-size: 24px; font-weight: 700; fill: var(--muted); }
+#s-seele .se-hdr.mid { text-anchor: middle; }
+#s-seele .se-cbox { fill: var(--ours-soft); stroke: var(--ours); stroke-width: 3; }
+#s-seele .se-badge { fill: var(--ours); }
+#s-seele .se-bn { font-size: 24px; font-weight: 800; fill: #fff; text-anchor: middle; }
+#s-seele .se-bn.sm { font-size: 22px; }
+#s-seele .se-tok rect { fill: var(--ours); }
+#s-seele .se-tok .o2 { opacity: .6; }
+#s-seele .se-tok .o3 { opacity: .35; }
+#s-seele .se-cl { font-size: 26px; font-weight: 700; fill: var(--ink); }
+#s-seele .se-box { fill: var(--surface); stroke: var(--ink-soft); stroke-width: 3; }
+#s-seele .se-flash { fill: none; stroke: var(--ours); stroke-width: 6; opacity: 0; }
+#s-seele .se-m1 { font-size: 30px; font-weight: 800; fill: var(--ink); text-anchor: middle; }
+#s-seele .se-m2 { font-size: 24px; font-weight: 600; fill: var(--muted); text-anchor: middle; }
+#s-seele .se-sky { fill: var(--surface); }
+#s-seele .se-ground { fill: #e3e6ea; }
+#s-seele .se-frame { fill: none; stroke: var(--line); stroke-width: 2.5; }
+#s-seele .se-move { fill: none; stroke: var(--muted); stroke-width: 3; stroke-dasharray: 8 7; stroke-linecap: round; }
+#s-seele .se-move-hd { fill: var(--muted); }
+#s-seele .se-subj > *, #s-seele .se-legs { fill: var(--slate); }
+#s-seele .se-shadow { fill: rgba(20, 22, 26, .28); }
+#s-seele .se-pre > *, #s-seele .se-legs-pre { fill: #fff; stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 7 6; }
+/* before harmonization the pasted subject is too bright and hard-edged; it settles to the scene's tone */
+#s-seele .se-halo > * { fill: #aeb6c2; stroke: #fff; stroke-width: 3; stroke-dasharray: none; }
+/* final state: the scene is repaired; the "before" marks only show while the build plays */
+#s-seele .se-pre { opacity: 0; }
+
+/* s-direct: step 0 the demo video, centred; step 1 the key idea replaces it in the same cell */
+#s-direct .dr-cell { display: grid; place-items: center; }
+#s-direct .dr-cell > * { grid-area: 1 / 1; }
+#s-direct .dr-vid { width: 664px; }
+#s-direct .dr-vid .ctl-media { aspect-ratio: 664 / 416; }
+#s-direct .ctl-chip.at-right { left: calc(53% + 12px); }
+#s-direct .ctl-arrow {
+  position: absolute; left: 50%; top: 50%; width: 36px; height: 22px;
+  transform: translate(-50%, -50%);
+  fill: none; stroke: var(--muted); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round;
+}
+#s-direct .ctl-name { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0; font-size: 30px; font-weight: 700; color: var(--muted); }
+#s-direct .ctl-speed { font-size: 22px; font-weight: 500; }
+
+#s-direct .dr-how { position: relative; width: 1590px; height: 620px; }
+#s-direct .dr-how > * { position: absolute; margin: 0; }
+#s-direct .dr-wires { left: 0; top: 0; width: 1590px; height: 620px; overflow: visible; }
+#s-direct .dr-lift { font-size: 24px; font-weight: 700; fill: var(--muted); text-anchor: middle; }
+#s-direct .dr-lane { font-size: 28px; font-weight: 800; fill: var(--ink); }
+#s-direct .dr-box { fill: var(--surface); stroke: var(--ink-soft); stroke-width: 3; }
+#s-direct .dr-flash { fill: none; stroke: var(--ours); stroke-width: 6; opacity: 0; }
+#s-direct .dr-port { fill: var(--ink-soft); }
+#s-direct .dr-bt { font-size: 30px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
+#s-direct .dr-photo { left: 0; top: 236px; width: 278px; }
+#s-direct .dr-photo img { display: block; width: 278px; height: 148px; }
+#s-direct .dr-photo figcaption { margin-top: 10px; text-align: center; font-size: 26px; font-weight: 700; color: var(--muted); }
+#s-direct .dr-card { overflow: hidden; border-radius: 14px; box-shadow: 0 0 0 2px var(--line); }
+#s-direct .dr-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#s-direct .dr-proxy { left: 432px; top: 0; width: 306px; height: 262px; }
+#s-direct .dr-scene { left: 432px; top: 358px; width: 306px; height: 262px; }
+#s-direct .dr-out { left: 1284px; top: 179px; width: 306px; height: 262px; box-shadow: 0 0 0 6px var(--ours); }
+#s-direct .dr-out .ctl-chip { background: var(--ours); }
+/* Outside recognition for the co-authored tiles (verified, src/RECOGNITION.md). */
+#s-asuka .co-tile .co-rec { white-space: nowrap; font-size: 22px; font-weight: 600; line-height: 1.3; color: var(--ink-soft); }
+#s-asuka .co-tile .co-rec::before { content: "★ "; color: #b45309; }
